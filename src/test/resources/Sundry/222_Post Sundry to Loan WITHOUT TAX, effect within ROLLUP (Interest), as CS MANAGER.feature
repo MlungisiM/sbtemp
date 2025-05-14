@@ -1,0 +1,75 @@
+@TS222
+Feature: To Post Fees sundry credit to Loan directly on WFS
+
+  Scenario Outline:Post Fees sundry credit to Loan directly
+    Given User Launches WFS Application
+    When Select the DealingCompany <Schema>
+    	#List of Schemas are SBSA, SBNA, SBSZ, SBSAIA, SBKE, SBBW
+    And User captures Login credentials "<UserID>" "<Password>"
+	And User logged onto WFS
+	And Enter Loan VIN number  <VINNumber>  
+	And User Clicks Loan VIN Number 
+	And User Clicks Options
+	And User clicks Sundry Options
+	And User selects DebitCredit1 <DebitCredit1>
+		# Debit, Credit
+	And User selects Taxable <Taxable>
+		# No,Yes
+	And User selects Timing <Timing>
+		#Immediate/on Acceptance,Within Rollup
+	And User selects Item Category <ItemCategory>
+	#Administration Fee,Conversion Fee,Initial Documentation Fee,Interest,Sundry    
+    And User captures Cost <Cost>
+    And Clicks Add Item
+    Then Clicks Submit For Review Button	
+	
+	
+ Examples: 
+      | Schema | UserID         | Password |VINNumber	     |DebitCredit1| Cost |Taxable|Timing       |ItemCategory|
+      | SBSA   | TesterCSManager| P@ssw0rd |STARLET123SBSA112|Credit      | 700  |No     |Within Rollup|Interest    | 
+      
+@Assign
+Feature: To Assign Post Fees sundry credit to Loan directly to approver.
+
+  Scenario Outline:Assign Post Fees sundry credit to Loan directly to approver.
+    Given User Launches WFS Application
+        And User captures Login credentials "<UserID>" "<Password>"
+	And User logged onto WFS
+        And User navigates to Work Menu
+       And User clicks Work Admin Submenu	
+	And User Clicks on Work category table 
+	And User Clicks Edit
+    And User selects Assigned To<BEManagerT>
+    And User Clicks Assign
+   And User Logout from WFS Application 
+   Then User confirms the Logout
+	
+	
+	
+	
+ Examples: 
+      | Schema | UserID         | Password|To	     |
+      | SBSA   | TesterCSManager| P@ssw0rd|BEManagerT|
+      
+@Approve
+Feature: To Approve assigned Post Fees sundry credit to Loan directly to approver
+
+  Scenario Outline:Approve Post Fees sundry credit to Loan directly to approver
+    Given User Launches WFS Application
+        And User captures Login credentials "<UserID>" "<Password>"
+	And User logged onto WFS
+        And User navigates to Work Menu
+       And User clicks Work Admin Submenu	
+	And User Clicks on Work category table 
+	And User Clicks Edit
+	And User selects Status "<Accepted>"
+       And User Clicks Change
+   And User Logout from WFS Application 
+   Then User confirms the Logout
+	
+	
+	
+	
+ Examples: 
+      | Schema | UserID         |Password|Status|
+      | SBSA   | BEManagerT|P@ssw0rd|Accepted|  

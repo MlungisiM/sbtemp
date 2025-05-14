@@ -1,0 +1,485 @@
+package common;
+
+import java.awt.AWTException;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.util.*;
+
+import io.cucumber.java.Scenario;
+//import net.masterthought.cucumber.json.support.Status;
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.apache.commons.io.FileUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.interactions.Action;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.Wait;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import com.google.common.base.Function;
+import utility.GlobalVariable;
+import utility.ObjectMap;
+import utility.UserDefinedException;
+import static utility.GlobalVariable.AUT_MAX_WAIT;
+import static java.util.concurrent.TimeUnit.SECONDS;
+
+public class base {
+
+	protected static WebDriver driver;
+	public static Actions actions;
+	public String parentWindow = null;
+	public static Logger log = LogManager.getLogger(base.class);
+	public static Properties prop = null;
+
+	public static void navigateTo(String data) throws Exception {
+		try {
+			driver.manage().timeouts().implicitlyWait(10, SECONDS);
+			driver.get(data);
+		} catch (Exception e) {
+			throw new UserDefinedException("<<< Unable to Navigate to " + data + " >>> " + e.getMessage());
+		}
+	}
+	//Load web_config.properties file
+	public base() {
+
+		prop = new Properties();
+
+		try {
+			FileInputStream propFile = new FileInputStream(System.getProperty("user.dir") +
+					"/src/main/resources/webconfig.properties");
+			prop.load(propFile);
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+	public static Properties getProp() {
+		return prop;
+	}
+
+	public static void openBrowser() throws Exception {
+
+			String browserName = prop.getProperty("browser");
+			System.clearProperty("hudson.model.DirectoryBrowserSupport.CSP");
+			System.setProperty("hudson.model.DirectoryBrowserSupport.CSP", "sandbox allow-scripts; default-src 'self'; script-src * 'unsafe-eval'; img-src *; style-src * 'unsafe-inline'; font-src *");
+			try {
+
+				if ("chrome".equalsIgnoreCase(browserName)) {
+					WebDriverManager.chromedriver().setup();
+					ChromeOptions options = new ChromeOptions();// Create options for Firefox
+					//options.setHeadless(true);// Run in headless mode
+					driver = new ChromeDriver(options);// Pass options to the driver
+					log.info("Starting Chrome driver");
+				} else if ("firefox".equalsIgnoreCase(browserName)) {
+					WebDriverManager.firefoxdriver().setup();
+					FirefoxOptions options = new FirefoxOptions(); // Create options for Firefox
+					//options.setHeadless(true); // Run in headless mode
+					driver = new FirefoxDriver(options); // Pass options to the driver
+					log.info("Starting firefox driver");
+				} else if ("edge".equalsIgnoreCase(browserName)) {
+					WebDriverManager.edgedriver().setup();
+					EdgeOptions options = new EdgeOptions();
+					//options.setHeadless(true);
+					driver = new EdgeDriver();
+					log.info("Starting Edge driver");
+				}
+
+				long start = System.currentTimeMillis();
+				driver.get(prop.getProperty("acc59.url"));
+				long finish = System.currentTimeMillis();
+				long Total = (finish - start) / 1000;
+				driver.manage().window().fullscreen();
+				driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+				System.out.println("Total time it took the system to respond is: " + Total + " seconds");
+				log.info("Total time it took the system to respond is: " + Total + " seconds");
+			} catch (Exception e) {
+				e.printStackTrace();
+				System.out.print("unable to start " + browserName + " browser");
+				log.info("unable to start " + browserName + " browser");
+			}
+		}
+	//Tear down method - return driver into its initial state
+	public static void closeBrowser() {
+
+		driver.manage().deleteAllCookies();
+		log.info("Cookies deleted");
+		driver.quit();
+		log.info("Browser closed");
+	}
+
+	//generate the current date and time
+	public String generateDateTimeString() {
+		Date dateNow = new Date();
+		SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy_hh-mm-ss");
+		return dateFormat.format(dateNow).toString();
+	}
+
+	//takes screenshot and saves the screenshot in the reports folder
+	public void takeScreenshot(String screenshotName) {
+		TakesScreenshot screenshot = (TakesScreenshot) driver;
+		File file = screenshot.getScreenshotAs(OutputType.FILE);
+		try {
+			FileUtils.copyFile(file, new File("./reports/" + screenshotName + ".png"));
+			log.info("Screenshot taken");
+		} catch (IOException e) {
+			e.printStackTrace();
+			log.info("Could not take the screenshot");
+		}
+	}
+
+	//generate random letters which are less than 10 characters
+	public String getSaltString() {
+		String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+		StringBuilder salt = new StringBuilder();
+		Random rnd = new Random();
+		while (salt.length() < 10) { // length of the random string.
+			int index = (int) (rnd.nextFloat() * SALTCHARS.length());
+			salt.append(SALTCHARS.charAt(index));
+		}
+		return salt.toString();
+
+	}
+
+	//generates a random phone number which starts with 27 (so it becomes a valid South African phone number)
+	public CharSequence SA_random_phone_number() {
+
+		Random rand = new Random();
+		int num1 = 27;
+		int num2 = rand.nextInt(743);
+		int num3 = rand.nextInt(10000);
+
+		DecimalFormat df3 = new DecimalFormat("000"); // 3 zeros
+		DecimalFormat df4 = new DecimalFormat("0000"); // 4 zeros
+		String phoneNumber = df3.format(num1) + "-" + df3.format(num2) + "-" + df4.format(num3);
+		return phoneNumber;
+	}
+
+public  void switchToChildWindow(){
+	parentWindow = driver.getWindowHandle(); 
+	Set<String> handles = driver.getWindowHandles(); 
+	for(String windowHandle : handles) 
+			{ 
+	if(!windowHandle.equals(parentWindow)){ 
+		driver.switchTo().window(windowHandle); 
+		}
+		} 
+	}
+	
+	public void switchToParentWindow(){	
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+		wait.until(ExpectedConditions.numberOfWindowsToBe(1));
+		driver.switchTo().window(parentWindow); 		
+	}
+
+
+	 public static void waitForNewWindowAndSwitchToIt(WebDriver driver) throws InterruptedException {
+	        String cHandle = driver.getWindowHandle();
+	        String newWindowHandle = null;
+	        Set<String> allWindowHandles = driver.getWindowHandles();
+	        
+	        //Wait for 20 seconds for the new window and throw exception if not found
+	        for (int i = 0; i < 20; i++) {
+	            if (allWindowHandles.size() > 1) {
+	                for (String allHandlers : allWindowHandles) {
+	                    if (!allHandlers.equals(cHandle))
+	                    	newWindowHandle = allHandlers;
+	                }
+	                driver.switchTo().window(newWindowHandle);
+	                break;
+	            } else {
+	                Thread.sleep(1000);
+	            }
+	        }
+	        if (cHandle == newWindowHandle) {
+	            throw new RuntimeException(
+	                    "Time out - No window found");
+	        }
+	    }
+
+	
+	
+	public static void click(String UIName, String objTechName) throws Exception{		
+		try{			
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
+			WebElement elementToClick = driver.findElement(ObjectMap.getLocator(objTechName));
+			wait.until(ExpectedConditions.elementToBeClickable(elementToClick));
+			elementToClick.click();
+		}catch(Exception e){
+			throw new UserDefinedException("<<< Unable to Click button " + UIName + " >>> " + e.getMessage());		
+		}
+	}
+	
+	public static void click(String UIName, WebElement objTechName) throws Exception{		
+		try{			
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
+			wait.until(ExpectedConditions.elementToBeClickable(objTechName));
+			objTechName.click();
+		}catch(Exception e){
+			throw new UserDefinedException("<<< Unable to Click button " + UIName + " >>> " + e.getMessage());		
+		}
+	}	
+	public static void RadioSelect(String UIName, String objTechName) throws Exception{
+		try{			
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
+			WebElement elementToClick = driver.findElement(ObjectMap.getLocator(objTechName));
+			wait.until(ExpectedConditions.elementToBeClickable(elementToClick));
+			elementToClick.click();
+		}catch(Exception e){
+			throw new UserDefinedException("<<< Unable to Click button " + UIName + " >>> " + e.getMessage());		
+		}
+	}
+	
+	public static void moveToElement(String UIName, String objTechName) throws Exception{
+		try{			
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
+			WebElement elementToClick = driver.findElement(ObjectMap.getLocator(objTechName));
+			Actions builder = new Actions(driver);			
+			wait.until(ExpectedConditions.elementToBeClickable(elementToClick));
+			Action mouseOver = builder.moveToElement(elementToClick).build();
+			mouseOver.perform();
+		}catch(Exception e){
+			throw new UserDefinedException("<<< Unable to Click button " + UIName + " >>> " + e.getMessage());		
+		}
+	}
+	
+	public static void checkAlert_Accept() {
+	    try {
+	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	        wait.until(ExpectedConditions.alertIsPresent());
+	        Alert alert = driver.switchTo().alert();
+	        alert.accept();
+	     
+	    } catch (Exception e) {
+	    }
+	}
+	
+	public static void checkAlert_Decline() {
+	    try {
+	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	        wait.until(ExpectedConditions.alertIsPresent());
+	        Alert alert = driver.switchTo().alert();
+	        alert.dismiss();
+	     
+	    } catch (Exception e) {
+	    }
+	}
+	
+	public static void input(String UIName, String objTechName, String data) throws Exception{
+		try{
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
+			WebElement element = driver.findElement(ObjectMap.getLocator(objTechName));
+			wait.until(ExpectedConditions.visibilityOf(element));
+			element.clear();
+			element.sendKeys(data);
+		 }catch(Exception e){
+			 throw new UserDefinedException("<<< Unable to Enter '" + data +  "' in Field '" + UIName + "' >>> "+e.getMessage());
+		 	}
+		}
+	
+	public static void select(String UIName, String objTechName, String data) throws Exception{
+		try{
+			final Select selectBox = new Select(driver.findElement(ObjectMap.getLocator(objTechName)));
+			selectBox.selectByVisibleText(data);
+		 }catch(Exception e){
+			 throw new UserDefinedException("<<< Unable to Select '" + data +  "' in Field '" + UIName + "' >>> "+e.getMessage());				 
+		 	}
+		}
+			
+	public static void WaitForPageLoad(int MaxWaitTime) throws Exception{
+			
+		if(MaxWaitTime<=0){
+			MaxWaitTime = AUT_MAX_WAIT;
+		}		
+		Thread.sleep(3000);		
+
+		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
+				.withTimeout(Duration.ofSeconds(MaxWaitTime))
+				.pollingEvery(Duration.ofSeconds(1))
+				.ignoring(Exception.class);
+		
+		boolean JqueryExecuted = wait.until(new Function<WebDriver, Boolean>(){
+			public Boolean apply(WebDriver d){
+				return ((JavascriptExecutor)d).executeScript("return jQuery.active").toString().equals("0");
+			}
+		});
+			
+		boolean JavaScriptExecuted = wait.until(new Function<WebDriver, Boolean>(){
+			public Boolean apply(WebDriver d){
+				return ((JavascriptExecutor)d).executeScript("return document.readyState").toString().equals("complete");
+			}
+		});
+		
+		if(JqueryExecuted==false || JavaScriptExecuted==false){
+			throw new UserDefinedException("WebPage is taking time to process. Max Wait time for element display " + MaxWaitTime);
+		}		
+	}	
+	
+
+//	public static void closeBrowser() throws Exception{
+//		try{
+//			driver.quit();
+//		 }catch(Exception e){
+//			 throw new UserDefinedException("<<< Unable to Close Browser  >>> " + e.getMessage());
+//         	}
+//		}
+	
+	
+	public static void captureEvidence(Scenario result) throws Exception{
+		try{
+			byte[] screenshotBytes = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+			Thread.sleep(2000);
+			result.attach(screenshotBytes, "image/png", "screenshot taken");
+			 			
+		}catch(Exception e){
+			throw new UserDefinedException("Unable to capture screenshot -- "+e.getMessage());
+		}
+	}
+	
+				
+	public static void uploaddocument(String filename) throws AWTException, IOException{
+			WebElement flname=driver.findElement(By.name("file"));
+			flname.sendKeys((filename).replace("\"", ""));	
+		}
+		
+	public void waitFor(String object, String data) throws Exception{
+		try{
+			GlobalVariable.bExitTestIteration = true;
+			GlobalVariable.bTakeScreenShot = false;
+			//****** Check if local variable is used **********
+			if (data.length()>2){
+				if (data.substring(0, 2).equals("%%")){
+					data = getDictinaryValues(data.substring(2));
+				}
+			}
+			//*************************************************			
+			if(data.trim().length()>0){
+				Thread.sleep(Integer.parseInt(data)*1000);	
+			}else{
+				Thread.sleep(6000);
+			}
+			
+		 }catch(Exception e){			 
+         	}
+		}
+	
+	public static String getDictinaryValues(String Key){
+		
+		GlobalVariable.bExitTestIteration = true;
+		if (GlobalVariable.GlobalVariableList.containsKey(Key)){
+			return GlobalVariable.GlobalVariableList.get(Key).toString();
+		}else{
+			 return "";
+		}
+	}
+
+	public static void input(String string,
+			String objDealerNameGlobalsearchOrganisationtable) {
+		System.out.println("Enter DealerName");
+		
+		
+	
+	}
+	public static void ClickTable(List<WebElement> table,String tableName,String SearchString)throws Exception{
+		int rowVal;
+		Thread.sleep(5000);
+		rowVal= getTableRowNumber("Check For"+table+"Table",table,SearchString);
+		WebElement objItem=table.get(rowVal);
+		click(tableName+SearchString,objItem);
+		
+	}
+
+	private static int getTableRowNumber(String UIName, List<WebElement> objTableName,String SearchString)throws Exception{
+		int rowVal=-1;
+		boolean found= false;
+				
+      try{
+				for (int i=0; i<objTableName.size();i++){
+					System.out.print(objTableName.size());
+					List<WebElement> objTableValue = objTableName.get(i).findElements(By.tagName("td"));
+					for(int td=0;td < objTableValue.size();td++){
+						String data=objTableValue.get(td).getText();
+						if (data.contains(SearchString)) {
+							rowVal=i;
+							found=true;
+							break;
+						}
+						
+						
+					}											
+						
+				
+			
+				if (found==true)
+				{
+					break;
+				
+					
+				}
+			}
+			
+				}				
+		
+			
+			
+		
+
+		
+	 catch(Exception e)
+     {
+		 throw new UserDefinedException("<<< Unable to Click button " + UIName + " >>> " + e.getMessage());	
+
+
+
+     }
+
+	 {
+
+
+     return rowVal;
+
+
+
+ }
+		
+	}
+
+	/*public static void input(String UIName, String objTechName,
+			int data) {
+		try{
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(GlobalVariable.AUT_MAX_WAIT));
+			WebElement element = driver.findElement(ObjectMap.getLocator(objTechName));
+			wait.until(ExpectedConditions.visibilityOf(element));
+			element.clear();
+			element.sendKeys(data);
+		 }catch(Exception e){
+			 throw new UserDefinedException("<<< Unable to Enter '" + data +  "' in Field '" + UIName + "' >>> "+e.getMessage());
+		 	}
+		
+	}*/
+
+}
+
+
+ 
