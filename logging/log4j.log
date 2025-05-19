@@ -1,6 +1,4 @@
-12:31:09.095 [main] INFO  - Starting Chrome driver
-12:31:11.873 [main] INFO  - Total time it took the system to respond is: 2 seconds
-12:34:32.694 [main] INFO  - Starting Chrome driver
-12:34:35.669 [main] INFO  - Total time it took the system to respond is: 2 seconds
-12:36:30.914 [main] INFO  - Starting Chrome driver
-12:36:33.924 [main] INFO  - Total time it took the system to respond is: 2 seconds
+17:16:02.214 [TestNG-PoolService-4] INFO  - unable to start null browser
+17:16:03.982 [TestNG-PoolService-3] INFO  - Starting firefox driver
+17:16:04.433 [TestNG-PoolService-2] INFO  - Starting firefox driver
+17:16:05.121 [TestNG-PoolService-1] INFO  - Starting firefox driver

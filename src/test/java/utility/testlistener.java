@@ -13,7 +13,7 @@ import org.testng.ITestResult;
 public class testlistener extends base implements ITestListener{
 
     public static ExtentReports extent = new ExtentReports();
-    private static ExtentSparkReporter reporter = new ExtentSparkReporter("./reports/WFS_Daily_Report.html");
+    private static ExtentSparkReporter reporter = new ExtentSparkReporter("./reports/WFS_Automation_Execution_Results.html");
 
 
     @Override
@@ -25,8 +25,8 @@ public class testlistener extends base implements ITestListener{
     public void onTestSuccess(ITestResult iTestResult) {
         ITestListener.super.onTestSuccess(iTestResult);
         String passedTest = iTestResult.getMethod().getDescription();
-        reporter.config().setDocumentTitle("WFS Daily Execution Results");
-        reporter.config().setReportName("WFS Daily Execution Results");
+        reporter.config().setDocumentTitle("WFS Automation Execution Results");
+        reporter.config().setReportName("WFS Automation Execution Results");
         reporter.config().setTheme(Theme.DARK);
         takeScreenshot(passedTest);
         extent.attachReporter(reporter);
@@ -39,8 +39,8 @@ public class testlistener extends base implements ITestListener{
     public void onTestFailure(ITestResult iTestResult) {
         ITestListener.super.onTestFailure(iTestResult);
         String failedTest = iTestResult.getMethod().getDescription();
-        reporter.config().setDocumentTitle("WFS Daily Execution Results");
-        reporter.config().setReportName("WFS Daily Execution Results");
+        reporter.config().setDocumentTitle("WFS Automation Execution Results");
+        reporter.config().setReportName("WFS Automation Execution Results");
         reporter.config().setTheme(Theme.DARK);
         takeScreenshot(failedTest);
         extent.attachReporter(reporter);

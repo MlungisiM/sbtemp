@@ -1,18 +1,25 @@
 package runner;
 
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
-import org.junit.runner.RunWith;
 
-@RunWith(Cucumber.class)
+import io.cucumber.testng.AbstractTestNGCucumberTests;
+import io.cucumber.testng.CucumberOptions;
+import org.testng.annotations.*;
+
 
 @CucumberOptions(
-		features = "src/test/resources/b_LoanCreation//",
-		//tags = "@all, ",
+		features = "src/test/resources/a_Loginandout/",
 		glue = "stepDefinitions",
 		monochrome = true,
 		plugin = {"pretty","html:target/cucumber-reports"})
-public class testRunner {
+
+public class testRunner extends AbstractTestNGCucumberTests {
+
+	@Override
+	@DataProvider(parallel = true)
+	public Object[][] scenarios() {
+		return super.scenarios();
+	}
+}
 	/*
 	Path for Login & Logout Regression pack - src/test/resources/a_Loginandout/
 	Path for Loan Creation Regression pack - src/test/resources/b_LoanCreation/
@@ -39,5 +46,4 @@ public class testRunner {
 	Path for Sundry Creation Regression pack - src/test/resources/Sundry/
 	Path for Sundry Creation Regression pack - src/test/resources/WriteOffPayment/	
 	*/
-	
-}
+

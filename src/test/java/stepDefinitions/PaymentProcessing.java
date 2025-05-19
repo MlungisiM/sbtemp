@@ -1,5 +1,6 @@
 package stepDefinitions;
 
+import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 import common.base;
@@ -12,15 +13,20 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
 import utility.UserDefinedException;
+import utility.testlistener;
 //import com.thoughtworks.selenium.Wait;
 
 
-
+@Listeners(testlistener.class)
 public class PaymentProcessing extends base {
-	
-//////////////////////////////////////////////////Make a Payment from Payment Processing///////////////////////////////////////////////////
+
+
+	//////////////////////////////////////////////////Make a Payment from Payment Processing///////////////////////////////////////////////////
 	
 
 	@Given("^User navigates to Payment Processing$")

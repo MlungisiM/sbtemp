@@ -10,15 +10,21 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
 import utility.UserDefinedException;
+import utility.testlistener;
+
+import java.time.Duration;
 //import com.thoughtworks.selenium.Wait;
 
 
-
+@Listeners(testlistener.class)
 public class PostSundry extends base {
-	
-//////////////////////////////////////////////////Post Fees sundry credit to dealer directly///////////////////////////////////////////////////
+
+	//////////////////////////////////////////////////Post Fees sundry credit to dealer directly///////////////////////////////////////////////////
 	
 	@Given("^User navigates to Payment Processing Menu$")
 	public void user_navigates_to_Payment_Processing_Menu() throws Throwable {
@@ -199,8 +205,6 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 	public void clicks_Submit_For_Review_Button() throws Throwable {
 		base.click("OBJ_Submit_for_Review_Button", WFSObjectsDefinition.OBJ_Submit_for_Review_Button);
 		base.captureEvidence(BaseStepDefs.CurrentScenario);
-	}		
-		
-	
+	}
 		
 }

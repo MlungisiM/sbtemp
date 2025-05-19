@@ -13,46 +13,15 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.ITestListener;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.testlistener;
 //import com.thoughtworks.selenium.webdriven.commands.KeyEvent;
 
 
 //import cucumber.deps.com.thoughtworks.xstream.io.path.Path;
-
-public class Attachments extends base implements ITestListener {
-
-
-	@BeforeMethod
-	public void launchBrowser() throws Exception
-	{
-		try {
-			openBrowser();
-			driver.manage().window().maximize();
-			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
-			log.info("Browser started successfully");
-		}
-		catch (Exception e)
-		{
-			e.printStackTrace();
-			e.getMessage();
-			log.error("Browser was not launched successfully");
-		}
-
-	}
-
-	@AfterMethod
-	public static void closeBrowser(){
-		try {
-			base.closeBrowser();
-		}
-		catch (Exception e)
-		{
-			e.printStackTrace();
-			e.getMessage();
-			log.error("Browser was not closed successfully");
-		}
-
-	}
+@Listeners(testlistener.class)
+public class Attachments extends base{
 
 	///////////////////////////////////////////////////Attaching of same name documents on a loan///////////////////////////////////////////////////
 	@Then("^Enter VINNumber(.*)$")
@@ -118,7 +87,6 @@ public class Attachments extends base implements ITestListener {
 		driver.findElement(By.id("mainForm:agreementViewloanNotesnotes:0:loanNotessaveButton")).click();
 	}
 }
-
 	
 	
 	

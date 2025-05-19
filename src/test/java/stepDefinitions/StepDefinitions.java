@@ -1,6 +1,9 @@
 package stepDefinitions;
 
 import common.base;
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
 import utility.GlobalVariable;
 import utility.UserDefinedException;
@@ -8,12 +11,15 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import utility.testlistener;
 
+import java.time.Duration;
 
+@Listeners(testlistener.class)
 public class StepDefinitions extends base {
 	public String parentWindow;
-	
-//////////////////////////////////////////////////Launch WFS Application///////////////////////////////////////////////////	
+
+	//////////////////////////////////////////////////Launch WFS Application///////////////////////////////////////////////////
 	
 	@Given("^User Launches WFS Application$")
 	public void WFS_application_Launch() throws Exception{

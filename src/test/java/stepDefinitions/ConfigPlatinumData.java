@@ -12,12 +12,20 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
 //import com.gargoylesoftware.htmlunit.javascript.background.JavaScriptExecutor;
+import org.testng.ITestListener;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
 import utility.UserDefinedException;
+import utility.testlistener;
 
+import java.time.Duration;
 
+@Listeners(testlistener.class)
 public class ConfigPlatinumData extends base {
-/////////////////////////////////////////////////////////////////////////Add Financial Plan from Administration///////////////////////////////////////	
+
+	/////////////////////////////////////////////////////////////////////////Add Financial Plan from Administration///////////////////////////////////////
 @Given("^User navigates to Administration1$")
 	public void user_navigates_to_Administration1() throws Throwable {
 	base.click("OBJ_Administration_Menu", WFSObjectsDefinition.OBJ_Administration_Menu);
@@ -1183,4 +1191,5 @@ public void user_clicks_on_credit_line_Edit_Button() throws Throwable {
 	base.click("OBJ_creditLine_Edit_Button", WFSObjectsDefinition.OBJ_creditLine_Edit_Button);
 	base.captureEvidence(BaseStepDefs.CurrentScenario);
 }
+
 }

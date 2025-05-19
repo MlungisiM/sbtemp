@@ -9,11 +9,18 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.testlistener;
 
+import java.time.Duration;
 
+@Listeners(testlistener.class)
 public class GLHistoryPosting extends base {
-///////////////////////////////////////////////////Searching of Loan from StockSearch///////////////////////////////////////////////////
+
+	///////////////////////////////////////////////////Searching of Loan from StockSearch///////////////////////////////////////////////////
 @Given("^Enter Loan VIN number(.*)$")
 	public void enter_loan_vin_number(String VINNumber) throws Throwable
 

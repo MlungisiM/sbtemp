@@ -6,12 +6,18 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.testlistener;
+
+import java.time.Duration;
 //import com.thoughtworks.selenium.Wait;
 
+@Listeners(testlistener.class)
+public class Work extends base  {
 
-public class Work extends base {
-	
 	// ////////////////////////////////////////////////Assign sundry from
 	// Work///////////////////////////////////////////////////
 	@Given("^User navigates to Work Menu$")

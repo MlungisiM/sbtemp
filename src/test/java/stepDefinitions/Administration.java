@@ -5,49 +5,13 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
 import utility.UserDefinedException;
-import org.testng.ITestListener;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
+import utility.testlistener;
 
-import java.time.Duration;
-
-
-public class Administration extends base implements ITestListener {
-
-
-	@BeforeMethod
-	public void launchBrowser() throws Exception
-	{
-		try {
-			openBrowser();
-			driver.manage().window().maximize();
-			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
-			log.info("Browser started successfully");
-		}
-		catch (Exception e)
-		{
-			e.printStackTrace();
-			e.getMessage();
-			log.error("Browser was not launched successfully");
-		}
-
-	}
-
-	@AfterMethod
-	public static void closeBrowser() {
-		try {
-			closeBrowser();
-		}
-		catch (Exception e)
-		{
-			e.printStackTrace();
-			e.getMessage();
-			log.error("Browser was not closed successfully");
-		}
-
-	}
+@Listeners(testlistener.class)
+public class Administration extends base{
 
 //////////////////////////////////////////////////Approve from CoAuthorization///////////////////////////////////////////////////
 	@Given("^User navigates to Administration$")

@@ -1,5 +1,6 @@
 package stepDefinitions;
 
+import java.time.Duration;
 import java.util.List;
 
 import common.base;
@@ -12,10 +13,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.testlistener;
 
-
+@Listeners(testlistener.class)
 public class PostBatchViaDealerPortal extends base {
+
 	// ////////////////////////////////////////////////Posting of Batch from
 	// Dealer Portal///////////////////////////////////////////////////
 

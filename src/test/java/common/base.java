@@ -89,19 +89,19 @@ public class base {
 				if ("chrome".equalsIgnoreCase(browserName)) {
 					WebDriverManager.chromedriver().setup();
 					ChromeOptions options = new ChromeOptions();// Create options for Firefox
-					//options.setHeadless(true);// Run in headless mode
+					options.addArguments("--headless=new");// Run in headless mode
 					driver = new ChromeDriver(options);// Pass options to the driver
 					log.info("Starting Chrome driver");
 				} else if ("firefox".equalsIgnoreCase(browserName)) {
 					WebDriverManager.firefoxdriver().setup();
 					FirefoxOptions options = new FirefoxOptions(); // Create options for Firefox
-					//options.setHeadless(true); // Run in headless mode
+					options.addArguments("--headless=new"); // Run in headless mode
 					driver = new FirefoxDriver(options); // Pass options to the driver
 					log.info("Starting firefox driver");
 				} else if ("edge".equalsIgnoreCase(browserName)) {
 					WebDriverManager.edgedriver().setup();
 					EdgeOptions options = new EdgeOptions();
-					//options.setHeadless(true);
+					options.addArguments("--headless");
 					driver = new EdgeDriver();
 					log.info("Starting Edge driver");
 				}

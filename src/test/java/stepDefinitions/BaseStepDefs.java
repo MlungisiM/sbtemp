@@ -4,8 +4,12 @@ import common.base;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
+import org.testng.ITestListener;
+import org.testng.annotations.Listeners;
+import utility.testlistener;
 
-public class BaseStepDefs {
+@Listeners(testlistener.class)
+public class BaseStepDefs extends base{
 
 		public static Scenario CurrentScenario;
 	

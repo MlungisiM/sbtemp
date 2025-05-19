@@ -1,5 +1,6 @@
 package stepDefinitions;
 
+import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 import common.base;
@@ -12,13 +13,16 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
 import utility.UserDefinedException;
+import utility.testlistener;
 
-
-public class LoanManagement extends base {
-		
-//////////////////////////////////////////////////Creation of Loan from Loan Management///////////////////////////////////////////////////
+@Listeners(testlistener.class)
+public class LoanManagement extends base{
+	//////////////////////////////////////////////////Creation of Loan from Loan Management///////////////////////////////////////////////////
 		
 	@Given("^User navigated to LoanManagementMenu$")
 	public void user_navigated_to_LoanManagementMenu() throws Throwable {

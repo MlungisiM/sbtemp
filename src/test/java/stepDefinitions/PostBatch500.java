@@ -10,10 +10,17 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.testlistener;
 
+import java.time.Duration;
 
-public class PostBatch500 extends base {
+@Listeners(testlistener.class)
+public class PostBatch500 extends base  implements ITestListener{
+
 	// ////////////////////////////////////////////////Posting of Batch from
 	// Payment Processing///////////////////////////////////////////////////
 

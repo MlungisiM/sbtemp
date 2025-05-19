@@ -10,13 +10,20 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
+import org.testng.ITestListener;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.testlistener;
+
+import java.time.Duration;
 
 
-
+@Listeners(testlistener.class)
 public class CoAuthorisation extends base {
-	
-//////////////////////////////////////////////////Approve from CoAuthorization///////////////////////////////////////////////////
+
+	//////////////////////////////////////////////////Approve from CoAuthorization///////////////////////////////////////////////////
 	
 	@Given("^User navigates to CoAuthorisation$")
 	public void user_navigates_to_CoAuthorisation() throws Throwable {
@@ -166,6 +173,4 @@ public class CoAuthorisation extends base {
 		base.captureEvidence(BaseStepDefs.CurrentScenario);
 		Thread.sleep(2);
 	}
-
-
 }

@@ -6,13 +6,19 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.testlistener;
+
+import java.time.Duration;
 //import com.thoughtworks.selenium.Wait;
 
-
+@Listeners(testlistener.class)
 public class TermManagement extends base {
-	
-///////////////////////////////////////////////////Charging Profile Amend//////////////////////////////////////////////////
+
+	///////////////////////////////////////////////////Charging Profile Amend//////////////////////////////////////////////////
 @And("^User Clicks Charging Profile Amend$")
 public void user_clicks_options() throws Throwable
 {

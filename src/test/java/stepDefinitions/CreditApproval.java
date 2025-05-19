@@ -5,14 +5,20 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
 import utility.UserDefinedException;
+import utility.testlistener;
+
+import java.time.Duration;
 
 
-
+@Listeners(testlistener.class)
 public class CreditApproval extends base {
-		
-//////////////////////////////////////////////////Load a Credit Approval///////////////////////////////////////////////////
+
+	//////////////////////////////////////////////////Load a Credit Approval///////////////////////////////////////////////////
 	public Object objDriver;
 	public Object element;
 	private static final String RegistrationNumber = null;

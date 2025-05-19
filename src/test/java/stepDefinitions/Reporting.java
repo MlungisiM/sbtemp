@@ -10,12 +10,16 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import org.testng.ITestListener;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.testlistener;
 
+@Listeners(testlistener.class)
+public class Reporting extends base{
 
-public class Reporting extends base {
-		
-//////////////////////////////////////////////////Pulling of Reports///////////////////////////////////////////////////
+	//////////////////////////////////////////////////Pulling of Reports///////////////////////////////////////////////////
 	@Given("^User navigated to ReportsMenu$")
 	public void user_navigated_to_ReportsMenu() throws Throwable {
 		base.click("OBJ_Reports_Menu", WFSObjectsDefinition.OBJ_Reports_Menu);
@@ -91,11 +95,6 @@ public class Reporting extends base {
 		Thread.sleep(4000);
 		base.click("OBJ_download_buttonid", WFSObjectsDefinition.OBJ_download_buttonid);
 		base.captureEvidence(BaseStepDefs.CurrentScenario);
-		
-	
-
-	
-		
 
 }
 

@@ -10,13 +10,15 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.testlistener;
 
-
+@Listeners(testlistener.class)
 public class SystemAdmin extends base {
-	
-//////////////////////////////////////////////////DayEndRunner///////////////////////////////////////////////////
+
+	//////////////////////////////////////////////////DayEndRunner///////////////////////////////////////////////////
 	
 	@When("^User clicks Dealing Company Selection$")
 	public void user_clicks_Dealing_Company_Selection() throws Throwable {
