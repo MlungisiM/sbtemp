@@ -13,7 +13,6 @@ import org.testng.annotations.*;
 		plugin = {"pretty","html:target/cucumber-reports"})
 
 public class testRunner extends AbstractTestNGCucumberTests {
-
 	@Override
 	@DataProvider(parallel = true)
 	public Object[][] scenarios() {
