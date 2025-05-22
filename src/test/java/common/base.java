@@ -1,17 +1,17 @@
 package common;
 
-import java.awt.AWTException;
+import java.awt.*;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.sql.DriverManager;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.*;
-
+import java.util.List;
 import io.cucumber.java.Scenario;
-//import net.masterthought.cucumber.json.support.Status;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
@@ -41,24 +41,85 @@ import utility.GlobalVariable;
 import utility.ObjectMap;
 import utility.UserDefinedException;
 import static utility.GlobalVariable.AUT_MAX_WAIT;
-import static java.util.concurrent.TimeUnit.SECONDS;
 
 public class base {
 
-	protected static WebDriver driver;
+	protected static final ThreadLocal <WebDriver>driver = new ThreadLocal<>();
+	WebDriver webdriver;
 	public static Actions actions;
 	public String parentWindow = null;
 	public static Logger log = LogManager.getLogger(base.class);
 	public static Properties prop = null;
 
-	public static void navigateTo(String data) throws Exception {
+
+	public void setDriver(WebDriver webdriver) {
+		driver.set(webdriver);
+	}
+
+	public WebDriver getDriver() {
+		return driver.get();
+	}
+
+
+
+	public static void LaunchBrowser() throws Exception {
+
+		String browserName = prop.getProperty("browser");
+		//System.clearProperty("hudson.model.DirectoryBrowserSupport.CSP");
+		//System.setProperty("hudson.model.DirectoryBrowserSupport.CSP", "sandbox allow-scripts; default-src 'self'; script-src * 'unsafe-eval'; img-src *; style-src * 'unsafe-inline'; font-src *");
 		try {
-			driver.manage().timeouts().implicitlyWait(10, SECONDS);
-			driver.get(data);
+
+			if ("chrome".equalsIgnoreCase(browserName)) {
+				WebDriverManager.chromedriver().setup();
+				ChromeOptions options = new ChromeOptions();// Create options for Firefox
+				options.addArguments("--headless=new");// Run in headless mode
+				driver.set(new ChromeDriver(options));
+				log.info("Starting Chrome driver");
+			} else if ("firefox".equalsIgnoreCase(browserName)) {
+				WebDriverManager.firefoxdriver().setup();
+				FirefoxOptions options = new FirefoxOptions(); // Create options for Firefox
+				options.addArguments("--headless"); // Run in headless mode
+				driver.set(new FirefoxDriver(options));
+				log.info("Starting firefox driver");
+			} else if ("edge".equalsIgnoreCase(browserName)) {
+				WebDriverManager.edgedriver().setup();
+				EdgeOptions options = new EdgeOptions();
+				options.addArguments("--headless");
+				driver.set(new EdgeDriver(options));
+				log.info("Starting Edge driver");
+			}
+			long start = System.currentTimeMillis();
+			driver.get().get("https://cs-tc3-acc059.apak.com/WFS");
+			long finish = System.currentTimeMillis();
+			long Total = (finish - start) / 1000;
+			driver.get().manage().window().fullscreen();
+			driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+			System.out.println("Total time it took the system to respond is: " + Total + " seconds");
+			log.info("Total time it took the system to respond is: " + Total + " seconds");
 		} catch (Exception e) {
-			throw new UserDefinedException("<<< Unable to Navigate to " + data + " >>> " + e.getMessage());
+			e.printStackTrace();
+			System.out.print("unable to start " + browserName + " browser");
+			log.info("unable to start " + browserName + " browser");
+		}
+
+	}
+
+	//Tear down method - return driver into its initial state
+	public static void closeBrowser() {
+		try {
+			if (driver.get() != null) {
+				driver.get().quit();
+				driver.remove();
+				log.info("Browser closed");
+			}
+		}
+		catch (Exception e) {
+			e.printStackTrace();
+			e.getMessage();
+			log.error("unable to close browser");
 		}
 	}
+
 	//Load web_config.properties file
 	public base() {
 
@@ -79,55 +140,6 @@ public class base {
 		return prop;
 	}
 
-	public static void openBrowser() throws Exception {
-
-			String browserName = prop.getProperty("browser");
-			System.clearProperty("hudson.model.DirectoryBrowserSupport.CSP");
-			System.setProperty("hudson.model.DirectoryBrowserSupport.CSP", "sandbox allow-scripts; default-src 'self'; script-src * 'unsafe-eval'; img-src *; style-src * 'unsafe-inline'; font-src *");
-			try {
-
-				if ("chrome".equalsIgnoreCase(browserName)) {
-					WebDriverManager.chromedriver().setup();
-					ChromeOptions options = new ChromeOptions();// Create options for Firefox
-					options.addArguments("--headless=new");// Run in headless mode
-					driver = new ChromeDriver(options);// Pass options to the driver
-					log.info("Starting Chrome driver");
-				} else if ("firefox".equalsIgnoreCase(browserName)) {
-					WebDriverManager.firefoxdriver().setup();
-					FirefoxOptions options = new FirefoxOptions(); // Create options for Firefox
-					options.addArguments("--headless=new"); // Run in headless mode
-					driver = new FirefoxDriver(options); // Pass options to the driver
-					log.info("Starting firefox driver");
-				} else if ("edge".equalsIgnoreCase(browserName)) {
-					WebDriverManager.edgedriver().setup();
-					EdgeOptions options = new EdgeOptions();
-					options.addArguments("--headless");
-					driver = new EdgeDriver();
-					log.info("Starting Edge driver");
-				}
-
-				long start = System.currentTimeMillis();
-				driver.get(prop.getProperty("acc59.url"));
-				long finish = System.currentTimeMillis();
-				long Total = (finish - start) / 1000;
-				driver.manage().window().fullscreen();
-				driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
-				System.out.println("Total time it took the system to respond is: " + Total + " seconds");
-				log.info("Total time it took the system to respond is: " + Total + " seconds");
-			} catch (Exception e) {
-				e.printStackTrace();
-				System.out.print("unable to start " + browserName + " browser");
-				log.info("unable to start " + browserName + " browser");
-			}
-		}
-	//Tear down method - return driver into its initial state
-	public static void closeBrowser() {
-
-		driver.manage().deleteAllCookies();
-		log.info("Cookies deleted");
-		driver.quit();
-		log.info("Browser closed");
-	}
 
 	//generate the current date and time
 	public String generateDateTimeString() {
@@ -176,21 +188,30 @@ public class base {
 		return phoneNumber;
 	}
 
+	public static void navigateTo(String data) throws Exception {
+		try {
+			driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			driver.get().navigate().to(data);
+		} catch (Exception e) {
+			throw new UserDefinedException("<<< Unable to Navigate to " + data + " >>> " + e.getMessage());
+		}
+	}
+
 public  void switchToChildWindow(){
-	parentWindow = driver.getWindowHandle(); 
-	Set<String> handles = driver.getWindowHandles(); 
+	parentWindow = driver.get().getWindowHandle();
+	Set<String> handles = driver.get().getWindowHandles();
 	for(String windowHandle : handles) 
 			{ 
 	if(!windowHandle.equals(parentWindow)){ 
-		driver.switchTo().window(windowHandle); 
+		driver.get().switchTo().window(windowHandle);
 		}
 		} 
 	}
 	
 	public void switchToParentWindow(){	
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+		WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(5));
 		wait.until(ExpectedConditions.numberOfWindowsToBe(1));
-		driver.switchTo().window(parentWindow); 		
+		driver.get().switchTo().window(parentWindow);
 	}
 
 
@@ -222,8 +243,8 @@ public  void switchToChildWindow(){
 	
 	public static void click(String UIName, String objTechName) throws Exception{		
 		try{			
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
-			WebElement elementToClick = driver.findElement(ObjectMap.getLocator(objTechName));
+			WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(AUT_MAX_WAIT));
+			WebElement elementToClick = driver.get().findElement(ObjectMap.getLocator(objTechName));
 			wait.until(ExpectedConditions.elementToBeClickable(elementToClick));
 			elementToClick.click();
 		}catch(Exception e){
@@ -233,7 +254,7 @@ public  void switchToChildWindow(){
 	
 	public static void click(String UIName, WebElement objTechName) throws Exception{		
 		try{			
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
+			WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(AUT_MAX_WAIT));
 			wait.until(ExpectedConditions.elementToBeClickable(objTechName));
 			objTechName.click();
 		}catch(Exception e){
@@ -242,8 +263,8 @@ public  void switchToChildWindow(){
 	}	
 	public static void RadioSelect(String UIName, String objTechName) throws Exception{
 		try{			
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
-			WebElement elementToClick = driver.findElement(ObjectMap.getLocator(objTechName));
+			WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(AUT_MAX_WAIT));
+			WebElement elementToClick = driver.get().findElement(ObjectMap.getLocator(objTechName));
 			wait.until(ExpectedConditions.elementToBeClickable(elementToClick));
 			elementToClick.click();
 		}catch(Exception e){
@@ -253,9 +274,9 @@ public  void switchToChildWindow(){
 	
 	public static void moveToElement(String UIName, String objTechName) throws Exception{
 		try{			
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
-			WebElement elementToClick = driver.findElement(ObjectMap.getLocator(objTechName));
-			Actions builder = new Actions(driver);			
+			WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(AUT_MAX_WAIT));
+			WebElement elementToClick = driver.get().findElement(ObjectMap.getLocator(objTechName));
+			Actions builder = new Actions(driver.get());
 			wait.until(ExpectedConditions.elementToBeClickable(elementToClick));
 			Action mouseOver = builder.moveToElement(elementToClick).build();
 			mouseOver.perform();
@@ -266,9 +287,9 @@ public  void switchToChildWindow(){
 	
 	public static void checkAlert_Accept() {
 	    try {
-	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	        WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(10));
 	        wait.until(ExpectedConditions.alertIsPresent());
-	        Alert alert = driver.switchTo().alert();
+	        Alert alert = driver.get().switchTo().alert();
 	        alert.accept();
 	     
 	    } catch (Exception e) {
@@ -277,9 +298,9 @@ public  void switchToChildWindow(){
 	
 	public static void checkAlert_Decline() {
 	    try {
-	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	        WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(10));
 	        wait.until(ExpectedConditions.alertIsPresent());
-	        Alert alert = driver.switchTo().alert();
+	        Alert alert = driver.get().switchTo().alert();
 	        alert.dismiss();
 	     
 	    } catch (Exception e) {
@@ -288,8 +309,8 @@ public  void switchToChildWindow(){
 	
 	public static void input(String UIName, String objTechName, String data) throws Exception{
 		try{
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(AUT_MAX_WAIT));
-			WebElement element = driver.findElement(ObjectMap.getLocator(objTechName));
+			WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(AUT_MAX_WAIT));
+			WebElement element = driver.get().findElement(ObjectMap.getLocator(objTechName));
 			wait.until(ExpectedConditions.visibilityOf(element));
 			element.clear();
 			element.sendKeys(data);
@@ -300,7 +321,7 @@ public  void switchToChildWindow(){
 	
 	public static void select(String UIName, String objTechName, String data) throws Exception{
 		try{
-			final Select selectBox = new Select(driver.findElement(ObjectMap.getLocator(objTechName)));
+			final Select selectBox = new Select(driver.get().findElement(ObjectMap.getLocator(objTechName)));
 			selectBox.selectByVisibleText(data);
 		 }catch(Exception e){
 			 throw new UserDefinedException("<<< Unable to Select '" + data +  "' in Field '" + UIName + "' >>> "+e.getMessage());				 
@@ -314,7 +335,7 @@ public  void switchToChildWindow(){
 		}		
 		Thread.sleep(3000);		
 
-		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
+		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver.get())
 				.withTimeout(Duration.ofSeconds(MaxWaitTime))
 				.pollingEvery(Duration.ofSeconds(1))
 				.ignoring(Exception.class);
@@ -337,31 +358,46 @@ public  void switchToChildWindow(){
 	}	
 	
 
-//	public static void closeBrowser() throws Exception{
+//	public static void closeBrowser() throws UserDefinedException {
 //		try{
-//			driver.quit();
+//			driver.get().quit();
 //		 }catch(Exception e){
 //			 throw new UserDefinedException("<<< Unable to Close Browser  >>> " + e.getMessage());
 //         	}
 //		}
-	
-	
-	public static void captureEvidence(Scenario result) throws Exception{
-		try{
-			byte[] screenshotBytes = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-			Thread.sleep(2000);
-			result.attach(screenshotBytes, "image/png", "screenshot taken");
-			 			
-		}catch(Exception e){
-			throw new UserDefinedException("Unable to capture screenshot -- "+e.getMessage());
+//
+
+	public static void captureEvidence(String screenshotName) throws Exception{
+		TakesScreenshot screenshot = (TakesScreenshot) driver.get();
+		File file = screenshot.getScreenshotAs(OutputType.FILE);
+		try {
+			FileUtils.copyFile(file, new File("./reports/" + screenshotName + ".png"));
+			log.info("Screenshot taken");
+		} catch (IOException e) {
+			e.printStackTrace();
+			e.getMessage();
+			log.info("Could not take the screenshot");
 		}
 	}
+
+
+
+//	public static void captureEvidence(Scenario result) throws Exception{
+//		try{
+//			byte[] screenshotBytes = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+//			Thread.sleep(2000);
+//			result.attach(screenshotBytes, "image/png", "screenshot taken");
+//
+//		}catch(Exception e){
+//			throw new UserDefinedException("Unable to capture screenshot -- "+e.getMessage());
+//		}
+//	}
 	
 				
-	public static void uploaddocument(String filename) throws AWTException, IOException{
-			WebElement flname=driver.findElement(By.name("file"));
-			flname.sendKeys((filename).replace("\"", ""));	
-		}
+//	public static void uploaddocument(String filename) throws AWTException, IOException{
+//			WebElement flname=driver.findElement(By.name("file"));
+//			flname.sendKeys((filename).replace("\"", ""));
+//		}
 		
 	public void waitFor(String object, String data) throws Exception{
 		try{

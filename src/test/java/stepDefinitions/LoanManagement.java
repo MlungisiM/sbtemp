@@ -27,7 +27,7 @@ public class LoanManagement extends base{
 	@Given("^User navigated to LoanManagementMenu$")
 	public void user_navigated_to_LoanManagementMenu() throws Throwable {
 		base.click("OBJ_LoanManagement_Menu", WFSObjectsDefinition.OBJ_LoanManagement_Menu);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 
 	@When("^User clicks on CreateLoan$")
@@ -59,7 +59,7 @@ public class LoanManagement extends base{
 				base.click("OBJ_idColumn4_Kelston", WFSObjectsDefinition.OBJ_idColumn4_Kelston);
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_Select_HyperLink", WFSObjectsDefinition.OBJ_Select_HyperLink);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Dealer " +Dealer + " >>> " + e.getMessage());	
@@ -70,30 +70,30 @@ public class LoanManagement extends base{
 			try{
 				if(arg1.equals("HavalSA")){
 					//base.click("OBJ_RefHavalSA", WFSObjectsDefinition.OBJ_RefHavalSA);
-					driver.findElement(
+					driver.get().findElement(
 							By.id("mainForm:organisationTable:9:idColumn"))
 							.click();
 				}
 				else if(arg1.equals("MahindraSA")){
 					//base.click("OBJ_RefMahindraSA", WFSObjectsDefinition.OBJ_RefMahindraSA);
-					driver.findElement(
+					driver.get().findElement(
 							By.id("mainForm:organisationTable:3:idColumn"))
 							.click();
 				}
 				else if(arg1.equals("TACSA")){
 					//base.click("OBJ_TACSA", WFSObjectsDefinition.OBJ_TACSA);
-					driver.findElement(
+					driver.get().findElement(
 							By.id("mainForm:organisationTable:2:idColumn"))
 							.click();
 				}
 				else if(arg1.equals("RenaultSA")){
 					//base.click("OBJ_RenaultSA", WFSObjectsDefinition.OBJ_RenaultSA);
-					driver.findElement(
+					driver.get().findElement(
 							By.id("mainForm:organisationTable:0:idColumn"))
 							.click();
 				}
 				base.WaitForPageLoad(5);
-				base.captureEvidence(BaseStepDefs.CurrentScenario);
+				//base.captureEvidence(BaseStepDefs.CurrentScenario);
 				base.click("OBJ_Select_HyperLink", WFSObjectsDefinition.OBJ_Select_HyperLink);
 				}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to select the Supplier " +arg1 + " >>> " + e.getMessage());	
@@ -133,7 +133,7 @@ public class LoanManagement extends base{
 				System.out.print("FinancePlan selection skipped");
 			}
 			base.WaitForPageLoad(8);
-			base.captureEvidence(BaseStepDefs.CurrentScenario);
+			//base.captureEvidence(BaseStepDefs.CurrentScenario);
 			base.click("OBJ_Select_Button", WFSObjectsDefinition.OBJ_Select_Button);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the FinancePlan " +FP + " >>> " + e.getMessage());	
@@ -144,10 +144,10 @@ public class LoanManagement extends base{
 	@And("^User captures LoanDetails (.*)$")
 	public void user_captures_LoanDetails(String InvoiceNumber) throws Throwable {		
 		base.input("OBJ_InvoiceNumber_TEXTBOX", WFSObjectsDefinition.OBJ_InvoiceNumber_TEXTBOX, InvoiceNumber);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_ItemDescription_HyperLink", WFSObjectsDefinition.OBJ_ItemDescription_HyperLink);
 		base.WaitForPageLoad(5);
-		driver.findElement(By.xpath("//html/body/div[2]/div[5]/button[2]")).click();
+		driver.get().findElement(By.xpath("//html/body/div[2]/div[5]/button[2]")).click();
 		base.click("OBJ_ItemDescription_HyperLink", WFSObjectsDefinition.OBJ_ItemDescription_HyperLink);
 		
 		
@@ -159,7 +159,7 @@ public class LoanManagement extends base{
 		base.click("OBJ_Override_CHECKBOX", WFSObjectsDefinition.OBJ_Override_CHECKBOX);
 		Thread.sleep(5);		
 		base.input("OBJ_Narrative_TEXTBOX", WFSObjectsDefinition.OBJ_Narrative_TEXTBOX, Narrative);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	@And("^User captures MMCode \"(.*)\" \"(.*)\" \"(.*)\" \"(.*)\"$")
@@ -173,13 +173,13 @@ public class LoanManagement extends base{
 		base.select("OBJ_Year_Dropdown", WFSObjectsDefinition.OBJ_Year_Dropdown, Year);
 		base.WaitForPageLoad(10);
 		base.click("OBJ_MMCodeSelect_HyperLink", WFSObjectsDefinition.OBJ_MMCodeSelect_HyperLink);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_Populate_Button", WFSObjectsDefinition.OBJ_Populate_Button);
 	}
 	@When("^User clicks skipButton$")
 	public void user_clicks_skipButton() throws Throwable {
 		base.click("OBJ_skipButton", WFSObjectsDefinition.OBJ_skipButton);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	  
 	}
 
@@ -189,7 +189,7 @@ public class LoanManagement extends base{
 		base.input("OBJ_Make_TEXTBOX", WFSObjectsDefinition.OBJ_Make_TEXTBOX, Make);
 		base.input("OBJ_Model_TEXTBOX", WFSObjectsDefinition.OBJ_Model_TEXTBOX, Model);
 		base.input("OBJ_Derivative_TEXTBOX", WFSObjectsDefinition.OBJ_Derivative_TEXTBOX, Derivative);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		////base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 
 	@When("^User captures DemoDescriptiveData \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\"$")
@@ -197,13 +197,13 @@ public class LoanManagement extends base{
 	   	base.input("OBJ_Vin_TEXTBOX", WFSObjectsDefinition.OBJ_Vin_TEXTBOX, Vin);
 		base.input("OBJ_RegistrationNumber_TEXTBOX", WFSObjectsDefinition.OBJ_RegistrationNumber_TEXTBOX, RegistrationNumber);
 		base.input("OBJ_Kilometres", WFSObjectsDefinition.OBJ_Kilometres, Kilometres);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	@And("^User captures DescriptiveData (.*)$")
 	public void user_captures_DescriptiveData(String Vin) throws Throwable {		
 		base.input("OBJ_Vin_TEXTBOX", WFSObjectsDefinition.OBJ_Vin_TEXTBOX, Vin);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		////base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@When("^User captures UsedDescriptiveData \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\"\"([^\"]*)\"$")
 	public void user_captures_UsedDescriptiveData(String Vin, String RegistrationNumber, String ModelYear, String Kilometres) throws Throwable {
@@ -211,11 +211,11 @@ public class LoanManagement extends base{
 		base.input("OBJ_RegistrationNumber_TEXTBOX", WFSObjectsDefinition.OBJ_RegistrationNumber_TEXTBOX, RegistrationNumber);
 		base.input("OBJ_ModelYear_TEXTBOX", WFSObjectsDefinition.OBJ_ModelYear_TEXTBOX, ModelYear);
 		base.input("OBJ_Kilometres", WFSObjectsDefinition.OBJ_Kilometres, Kilometres);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		}
 	@And("^User selects Overrridden on AlertStatus$")
 	public void user_selects_Overrridden_on_AlertStatus() throws Throwable {
-		WebElement selectElement = driver.findElement(By
+		WebElement selectElement = driver.get().findElement(By
 				.id("mainForm:alerts:0:alert_status"));
 		Select selectObject = new Select(selectElement);
 		selectObject.selectByVisibleText("OVERRIDDEN");
@@ -223,15 +223,15 @@ public class LoanManagement extends base{
 
 	@And("^User captures FinancialDetails (.*)$")
 	public void user_captures_FinancialDetails(String GrossCost) throws Throwable {
-		driver.findElement(By.id("mainForm:grossCost")).sendKeys(Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE + GrossCost);
+		driver.get().findElement(By.id("mainForm:grossCost")).sendKeys(Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE + GrossCost);
 		base.WaitForPageLoad(10);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		////base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	@And("^User captures TitleReference (.*)$") //For Only Used_Commercial cars
 	public void user_captures_TitleReference(String TitleReference) throws Throwable {		
 		base.input("OBJ_TitleReference_TEXTBOX", WFSObjectsDefinition.OBJ_TitleReference_TEXTBOX, TitleReference);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}	
 
 	@And("^User clicks on Accept Button$")
@@ -253,9 +253,9 @@ public class LoanManagement extends base{
 		base.click("OBJ_ConfirmLoan_BUTTON", WFSObjectsDefinition.OBJ_ConfirmLoan_BUTTON);
 		base.click("OBJ_AcceptForFunding_BUTTON", WFSObjectsDefinition.OBJ_AcceptForFunding_BUTTON);
 		Thread.sleep(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_TransactionDetails_TAB", WFSObjectsDefinition.OBJ_TransactionDetails_TAB);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		Thread.sleep(5);
 	}
 	
@@ -264,31 +264,31 @@ public class LoanManagement extends base{
 	@When("^User clicks on StockList$")
 	public void user_clicks_on_StockList() throws Throwable {
 		base.click("OBJ_StockList_SubMenu", WFSObjectsDefinition.OBJ_StockList_SubMenu);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 		@And("^User searches Identification (.*)$")
 	public void User_searches_Identification(String arg) throws Throwable {	
-	driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-	driver.findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[3]/tbody[1]/tr[1]/td[3]/i[1]")).click();
-	WebElement element = driver.findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[1]"));
+	driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[3]/tbody[1]/tr[1]/td[3]/i[1]")).click();
+	WebElement element = driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[1]"));
 	element.click();
-	//driver.findElement(By.xpath("/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[2]/input[1]")).click();
+	//driver.get().findElement(By.xpath("/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[2]/input[1]")).click();
     //WebDriverWait wait = new WebDriverWait(driver,15); 
     //WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.id("stockSearch_identificationFilter_Input")));
 	//element.click();
-		//base.actions.moveToElement(driver.findElement(By.id("stockSearch_identificationFilter_Input"))).click().sendKeys(arg, Keys.ENTER).build().perform();
+		//base.actions.moveToElement(driver.get().findElement(By.id("stockSearch_identificationFilter_Input"))).click().sendKeys(arg, Keys.ENTER).build().perform();
 	//base.click("OBJ_identification_Input", WFSObjectsDefinition.OBJ_identification_Input);
 		//base.WaitForPageLoad(2);
-		driver.findElement(By.xpath("/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[2]/input[1]")).sendKeys(arg, Keys.ENTER);
+		driver.get().findElement(By.xpath("/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[2]/input[1]")).sendKeys(arg, Keys.ENTER);
 		//base.click("OBJ_apakTableClear_Button", WFSObjectsDefinition.OBJ_apakTableClear_Button);
 		//Thread.sleep(30);
 		//base.click("OBJ_identificationFilter_Input", WFSObjectsDefinition.OBJ_identificationFilter_Input);
-		//driver.findElement(By.xpath("//input[@id='stockSearch_identificationFilter_Input']")).sendKeys(arg,Keys.ENTER);		
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//driver.get().findElement(By.xpath("//input[@id='stockSearch_identificationFilter_Input']")).sendKeys(arg,Keys.ENTER);		
+		////base.captureEvidence(BaseStepDefs.CurrentScenario);
 		//Thread.sleep(1000);
-		//base.actions.moveToElement(driver.findElement(By.xpath("//html/body/form/div/div[6]/div[9]/table/thead/tr[2]/td/table/tbody/tr/td[1]/table[9]/tbody/tr/td[1]"))).click().sendKeys(arg, Keys.ENTER).build().perform();
+		//base.actions.moveToElement(driver.get().findElement(By.xpath("//html/body/form/div/div[6]/div[9]/table/thead/tr[2]/td/table/tbody/tr/td[1]/table[9]/tbody/tr/td[1]"))).click().sendKeys(arg, Keys.ENTER).build().perform();
 		//base.WaitForPageLoad(10);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	
@@ -299,9 +299,9 @@ public class LoanManagement extends base{
 		Thread.sleep(2);
 		base.click("OBJ_ViewAgreement_BUTTON", WFSObjectsDefinition.OBJ_ViewAgreement_BUTTON);
 		Thread.sleep(2);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_TransactionDetails_TAB", WFSObjectsDefinition.OBJ_TransactionDetails_TAB);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		Thread.sleep(2);	
 	}
 	
@@ -309,12 +309,12 @@ public class LoanManagement extends base{
 	public void User_clicks_Settle() throws Throwable {		
 		base.click("OBJ_Settle_BUTTON", WFSObjectsDefinition.OBJ_Settle_BUTTON);
 		Thread.sleep(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_Settle_BUTTON", WFSObjectsDefinition.OBJ_Settle_BUTTON);
 		Thread.sleep(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_TransactionDetails_TAB", WFSObjectsDefinition.OBJ_TransactionDetails_TAB);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		Thread.sleep(2);
 	}
 	
@@ -322,11 +322,11 @@ public class LoanManagement extends base{
 	public void User_clicks_ReceivePayment() throws Throwable {		
 		base.click("OBJ_ReceivePayment_BUTTON", WFSObjectsDefinition.OBJ_ReceivePayment_BUTTON);
 		Thread.sleep(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@When("^User selects alert status$")
 	public void user_selects_alert_status() throws Throwable {
-	 WebElement selectElement = driver.findElement(By
+	 WebElement selectElement = driver.get().findElement(By
 			.id("mainForm:alerts:0:alert_status"));
 	Select selectObject = new Select(selectElement);
 	selectObject.selectByVisibleText("OVERRIDDEN");
@@ -336,47 +336,47 @@ public class LoanManagement extends base{
 	public void User_clicks_ReverseSettle() throws Throwable {		
 		base.click("OBJ_ReverseSettle_BUTTON", WFSObjectsDefinition.OBJ_ReverseSettle_BUTTON);
 		Thread.sleep(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@Then("^User clicks on Reverse$")
 	public void User_clicks_Reverse() throws Throwable {		
 		base.click("OBJ_Reverse_BUTTON", WFSObjectsDefinition.OBJ_Reverse_BUTTON);
 		Thread.sleep(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 }
 	
 	@And("^User captures Alerts \"(.*)\" \"(.*)\"$")
 	public void user_captures_Alerts(String Narrative, String ApproverComments) throws Throwable {	
 		base.input("OBJ_Narrative_TEXTBOX", WFSObjectsDefinition.OBJ_Narrative_TEXTBOX, Narrative);
 		base.input("OBJ_ApproverComments_TEXTBOX", WFSObjectsDefinition.OBJ_ApproverComments_TEXTBOX, ApproverComments);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@When("^User clicks on DeconsignAgreement$")
 	public void user_clicks_on_DeconsignAgreement() throws Throwable {
 		base.click("OBJ_deconsignAgreement_BUTTON", WFSObjectsDefinition.OBJ_deconsignAgreement_BUTTON);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 
 	
 	@Then("^User clicks on Deconsign$")
 	public void User_clicks_Deconsign() throws Throwable {		
 		base.click("OBJ_Deconsign_BUTTON", WFSObjectsDefinition.OBJ_Deconsign_BUTTON);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_Deconsign_BUTTON", WFSObjectsDefinition.OBJ_Deconsign_BUTTON);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_TransactionDetails_TAB", WFSObjectsDefinition.OBJ_TransactionDetails_TAB);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@When("^User clicks on RescindAgreement$")
 	public void user_clicks_on_RescindAgreement() throws Throwable {
 		base.click("OBJ_rescindAgreement_BUTTON", WFSObjectsDefinition.OBJ_rescindAgreement_BUTTON);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 
 	@And("^User clicks on Rescind$")
 	public void User_clicks_Rescind() throws Throwable {		
 		base.click("OBJ_Rescind_BUTTON", WFSObjectsDefinition.OBJ_Rescind_BUTTON);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	
@@ -386,16 +386,16 @@ public class LoanManagement extends base{
 	@And("^User clicks on SubmitReview$")
 	public void User_clicks_SubmitReview() throws Throwable {		
 		base.click("OBJ_SubmitReview_BUTTON", WFSObjectsDefinition.OBJ_SubmitReview_BUTTON);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_TransactionDetails_TAB", WFSObjectsDefinition.OBJ_TransactionDetails_TAB);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		Thread.sleep(2);
 	}
 
 @When("^User clicks on Rescindsubmit$")
 public void user_clicks_on_Rescindsubmit() throws Throwable {
 	base.click("OBJ_Rescind_Button", WFSObjectsDefinition.OBJ_Rescind_Button);
-	base.captureEvidence(BaseStepDefs.CurrentScenario);
+	//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	Thread.sleep(2);
 }
 }

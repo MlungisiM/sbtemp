@@ -37,13 +37,13 @@ public class PaymentProcessing extends base {
 	@When("^User clicks on Quick Receive Payment$")
 	public void user_clicks_on_Quick_Receive_Payment() throws Throwable {
 		base.click("OBJ_QuickReceivePayment_SubMenu", WFSObjectsDefinition.OBJ_QuickReceivePayment_SubMenu);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	@When("^User clicks on Quick Request Payment$")
 	public void user_clicks_on_Quick_Request_Payment() throws Throwable {
 		base.click("OBJ_QuickRequestPayment_SubMenu", WFSObjectsDefinition.OBJ_QuickRequestPayment_SubMenu);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 
 
@@ -60,7 +60,7 @@ public class PaymentProcessing extends base {
 				base.click("OBJ_OrgSupplierSearch_BUTTON", WFSObjectsDefinition.OBJ_OrgSupplierSearch_BUTTON);
 			}
 			base.WaitForPageLoad(17);
-			base.captureEvidence(BaseStepDefs.CurrentScenario);
+			//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the PaymentOrgType " +PaymentOrgType + " >>> " + e.getMessage());	
 		}
@@ -91,7 +91,7 @@ public class PaymentProcessing extends base {
 			}
 			base.click("OBJ_Select_BUTTON", WFSObjectsDefinition.OBJ_Select_BUTTON);
 			base.WaitForPageLoad(5);
-			base.captureEvidence(BaseStepDefs.CurrentScenario);
+			//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Organisation " +Organisation + " >>> " + e.getMessage());	
 		}
@@ -105,7 +105,7 @@ public class PaymentProcessing extends base {
 
 	@And("^User captures CashPosting (.*)$")
 	public void user_captures_CashPosting(String CashPosting) throws Throwable {
-		driver.findElement(By.id("mainForm:postingAmount")).sendKeys(Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE +CashPosting);
+		driver.get().findElement(By.id("mainForm:postingAmount")).sendKeys(Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE +CashPosting);
 		try {
 			base.click("OBJ_PostingReference_TEXTBOX", WFSObjectsDefinition.OBJ_PostingReference_TEXTBOX);
 			System.out.println("Cash posted successfully through try block");
@@ -113,21 +113,21 @@ public class PaymentProcessing extends base {
 			System.out.println("Cash not posted successfully");
 		}
 		base.WaitForPageLoad(10);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@And("^User captures GlobalSearch \"([^\"]*)\"$")
 	public void user_captures_GlobalSearch(String GlobalSearch) throws Throwable {
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-		WebElement element = driver.findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[10]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[1]/td[1]"));
+		driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+		WebElement element = driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[10]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[1]/td[1]"));
 		element.click();
-		driver.findElement(By.id("mainForm:cashPostingTransactionTable:globalSearch")).sendKeys(GlobalSearch,Keys.ENTER);
+		driver.get().findElement(By.id("mainForm:cashPostingTransactionTable:globalSearch")).sendKeys(GlobalSearch,Keys.ENTER);
 		Thread.sleep(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_TransactionSelect_CHECKBOX1", WFSObjectsDefinition.OBJ_TransactionSelect_CHECKBOX1);
 		Thread.sleep(5);
 		base.click("OBJ_TransactionSelect_CHECKBOX2", WFSObjectsDefinition.OBJ_TransactionSelect_CHECKBOX2);
 		Thread.sleep(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 
 	}
 	
@@ -138,19 +138,19 @@ public class PaymentProcessing extends base {
 		base.click("OBJ_TransactionSelect_CHECKBOX2", WFSObjectsDefinition.OBJ_TransactionSelect_CHECKBOX2);
 		Thread.sleep(3);
 		base.WaitForPageLoad(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 
 	@Then("^User posts the Transaction$")
 	public void user_posts_the_Transaction() throws Throwable {
 		base.click("OBJ_AddRecvPymt_BUTTON", WFSObjectsDefinition.OBJ_AddRecvPymt_BUTTON);
 		Thread.sleep(2);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_PostRecvPymt_BUTTON", WFSObjectsDefinition.OBJ_PostRecvPymt_BUTTON);
 		Thread.sleep(2);
 		base.checkAlert_Accept();
 		base.WaitForPageLoad(16);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 
 
@@ -158,60 +158,60 @@ public class PaymentProcessing extends base {
 @When("^User clicks on Quick Write Off$")
 public void user_clicks_on_Quick_Write_Off() throws Throwable {
 	base.click("OBJ_QuickWriteOff_SubMenu", WFSObjectsDefinition.OBJ_QuickWriteOff_SubMenu);
-	base.captureEvidence(BaseStepDefs.CurrentScenario);
+	//base.captureEvidence(BaseStepDefs.CurrentScenario);
 }
 @When("^User selects PaymentCategory <PaymentCategory >$")
 public void user_selects_PaymentCategory_PaymentCategory() throws Throwable {
-   	WebElement selectElement = driver.findElement(By.id("mainForm:paymentCategory"));
+   	WebElement selectElement = driver.get().findElement(By.id("mainForm:paymentCategory"));
 	 		Select selectObject = new Select(selectElement);
 		 	selectObject.selectByIndex(0);
 		 		}
 @When("^User selects PaymentCategory Irrecoverable$")
 public void user_selects_PaymentCategory_Irrecoverable() throws Throwable {
-	WebElement selectElement = driver.findElement(By.id("mainForm:paymentCategory"));
+	WebElement selectElement = driver.get().findElement(By.id("mainForm:paymentCategory"));
 	 		Select selectObject = new Select(selectElement);
 		 	selectObject.selectByIndex(1);
 }
 @When("^User selects PaymentCategory Other$")
 public void user_selects_PaymentCategory_Other() throws Throwable {
-	WebElement selectElement = driver.findElement(By.id("mainForm:paymentCategory"));
+	WebElement selectElement = driver.get().findElement(By.id("mainForm:paymentCategory"));
 	 		Select selectObject = new Select(selectElement);
 		 		selectObject.selectByIndex(2);
 }
 
 	@When("^User captures WriteOffAmount (\\d+)$")
 	public void user_captures_WriteOffAmount(String WriteOffAmount) throws Throwable {
-	base.input("OBJ_WriteOffAmount_TEXTBOX", WFSObjectsDefinition.OBJ_WriteOffAmount_TEXTBOX, WriteOffAmount);
-	
-	try {
-		base.click("OBJ_PostingReference_TEXTBOX", WFSObjectsDefinition.OBJ_PostingReference_TEXTBOX);
-		System.out.println("Cash posted successfully through try block");
-	}catch(Exception e) {
-		System.out.println("Cash not posted successfully");
-	  
-	}
+		base.input("OBJ_WriteOffAmount_TEXTBOX", WFSObjectsDefinition.OBJ_WriteOffAmount_TEXTBOX, WriteOffAmount);
+
+		try {
+			base.click("OBJ_PostingReference_TEXTBOX", WFSObjectsDefinition.OBJ_PostingReference_TEXTBOX);
+			System.out.println("Cash posted successfully through try block");
+		} catch (Exception e) {
+			System.out.println("Cash not posted successfully");
+
+		}
 		base.WaitForPageLoad(10);
-	base.captureEvidence(BaseStepDefs.CurrentScenario);}
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);}
 
-
+	}
 
 	@When("^User clicks enter on effective date$")
 	public void user_clicks_enter_on_effective_date() throws Throwable {
-	  driver.findElement(By.id("mainForm:effectiveDate")).sendKeys(Keys.ENTER);
+	  driver.get().findElement(By.id("mainForm:effectiveDate")).sendKeys(Keys.ENTER);
 	//base.click("OBJ_Done_BUTTON", WFSObjectsDefinition.OBJ_Done_BUTTON);
 	Thread.sleep(5);
-	base.captureEvidence(BaseStepDefs.CurrentScenario);
+	//base.captureEvidence(BaseStepDefs.CurrentScenario);
 }
 ///////////////////////////////////////////////////////////////Write Off Payment///////////////////////////////////////////////
 @When("^User clicks on Write Off Payment$")
 public void user_clicks_on_Write_Off_Payment() throws Throwable {
 	base.click("OBJ_WriteOffPayment", WFSObjectsDefinition.OBJ_WriteOffPayment);
-	base.captureEvidence(BaseStepDefs.CurrentScenario);
+	//base.captureEvidence(BaseStepDefs.CurrentScenario);
 }
 
 @And("^User captures WriteOffInterest (.*)$")
 public void user_captures_WriteOffInterest(String WriteOffInterest) throws Throwable {
-	driver.findElement(By.id("mainForm:postingAmount")).sendKeys(Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE +WriteOffInterest);
+	driver.get().findElement(By.id("mainForm:postingAmount")).sendKeys(Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE, Keys.BACK_SPACE +WriteOffInterest);
 	try {
 		base.click("OBJ_PostingReference_TEXTBOX", WFSObjectsDefinition.OBJ_PostingReference_TEXTBOX);
 		
@@ -220,19 +220,19 @@ public void user_captures_WriteOffInterest(String WriteOffInterest) throws Throw
 		System.out.println("Cash not posted successfully");
 	}
 	base.WaitForPageLoad(10);
-	base.captureEvidence(BaseStepDefs.CurrentScenario);
+	//base.captureEvidence(BaseStepDefs.CurrentScenario);
 }
 @And("^User captures GlobalSearch1 \"([^\"]*)\"$")
 public void user_captures_GlobalSearch1(String GlobalSearch1) throws Throwable {
-	driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
-	WebElement element = driver.findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[10]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[1]/td[1]"));
+	driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+	WebElement element = driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[10]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[1]/td[1]"));
 	element.click();
-	driver.findElement(By.id("mainForm:cashPostingTransactionTable:globalSearch")).sendKeys(GlobalSearch1,Keys.ENTER);
+	driver.get().findElement(By.id("mainForm:cashPostingTransactionTable:globalSearch")).sendKeys(GlobalSearch1,Keys.ENTER);
 	Thread.sleep(5);
-	base.captureEvidence(BaseStepDefs.CurrentScenario);
+	//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	base.click("OBJ_TransactionSelect_CHECKBOX1", WFSObjectsDefinition.OBJ_TransactionSelect_CHECKBOX1);
 	Thread.sleep(5);
-	base.captureEvidence(BaseStepDefs.CurrentScenario);
+	//base.captureEvidence(BaseStepDefs.CurrentScenario);
 }
 }
 

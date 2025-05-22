@@ -26,7 +26,7 @@ public class Attachments extends base{
 	///////////////////////////////////////////////////Attaching of same name documents on a loan///////////////////////////////////////////////////
 	@Then("^Enter VINNumber(.*)$")
 	public void enter_VINNumber(String VINNumber) throws Throwable {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(30));
 		WebElement globalSearchInput = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mainForm:globalSearchInput")));
 		globalSearchInput.sendKeys("CIVICH123SBSA1117");
 		globalSearchInput.sendKeys(Keys.ENTER);
@@ -34,7 +34,7 @@ public class Attachments extends base{
 	}
 	@Then("^Clicks StockHeader$")
 	public void clicks_StockHeader() throws Throwable {
-	driver.findElement(By.className("stockHeader")).click();
+	driver.get().findElement(By.className("stockHeader")).click();
 		
 	}
 	
@@ -46,7 +46,7 @@ public class Attachments extends base{
 	@And("^User Clicks Add Note$")
 	public void user_clicks_Add_Note() throws Throwable
 	{
-		driver.findElement(By.name("mainForm:agreementViewloanNotesaddButton")).click();
+		driver.get().findElement(By.name("mainForm:agreementViewloanNotesaddButton")).click();
 		
 	}
 	
@@ -55,7 +55,7 @@ public class Attachments extends base{
 	
 		{
 			//driver.findElement(By.xpath("//input[@id='mainForm:agreementViewloanNotesnotes:0:agreementViewnotesFileUpload:loanNotesnoteFileUpload_trigger']")).click();
-			WebElement element = driver.findElement(By.xpath("//input[@id='mainForm:agreementViewloanNotesnotes:0:agreementViewnotesFileUpload:loanNotesnoteFileUpload_trigger']"));
+			WebElement element = driver.get().findElement(By.xpath("//input[@id='mainForm:agreementViewloanNotesnotes:0:agreementViewnotesFileUpload:loanNotesnoteFileUpload_trigger']"));
 			element.sendKeys("C:\\Users\\a159225\\OneDrive - Standard Bank\\Pictures\\Pictures\\WSFTestDOC1.webp");
 			//C:\\POC\\Testing Documents\\TestDoc1WFS.doc
 		}
@@ -84,7 +84,7 @@ public class Attachments extends base{
 	
 	@Then("^User Clicks save$")
 	public void user_Clicks_save() throws Throwable {
-		driver.findElement(By.id("mainForm:agreementViewloanNotesnotes:0:loanNotessaveButton")).click();
+		driver.get().findElement(By.id("mainForm:agreementViewloanNotesnotes:0:loanNotessaveButton")).click();
 	}
 }
 	

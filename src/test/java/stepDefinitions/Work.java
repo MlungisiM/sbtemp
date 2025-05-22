@@ -30,7 +30,7 @@ public class Work extends base  {
 	public void user_clicks_Work_Admin_Submenu() throws Throwable {
 		base.click("OBJ_workadmin_SubMenu",
 				WFSObjectsDefinition.OBJ_workadmin_SubMenu);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.WaitForPageLoad(5);
 	}
 
@@ -38,7 +38,7 @@ public class Work extends base  {
 	public void user_Clicks_on_Work_category_table() throws Throwable {
 		base.click("OBJ_workcategory_reference",
 				WFSObjectsDefinition.OBJ_workcategory_reference);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.WaitForPageLoad(5);
 	}
 
@@ -46,7 +46,7 @@ public class Work extends base  {
 	public void user_Clicks_Edit() throws Throwable {
 		base
 				.click("OBJ_edit_button", WFSObjectsDefinition.OBJ_edit_button);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.WaitForPageLoad(5);
 	}
 		/*@Given("^User selects Assigned To(.*)$")
@@ -61,7 +61,7 @@ public class Work extends base  {
 			Select selectObject = new Select(selectElement);
 			selectObject.selectByVisibleText("BEManagerT" );
 			base.WaitForPageLoad(5);
-			base.captureEvidence(BaseStepDefs.CurrentScenario);*/
+			//base.captureEvidence(BaseStepDefs.CurrentScenario);*/
 			
 				
 
@@ -78,17 +78,17 @@ public class Work extends base  {
 					selectObject.selectByVisibleText("TesterCSManager");
 							}
 							base.WaitForPageLoad(5);
-							base.captureEvidence(BaseStepDefs.CurrentScenario);*/
+							//base.captureEvidence(BaseStepDefs.CurrentScenario);*/
 	@Given("^User selects Assigned To<BEManagerT>$")
 	public void user_selects_Assigned_To_BEManagerT() throws Throwable {
-		WebElement selectElement = driver.findElement(By.id("mainForm:assignedTo"));
+		WebElement selectElement = driver.get().findElement(By.id("mainForm:assignedTo"));
 		Select selectObject = new Select(selectElement);
 		selectObject.selectByVisibleText("BEManagerT" );
 	}
 		
 	@Given("^User selects Assigned To <TesterCSManager>$")
 	public void user_selects_Assigned_To_TesterCSManager() throws Throwable {
-		WebElement selectElement = driver.findElement(By.id("mainForm:assignedTo"));
+		WebElement selectElement = driver.get().findElement(By.id("mainForm:assignedTo"));
 		Select selectObject = new Select(selectElement);
 		selectObject.selectByVisibleText("TesterCSManager" );}
 		
@@ -96,12 +96,12 @@ public class Work extends base  {
 	@Given("^User Clicks Assign$")
 	public void user_Clicks_Assign() throws Throwable {
 		base.click("OBJ_Assign", WFSObjectsDefinition.OBJ_Assign);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 
 	@Given("^User selects Status \"([^\"]*)\"$")
 	public void user_selects_Status(String arg1) throws Throwable {
-		WebElement selectElement = driver.findElement(By.id("mainForm:status"));
+		WebElement selectElement = driver.get().findElement(By.id("mainForm:status"));
 		Select selectObject = new Select(selectElement);
 		selectObject.selectByVisibleText("Accepted");
 	}
@@ -110,6 +110,6 @@ public class Work extends base  {
 	public void user_Clicks_Change() throws Throwable {
 		base.click("OBJ_Change_button",
 				WFSObjectsDefinition.OBJ_Change_button);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 }

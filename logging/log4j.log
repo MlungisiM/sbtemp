@@ -1,4 +1,15 @@
-17:16:02.214 [TestNG-PoolService-4] INFO  - unable to start null browser
-17:16:03.982 [TestNG-PoolService-3] INFO  - Starting firefox driver
-17:16:04.433 [TestNG-PoolService-2] INFO  - Starting firefox driver
-17:16:05.121 [TestNG-PoolService-1] INFO  - Starting firefox driver
+13:26:40.265 [TestNG-PoolService-3] INFO  - Starting Chrome driver
+13:26:40.265 [TestNG-PoolService-1] INFO  - Starting Chrome driver
+13:26:40.403 [TestNG-PoolService-2] INFO  - Starting Chrome driver
+13:26:40.407 [TestNG-PoolService-4] INFO  - Starting Chrome driver
+13:26:43.018 [TestNG-PoolService-1] INFO  - Total time it took the system to respond is: 2 seconds
+13:26:43.018 [TestNG-PoolService-1] INFO  - browser launched successfully
+13:26:43.444 [TestNG-PoolService-3] INFO  - Total time it took the system to respond is: 3 seconds
+13:26:43.444 [TestNG-PoolService-3] INFO  - browser launched successfully
+13:26:44.219 [TestNG-PoolService-4] INFO  - Total time it took the system to respond is: 3 seconds
+13:26:44.220 [TestNG-PoolService-4] INFO  - browser launched successfully
+13:26:44.220 [TestNG-PoolService-2] INFO  - Total time it took the system to respond is: 0 seconds
+13:26:44.220 [TestNG-PoolService-2] INFO  - browser launched successfully
+13:26:49.868 [TestNG-PoolService-3] INFO  - Browser closed
+13:26:50.884 [TestNG-PoolService-4] INFO  - Browser closed
+13:26:51.047 [TestNG-PoolService-2] INFO  - Browser closed

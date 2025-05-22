@@ -37,19 +37,19 @@ public class PostBatchViaDealerPortal extends base {
 	public void clicks_Dealer_Selection() throws Throwable {
 	   	base.click("OBJ_DealerSelection_SubMenu",
 		WFSObjectsDefinition.OBJ_DealerSelection_SubMenu);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	@Then("^Clicks Dealer from idColumn \"([^\"]*)\"$")
 	public void clicks_Dealer_from_idColumn(String arg1) throws Throwable {
-	    		List<WebElement> table = driver.findElements(By.xpath("//table[@id='mainForm:organisationTable']/tbody/tr"));
-	    		WebElement selectElement = driver.findElement(By
+	    		List<WebElement> table = driver.get().findElements(By.xpath("//table[@id='mainForm:organisationTable']/tbody/tr"));
+	    		WebElement selectElement = driver.get().findElement(By
 	    				.id("mainForm:organisationTable:pageSizeSelection"));
 	    		Select selectObject = new Select(selectElement);
 	    		selectObject.selectByVisibleText("100");
 	    		Thread.sleep(2000);
 	    		 base.click("OBJ_IdColumn44",WFSObjectsDefinition.OBJ_IdColumn44);
-	    	 	 driver.findElement(By.id("mainForm:selectOrganisationButton")).click();
+	    	 	 driver.get().findElement(By.id("mainForm:selectOrganisationButton")).click();
 	}
 	     
 	        {
@@ -63,7 +63,7 @@ public class PostBatchViaDealerPortal extends base {
 	public void user_navigates_to_Payment_Processing2() throws Throwable {
 		base.click("OBJ_PaymentProcessing_MENU",
 				WFSObjectsDefinition.OBJ_PaymentProcessing_MENU);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 
 	@Then("^Clicks Dealer Payment1$")
@@ -80,15 +80,15 @@ public class PostBatchViaDealerPortal extends base {
 	}
 	@Then("^Clicks Make payment$")
 	public void clicks_Make_payment() throws Throwable {
-		WebElement MakePayment = driver.findElement(By.id("mainForm:paymentConfirmButton"));
+		WebElement MakePayment = driver.get().findElement(By.id("mainForm:paymentConfirmButton"));
 		MakePayment.sendKeys(Keys.ENTER);
 		MakePayment.click();
 		Thread.sleep(2000);
-		WebElement msg=driver.findElement(By.id("mainForm:MessageText"));
+		WebElement msg=driver.get().findElement(By.id("mainForm:MessageText"));
 		String text=msg.getText();
-		Assert.assertEquals(text,"Posting has been successfully made");
+		org.testng.Assert.assertEquals(text,"Posting has been successfully made");
 		Thread.sleep(10);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 			}
 		
 }		

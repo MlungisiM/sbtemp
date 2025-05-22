@@ -34,34 +34,34 @@ public class PostSundry extends base {
 	@When("^User clicks on Sundry$")
 	public void user_clicks_on_Sundry() throws Throwable {
 		base.click("OBJ_Sundry_SubMenu", WFSObjectsDefinition.OBJ_Sundry_SubMenu);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@When("^selects  IdColumn \"([^\"]*)\"$")
 	public void selects_IdColumn(String arg1) throws Throwable {
 			base.select("OBJ_dealerTable_page", WFSObjectsDefinition.OBJ_dealerTable_page, "100");
 			try{
 				if(arg1.equals("Motolink")){
-					driver.findElement(
+					driver.get().findElement(
 							By.id("mainForm:dealerTable:6:idColumn"))
 							.click();
 				}
 				else if(arg1.equals("HavalSA")){
-					driver.findElement(
+					driver.get().findElement(
 							By.id("mainForm:dealerTable:3:idColumn"))
 							.click();
 				}
 				else if(arg1.equals("MadibengAuto")){
-					driver.findElement(
+					driver.get().findElement(
 							By.id("mainForm:dealerTable:8:idColumn"))
 							.click();
 				}
 				else if(arg1.equals("MahindraSA")){
-					driver.findElement(
+					driver.get().findElement(
 							By.id("mainForm:dealerTable:2:idColumn"))
 							.click();
 				}
 			base.WaitForPageLoad(5);
-			base.captureEvidence(BaseStepDefs.CurrentScenario);
+			//base.captureEvidence(BaseStepDefs.CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to select the arg1 " +arg1 + " >>> " + e.getMessage());
 			}		
@@ -69,7 +69,7 @@ public class PostSundry extends base {
 
 @When("^User Clicks Select Organisation$")
 public void user_Clicks_Select_Organisation() throws Throwable {
-		driver.findElement(By.xpath("//input[@id='mainForm:selectOrganisation']")).click();
+		driver.get().findElement(By.xpath("//input[@id='mainForm:selectOrganisation']")).click();
 				 
 		
 	}	
@@ -79,18 +79,18 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 		base.input("OBJ_InvoiceNumber", WFSObjectsDefinition.OBJ_InvoiceNumber, arg1);
 		base.click("OBJ_Organisation", WFSObjectsDefinition.OBJ_Organisation);
 		//driver.findElement(By.id("mainForm:organisation")).sendKeys(Keys.ENTER);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@And("^User selects To(.*)$")
 	public void user_selects_To(String To) throws Throwable {
-		driver.findElement(By.xpath("//select[@id='mainForm:organisationSelection']")).sendKeys(To, Keys.ENTER);
+		driver.get().findElement(By.xpath("//select[@id='mainForm:organisationSelection']")).sendKeys(To, Keys.ENTER);
 		//WebElement selectElement = driver.findElement(
 				//By.xpath("//select[@id='mainForm:organisationSelection']"));
 				//Select selectObject = new Select(selectElement);
 		//selectObject.selectByVisibleText("BAIC");
 		//base.select("OBJ_Organisation_Selection", WFSObjectsDefinition.OBJ_Organisation_Selection, To);
 				base.WaitForPageLoad(10);
-				base.captureEvidence(BaseStepDefs.CurrentScenario);
+				//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@And("^User selects DebitCredit1 (.*)$")
 	public void user_selects_DebitCredit1(String DebitCredit) throws Throwable {
@@ -110,13 +110,13 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 	}
 	@And("^User selects Timing (.*)$")
 	public void user_selects_Timing(String Timing) throws Throwable {
-		driver.findElement(By.xpath("//select[@id='mainForm:timingSelection']")).sendKeys(Timing, Keys.ENTER);
+		driver.get().findElement(By.xpath("//select[@id='mainForm:timingSelection']")).sendKeys(Timing, Keys.ENTER);
 		//base.select("OBJ_timingSelection_Dropdown", WFSObjectsDefinition.OBJ_timingSelection_Dropdown, Timing);
 		base.WaitForPageLoad(10);
 }
 	@And("^User selects Item Category (.*)$")
 	public void user_selects_Item_Category(String ItemCategory) throws Throwable {
-		WebElement selectElement = driver.findElement(By
+		WebElement selectElement = driver.get().findElement(By
 				.id("mainForm:itemCategorySelection"));
 		try{
 			if(ItemCategory.equals("Administration Fee")){
@@ -140,7 +140,7 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 				selectObject.selectByVisibleText("Initial Documentation Fee");;
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the ItemCategory " +ItemCategory + " >>> " + e.getMessage());
 		}		
@@ -150,13 +150,13 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 	@And("^User captures Cost (.*)$")
 	public void user_captures_Cost(String Cost) throws Throwable {
 		base.input("OBJ_costInput", WFSObjectsDefinition.OBJ_costInput, Cost);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.WaitForPageLoad(10);
 	}
 		@When("^Clicks Add Item$")
 		public void clicks_Add_Item() throws Throwable {
 			base.click("OBJ_addItemButton", WFSObjectsDefinition.OBJ_addItemButton);
-			base.captureEvidence(BaseStepDefs.CurrentScenario);
+			//base.captureEvidence(BaseStepDefs.CurrentScenario);
 			base.WaitForPageLoad(10);
 		
 		
@@ -164,11 +164,11 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 }
 	@And("^User clicks on Apply$")
 	public void user_clicks_on_Apply() throws Throwable {
-		driver.findElement(
+		driver.get().findElement(
 				By.xpath("//input[@id='mainForm:applyButton']"))
 				.click();	
 		//base.click("OBJ_Apply", WFSObjectsDefinition.OBJ_Apply);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		
 }
 //////////////////////////////////////////////////Sundry from Stock Search///////////////////////////////////////////////////
@@ -178,33 +178,33 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 	{   
 		Thread.sleep(2L);
 		base.input("OBJ_StockSearch_TEXTBOX", WFSObjectsDefinition.OBJ_StockSearch_TEXTBOX,VINNumber);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
-		WebElement textbox = driver.findElement(By
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		WebElement textbox = driver.get().findElement(By
 				.id("mainForm:globalSearchInput"));
 		textbox.sendKeys(Keys.ENTER);
 	}	
 	@And("^User Clicks Loan VIN Number1$")
 	public void user_clicks_loan_vin_number1()throws Throwable
 	{
-		driver.findElement(By.className("stockHeader")).click();
+		driver.get().findElement(By.className("stockHeader")).click();
 		
 	}
 	
 	@And("^User Clicks Options1$")
 	public void user_clicks_options1() throws Throwable	{
-		driver.findElement(By.className("stockSearchMenuItem")).click();
+		driver.get().findElement(By.className("stockSearchMenuItem")).click();
 		
 	}
 
 	@When("^User clicks Sundry Options$")
 	public void user_clicks_Sundry_Options() throws Throwable {
 		base.click("OBJ_Sundry_BUTTON", WFSObjectsDefinition.OBJ_Sundry_BUTTON);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@Then("^Clicks Submit For Review Button$")
 	public void clicks_Submit_For_Review_Button() throws Throwable {
 		base.click("OBJ_Submit_for_Review_Button", WFSObjectsDefinition.OBJ_Submit_for_Review_Button);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 		
 }

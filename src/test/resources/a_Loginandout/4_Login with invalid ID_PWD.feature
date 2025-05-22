@@ -1,5 +1,5 @@
 @TS04
-Feature: To Login to VAF - WFS Application with Invalid ID & Password
+Feature: To Login to Wholesale Finance Software application with Invalid ID & Password
 
   Scenario Outline: Launching the WFS Application
     Given User Launches WFS Application

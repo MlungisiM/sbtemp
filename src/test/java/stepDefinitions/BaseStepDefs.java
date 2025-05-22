@@ -19,14 +19,11 @@ public class BaseStepDefs extends base{
 	    	System.out.println("This is before Scenario: " + scenario.getName().toString());
 	    }
 
-	    @After
-	    public void after(Scenario scenario) throws Exception {
-	    	    if (scenario.isFailed()) {
-	    	    	base.captureEvidence(CurrentScenario);
-	    	    	System.out.println("This is after Scenario: Captured all screenshots" );
-	    	    }	    	
+//	    @After
+//	    public void after(Scenario scenario) throws Exception {
+//	    	    if (scenario.isFailed()) {
+//	    	    	base.captureEvidence(CurrentScenario);
+//	    	    	System.out.println("This is after Scenario: Captured all screenshots" );
+//	    	    }
 	        
 	    }
-	
-
-}

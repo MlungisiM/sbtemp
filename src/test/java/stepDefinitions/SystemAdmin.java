@@ -46,17 +46,17 @@ public class SystemAdmin extends base {
 	@And("^User clicks on CloseSystem$")
 	public void user_clicks_on_CloseSystem() throws Throwable {
 		base.click("OBJ_CloseSystem_Button", WFSObjectsDefinition.OBJ_CloseSystem_Button);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	@When("^User clicks IncrementSystemDate$")
 	public void user_clicks_IncrementSystemDate() throws Throwable {
 		base.click("OBJ_incrementSystemDate_Button", WFSObjectsDefinition.OBJ_incrementSystemDate_Button);
 		Thread.sleep(2);
 		base.checkAlert_Accept();
-		WebDriverWait wait= new WebDriverWait(driver, Duration.ofSeconds(20));
-		wait.until(ExpectedConditions.visibilityOf(driver.findElement(By.id("mainForm:openSystemButton"))));
+		WebDriverWait wait= new WebDriverWait(driver.get(), Duration.ofSeconds(20));
+		wait.until(ExpectedConditions.visibilityOf(driver.get().findElement(By.id("mainForm:openSystemButton"))));
 		base.WaitForPageLoad(30);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		
 	   
 	
@@ -92,9 +92,9 @@ public class SystemAdmin extends base {
 		 //driver.findElement(By.id("mainForm:openSystemButton")).click();
 		//WebElement OpenSystem = driver.findElement(By.xpath("//input[@value='Open System']"));
 		//OpenSystem.sendKeys(Keys.ENTER);
-		driver.findElement(By.xpath("//input[@value='Open System']")).click();
+		driver.get().findElement(By.xpath("//input[@value='Open System']")).click();
 		//base.click("OBJ_OpenSystem_Button", WFSObjectsDefinition.OBJ_OpenSystem_Button);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		/*driver.manage().timeouts().implicitlyWait(50, TimeUnit.SECONDS);
 		WebElement element = driver.findElement(By.id("mainForm:openSystemButton"));
 		Boolean displayed = element.isDisplayed();
@@ -111,7 +111,7 @@ public class SystemAdmin extends base {
 			base.click("OBJ_OpenSystem_Button", WFSObjectsDefinition.OBJ_OpenSystem_Button);
 			System.out.println("System opened successfully from Catch block");		
 			}
-		base.captureEvidence(BaseStepDefs.CurrentScenario);*/
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);*/
 	}
 }
 

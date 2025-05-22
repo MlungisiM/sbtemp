@@ -1,10 +1,12 @@
 package stepDefinitions;
 
 import common.base;
+import org.openqa.selenium.WebDriver;
 import org.testng.ITestListener;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
+import utility.DriverFactory;
 import utility.GlobalVariable;
 import utility.UserDefinedException;
 import io.cucumber.java.en.And;
@@ -13,6 +15,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import utility.testlistener;
 
+import java.sql.DriverManager;
 import java.time.Duration;
 
 @Listeners(testlistener.class)
@@ -23,10 +26,19 @@ public class StepDefinitions extends base {
 	
 	@Given("^User Launches WFS Application$")
 	public void WFS_application_Launch() throws Exception{
-		 StepDefinitions.openBrowser();
-	     System.out.println("Browser opened successfully");
-	     StepDefinitions.navigateTo(GlobalVariable.AUT_URL);
-	     base.captureEvidence(BaseStepDefs.CurrentScenario);
+		try {
+			LaunchBrowser();
+			System.out.println("Browser launched successfully");
+			log.info("browser launched successfully");
+		}
+		catch (Exception e) {
+			e.printStackTrace();
+			e.getMessage();
+			System.out.println("Browser could not launch");
+			log.info("Browser could not launch");
+		}
+	     //StepDefinitions.navigateTo(GlobalVariable.AUT_URL);
+	     ////base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}	
 	
 	@When("^Select the DealingCompany (.*)$")
@@ -61,7 +73,7 @@ public class StepDefinitions extends base {
 	public void User_captures_credentials(String userID, String password) throws Throwable {	
 		base.input("OBJ_UserID_TEXTBOX", WFSObjectsDefinition.OBJ_UserID_TEXTBOX, userID);
 		base.input("OBJ_Password_TEXTBOX", WFSObjectsDefinition.OBJ_Password_TEXTBOX, password);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}	
 	
 	@Then("^User logged onto WFS$")
@@ -69,7 +81,7 @@ public class StepDefinitions extends base {
 		base.click("OBJ_Login_BUTTON", WFSObjectsDefinition.OBJ_Login_BUTTON);
 		System.out.println("Logged on to WFS Successfully");
 		base.WaitForPageLoad(50);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		Thread.sleep(5L);
 	}	
 	
@@ -90,7 +102,7 @@ public class StepDefinitions extends base {
 	@Then("^Close the Browser$")
 	public void User_Closes_Browser() throws Exception{
 		Thread.sleep(5L);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.closeBrowser();
 	}
 }

@@ -22,13 +22,13 @@ public class Administration extends base{
 	@When("^User clicks on Users$")
 	public void user_clicks_on_Users() throws Throwable {
 		base.click("OBJ_Users_SubMenu", WFSObjectsDefinition.OBJ_Users_SubMenu);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	@And("^User clicks on CreateUser$")
 	public void user_clicks_on_CreateUser() throws Throwable {
 		base.click("OBJ_CreateUser_Button", WFSObjectsDefinition.OBJ_CreateUser_Button);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	@And("^User captures UserName (.*)$")
@@ -71,7 +71,7 @@ public class Administration extends base{
 			base.click("OBJ_Department_SupplierAdmin", WFSObjectsDefinition.OBJ_Department_SupplierAdmin);
 		}		
 		base.WaitForPageLoad(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Department " +Department + " >>> " + e.getMessage());	
 		}
@@ -111,7 +111,7 @@ public class Administration extends base{
 		else if(Department.equals("SupplierAdmin")){
 			base.click("OBJ_Department_SupplierAdmin", WFSObjectsDefinition.OBJ_Department_SupplierAdmin);
 		}		
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Department " +Department + " >>> " + e.getMessage());	
 		}
@@ -150,7 +150,7 @@ public class Administration extends base{
 				base.click("OBJ_DealerSelection_TiffanyCars", WFSObjectsDefinition.OBJ_DealerSelection_TiffanyCars);
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_OrgSelect_Button", WFSObjectsDefinition.OBJ_OrgSelect_Button);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Organisation " +Organisation + " >>> " + e.getMessage());	
@@ -169,7 +169,7 @@ public class Administration extends base{
 	
 	@Then("^User clicks on Save$")
 	public void user_clicks_Save() throws Throwable {
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 		base.click("OBJ_Save_Button", WFSObjectsDefinition.OBJ_Save_Button);
 		base.WaitForPageLoad(5);
 	}
@@ -194,7 +194,7 @@ public class Administration extends base{
 			else if(ViewUser.equals("CharneTerblance")){
 				base.click("OBJ_UserSelect_CharneTerblance", WFSObjectsDefinition.OBJ_UserSelect_CharneTerblance);
 			}
-			base.captureEvidence(BaseStepDefs.CurrentScenario);
+			//base.captureEvidence(BaseStepDefs.CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to select the User " +ViewUser + " >>> " + e.getMessage());	
 			}
@@ -204,14 +204,14 @@ public class Administration extends base{
 	public void user_clicks_Enable() throws Throwable {
 		base.click("OBJ_EnableUser_Checkbox", WFSObjectsDefinition.OBJ_EnableUser_Checkbox);
 		base.WaitForPageLoad(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 	
 	@And("^User clicks on ResetPassword$")
 	public void user_clicks_ResetPassword() throws Throwable {
 		base.click("OBJ_ResetPassword_Button", WFSObjectsDefinition.OBJ_ResetPassword_Button);
 		base.WaitForPageLoad(5);
-		base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(BaseStepDefs.CurrentScenario);
 	}
 		
 	@Then("^User clicks on Maintain (.*)$")
@@ -227,7 +227,7 @@ public class Administration extends base{
 			else if(Maintain.equals("View")){
 				base.click("OBJ_View_Button", WFSObjectsDefinition.OBJ_View_Button);
 			}
-			base.captureEvidence(BaseStepDefs.CurrentScenario);
+			//base.captureEvidence(BaseStepDefs.CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to click on Maintain Users " +Maintain + " >>> " + e.getMessage());	
 			}
