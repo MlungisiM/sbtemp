@@ -15,8 +15,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import utility.testlistener;
 
-import java.sql.DriverManager;
-import java.time.Duration;
 
 @Listeners(testlistener.class)
 public class StepDefinitions extends base {

@@ -65,8 +65,8 @@ public class base {
 	public static void LaunchBrowser() throws Exception {
 
 		String browserName = prop.getProperty("browser");
-		//System.clearProperty("hudson.model.DirectoryBrowserSupport.CSP");
-		//System.setProperty("hudson.model.DirectoryBrowserSupport.CSP", "sandbox allow-scripts; default-src 'self'; script-src * 'unsafe-eval'; img-src *; style-src * 'unsafe-inline'; font-src *");
+		System.clearProperty("hudson.model.DirectoryBrowserSupport.CSP");
+		System.setProperty("hudson.model.DirectoryBrowserSupport.CSP", "sandbox allow-scripts; default-src 'self'; script-src * 'unsafe-eval'; img-src *; style-src * 'unsafe-inline'; font-src *");
 		try {
 
 			if ("chrome".equalsIgnoreCase(browserName)) {
@@ -78,18 +78,18 @@ public class base {
 			} else if ("firefox".equalsIgnoreCase(browserName)) {
 				WebDriverManager.firefoxdriver().setup();
 				FirefoxOptions options = new FirefoxOptions(); // Create options for Firefox
-				options.addArguments("--headless"); // Run in headless mode
+				options.addArguments("--headless");// Run in headless mode
 				driver.set(new FirefoxDriver(options));
 				log.info("Starting firefox driver");
 			} else if ("edge".equalsIgnoreCase(browserName)) {
 				WebDriverManager.edgedriver().setup();
 				EdgeOptions options = new EdgeOptions();
-				options.addArguments("--headless");
+				options.addArguments("--headless=new");// Run in headless mode
 				driver.set(new EdgeDriver(options));
 				log.info("Starting Edge driver");
 			}
 			long start = System.currentTimeMillis();
-			driver.get().get("https://cs-tc3-acc059.apak.com/WFS");
+			driver.get().get(prop.getProperty("acc59.url"));
 			long finish = System.currentTimeMillis();
 			long Total = (finish - start) / 1000;
 			driver.get().manage().window().fullscreen();
