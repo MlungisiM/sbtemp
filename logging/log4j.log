@@ -1,8 +1,15 @@
-14:14:31.369 [TestNG-PoolService-3] INFO  - unable to start edge browser
-14:14:31.381 [TestNG-PoolService-3] INFO  - browser launched successfully
-14:14:52.227 [TestNG-PoolService-1] INFO  - unable to start edge browser
-14:14:52.230 [TestNG-PoolService-1] INFO  - browser launched successfully
-14:14:52.361 [TestNG-PoolService-2] INFO  - unable to start edge browser
-14:14:52.361 [TestNG-PoolService-2] INFO  - browser launched successfully
-14:14:59.365 [TestNG-PoolService-4] INFO  - unable to start edge browser
-14:14:59.368 [TestNG-PoolService-4] INFO  - browser launched successfully
+09:08:42.710 [TestNG-PoolService-4] INFO  - Starting Chrome driver
+09:08:42.710 [TestNG-PoolService-3] INFO  - Starting Chrome driver
+09:08:42.710 [TestNG-PoolService-2] INFO  - Starting Chrome driver
+09:08:42.710 [TestNG-PoolService-1] INFO  - Starting Chrome driver
+09:08:45.307 [TestNG-PoolService-1] INFO  - Total time it took the system to respond is: 0 seconds
+09:08:45.307 [TestNG-PoolService-1] INFO  - Browser launched successfully
+09:08:45.401 [TestNG-PoolService-4] INFO  - Total time it took the system to respond is: 2 seconds
+09:08:45.401 [TestNG-PoolService-4] INFO  - Browser launched successfully
+09:08:45.403 [TestNG-PoolService-3] INFO  - Total time it took the system to respond is: 0 seconds
+09:08:45.403 [TestNG-PoolService-3] INFO  - Browser launched successfully
+09:08:45.439 [TestNG-PoolService-2] INFO  - Total time it took the system to respond is: 2 seconds
+09:08:45.439 [TestNG-PoolService-2] INFO  - Browser launched successfully
+09:08:52.034 [TestNG-PoolService-2] INFO  - Browser closed successfully
+09:08:52.034 [TestNG-PoolService-4] INFO  - Browser closed successfully
+09:08:52.202 [TestNG-PoolService-3] INFO  - Browser closed successfully

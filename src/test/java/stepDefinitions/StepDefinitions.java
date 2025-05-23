@@ -1,13 +1,8 @@
 package stepDefinitions;
 
 import common.base;
-import org.openqa.selenium.WebDriver;
-import org.testng.ITestListener;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
-import utility.DriverFactory;
-import utility.GlobalVariable;
 import utility.UserDefinedException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -27,16 +22,16 @@ public class StepDefinitions extends base {
 		try {
 			LaunchBrowser();
 			System.out.println("Browser launched successfully");
-			log.info("browser launched successfully");
+			log.info("Browser launched successfully");
 		}
 		catch (Exception e) {
 			e.printStackTrace();
 			e.getMessage();
-			System.out.println("Browser could not launch");
-			log.info("Browser could not launch");
+			System.out.println("Browser NOT launched successfully");
+			log.info("Browser NOT launched successfully");
 		}
 	     //StepDefinitions.navigateTo(GlobalVariable.AUT_URL);
-	     ////base.captureEvidence(BaseStepDefs.CurrentScenario);
+	     //base.captureEvidence();
 	}	
 	
 	@When("^Select the DealingCompany (.*)$")

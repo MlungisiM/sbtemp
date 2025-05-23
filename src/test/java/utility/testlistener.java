@@ -24,7 +24,7 @@ public class testlistener extends base implements ITestListener{
     @Override
     public void onTestSuccess(ITestResult iTestResult) {
         ITestListener.super.onTestSuccess(iTestResult);
-        String passedTest = iTestResult.getMethod().getDescription();
+        String passedTest = iTestResult.getMethod().getMethodName();
         reporter.config().setDocumentTitle("WFS Automation Execution Results");
         reporter.config().setReportName("WFS Automation Execution Results");
         reporter.config().setTheme(Theme.DARK);

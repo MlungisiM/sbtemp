@@ -110,7 +110,7 @@ public class base {
 			if (driver.get() != null) {
 				driver.get().quit();
 				driver.remove();
-				log.info("Browser closed");
+				log.info("Browser closed successfully");
 			}
 		}
 		catch (Exception e) {
@@ -140,6 +140,20 @@ public class base {
 		return prop;
 	}
 
+	//take screenshot
+	public static void captureEvidence(String screenshotName) throws Exception{
+		TakesScreenshot screenshot = (TakesScreenshot) driver.get();
+		File file = screenshot.getScreenshotAs(OutputType.FILE);
+		try {
+			FileUtils.copyFile(file, new File("./reports/" + screenshotName + ".png"));
+			System.out.println("Screenshot captured successfully");
+			log.info("Screenshot captured successfully");
+		} catch (IOException e) {
+			e.printStackTrace();
+			e.getMessage();
+			log.error("Screenshot NOT captured");
+		}
+	}
 
 	//generate the current date and time
 	public String generateDateTimeString() {
@@ -367,18 +381,7 @@ public  void switchToChildWindow(){
 //		}
 //
 
-	public static void captureEvidence(String screenshotName) throws Exception{
-		TakesScreenshot screenshot = (TakesScreenshot) driver.get();
-		File file = screenshot.getScreenshotAs(OutputType.FILE);
-		try {
-			FileUtils.copyFile(file, new File("./reports/" + screenshotName + ".png"));
-			log.info("Screenshot taken");
-		} catch (IOException e) {
-			e.printStackTrace();
-			e.getMessage();
-			log.info("Could not take the screenshot");
-		}
-	}
+
 
 
 

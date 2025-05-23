@@ -10,7 +10,7 @@ import org.testng.annotations.*;
 		features = "src/test/resources/a_Loginandout/",
 		glue = "stepDefinitions",
 		monochrome = true,
-		plugin = {"pretty","html:target/cucumber-reports"})
+		plugin = {"pretty","html:target/cucumber-reports.html"})
 
 public class testRunner extends AbstractTestNGCucumberTests{
 	@Override
