@@ -1,6 +1,6 @@
-@TS62
+@TS47
 Feature: To Plan Transfer Demo to a Used Asset on WFS
-glhistory
+
 
   Scenario Outline:To Plan Transfer Demo to a Used Asset on WFS
    Launching the WFS Application
@@ -18,10 +18,7 @@ glhistory
 	And User captures ItemDetails"<Variant>" 
 	#And User Clicks on Select Button
 	Then User clicks on Transfer Button
-	
-	
-	
-	
+
  Examples:
 | Schema | UserID | Password |VINNumber	       |ModelYear| Variant|
-| SBSA   | Lufuno | P@ssw0rd |CIVICH123SBSA1120|2022     |1.6L    |
+| SBSA   | Lufuno | P@ssw0rd |PICANTO123SBSA111|2022     |1.6L    |

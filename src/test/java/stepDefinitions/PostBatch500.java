@@ -1,26 +1,18 @@
 package stepDefinitions;
 
-import common.base;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
 import junit.framework.Assert;
-
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
-
-import org.testng.ITestListener;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Listeners;
+import common.base;
 import pageObjects.WFSObjectsDefinition;
-import utility.testlistener;
+import io.cucumber.java.en.Then;
 
-import java.time.Duration;
+import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
-@Listeners(testlistener.class)
-public class PostBatch500 extends base  implements ITestListener{
-
+public class PostBatch500 extends base {
 	// ////////////////////////////////////////////////Posting of Batch from
 	// Payment Processing///////////////////////////////////////////////////
 
@@ -59,7 +51,7 @@ public class PostBatch500 extends base  implements ITestListener{
 			throws Throwable {
 		base.input("OBJ_globalSearch_TextBox",
 				WFSObjectsDefinition.OBJ_globalSearch_TextBox, DealerName);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 		WebElement textbox = driver.get().findElement(By
 				.name("mainForm:organisationTable_globalSearch_Input"));
 		textbox.sendKeys(Keys.ENTER);
@@ -119,8 +111,8 @@ public class PostBatch500 extends base  implements ITestListener{
 		Thread.sleep(2000);
 		WebElement msg=driver.get().findElement(By.id("mainForm:MessageText"));
 		String text=msg.getText();
-		org.testng.Assert.assertEquals(text,"Posting has been successfully made");
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		Assert.assertEquals(text,"Posting has been successfully made");	
+		base.captureEvidence(CurrentScenario);
 			}
 		
 			}

@@ -51,7 +51,7 @@ Feature: To Create the Loan for Used Car from Loan Management on WFS
 
     Examples:  
       | Schema | UserID| Password |UserID1    | Password1 | Dealer   | FP    |InvoiceNumber |MMCode   | Vin              | RegistrationNumber| ModelYear|Kilometres |GrossCost  | TitleReference | Narrative | Make     | Model | Variant             |  Narrative | AlertStatus  | ApproverComments |Identification|
-      | SBSA   | Lufuno| P@ssw0rd |BEManagerT|P@ssw0rd  | Kelston | UsedP |J002VERSION708  |26530380 | MAZDACV823SBSA113| HPR389GP		   |  2020    |100000     |9000	    | Used0003       | Override  | HYUNDAI  | VENUE | VENUE 1.6 EXECUTIVE |  Override  | OVERRIDDEN   | Approved         |MAZDACV823SBSA113|
+      | SBSA   | Lufuno| P@ssw0rd |BEManagerT|P@ssw0rd  | Kelston | UsedP |J003VERSION813  |26530380 | PEC27AV569LOAN55A| HQS489GP		   |  2020    |100000     |8000	    | Used0003       | Override  | HYUNDAI  | VENUE | VENUE 1.6 EXECUTIVE |  Override  | OVERRIDDEN   | Approved         |PEC27AV569LOAN55A|
       
 
 

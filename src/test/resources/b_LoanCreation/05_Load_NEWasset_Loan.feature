@@ -14,12 +14,12 @@ Feature: To Create the Loan for New Car from Loan Management on WFS
     	# HavalNewP, MahindraNewP
     And User captures LoanDetails <InvoiceNumber>
     And User captures ItemDetails "<Make>" "<Model>" "<Derivative>"
-    And User captures DescriptiveData <Vin>
+    And User captures DescriptiveData
 	And User captures FinancialDetails <GrossCost>
 	And User captures OverrideDetails "<AlertStatus>" "<Narrative>" "<ApproverComments>"
 	And User selects Overrridden on AlertStatus
 	And User clicks on Accept Button	
-	And User Confirms the Loan
+	Then User Confirms the Loan
 	#And User clicks on Accept Button
 	#And User Confirms the Loan
 	#And User Logout from WFS Application 
@@ -39,9 +39,9 @@ Feature: To Create the Loan for New Car from Loan Management on WFS
     #Then User confirms the Logout
 	
 
-    Examples: 
-      | Schema | UserID| Password|UserID1|Password1  | InvoiceNumber    | Make | Model  | Derivative | Vin              | GrossCost | Dealer   |IdColumn1| FP        | Narrative |Narrative | AlertStatus  | ApproverComments |Identification   |
-      | SBSA   | Lufuno| P@ssw0rd|BEManagerT|P@ssw0rd| SBSAVersion708_A | Tata | Indigo | 16   	  | CITROENV813SBSA17| 16000	 | Kelston |MahindraSA | MahindraNewP | Override  |Override  | OVERRIDDEN   | Approved         |CITROENV813SBSA17|
+    Examples:
+      | Schema | UserID | Password | UserID1    | Password1 | InvoiceNumber    | Make | Model  | Derivative |  | GrossCost | Dealer  | IdColumn1  | FP           | Narrative | Narrative | AlertStatus | ApproverComments | Identification    |
+      | SBSA   | Lufuno | P@ssw0rd | BEManagerT | P@ssw0rd  | SBSAVersion813_A | Tata | Indigo | 16         |  | 18000     | Kelston | MahindraSA | MahindraNewP | Override  | Override  | OVERRIDDEN  | Approved         | MLUNV349LOAN42224 |
 
 
 

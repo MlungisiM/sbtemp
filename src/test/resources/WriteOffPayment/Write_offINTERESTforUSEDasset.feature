@@ -23,4 +23,4 @@ Feature: To Write Off Interest for Used Asset from Payment Processing on WFS
     Then User posts the Transaction
   Examples: 
       | Schema | UserID| Password | PaymentOrgType|PaymentCategory|DebitCredit| WriteOffInterest|GlobalSearch1 | Organisation |VINNumber        |
-      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 1790.14	        |31108217       | TiffanyCars  |MAZDA123SBSA11111|
+      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 1016.55	        |31109449       | TiffanyCars  |WF0DXXGAKDEG56057|

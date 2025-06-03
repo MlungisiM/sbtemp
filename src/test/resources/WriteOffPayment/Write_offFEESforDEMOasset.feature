@@ -24,4 +24,4 @@ Feature: To Write Off Fees for Demo Asset from Payment Processing on WFS
     
   Examples: 
       | Schema | UserID| Password | PaymentOrgType|PaymentCategory|DebitCredit| WriteOffAmount|GlobalSearch | Organisation |VINNumber        |
-      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 90            |	31108135    | Kelston      |JOLION123SBSA1111|
+      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 90            |	31109525    | Kelston      |NAVARA123SBSA1111|

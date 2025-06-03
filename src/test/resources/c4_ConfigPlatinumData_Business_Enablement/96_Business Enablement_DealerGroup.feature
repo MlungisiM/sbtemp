@@ -20,5 +20,5 @@ Feature: Create Dealer Group on WFS
   
 Examples: 
 |Schema|UserID |Password |Reference                |Name            |Type      |Organisation Type|IdColumn    |PageSizeSelection|  
-|SBSA  |Lufuno |P@ssw0rd |Lufo Motor GroupTest     |Lufo Motor Group|Nomination|Dealer           |LUFOCARSTEST|100              |   
+|SBSA  |Lufuno |P@ssw0rd |Lufo Motor GroupTest1     |Lufo Motor Group|Nomination|Dealer           |LUFOCARSTEST|100              |   
    

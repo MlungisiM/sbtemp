@@ -21,4 +21,4 @@ Feature: To recover the supplier payout for New Loan
   
     Examples: 
       | Schema | UserID    | Password | PaymentOrgType | DebitCredit | CashPosting| GlobalSearch     | Organisation|
-      | SBSA   | Lufuno    | P@ssw0rd | Supplier       | Debit       | 16000      | CITROENV813SBSA15| MahindraSA   |
+      | SBSA   | Lufuno    | P@ssw0rd | Supplier       | Debit       | 18000      | AECNV249LOAN42224| MahindraSA   |

@@ -1,10 +1,11 @@
 package utility;
 
 import java.util.Properties;
+import common.base;
 
 import org.openqa.selenium.By;
 
-public class ObjectMap {
+public class ObjectMap extends base{
 	
 	public static Properties OR;
 	

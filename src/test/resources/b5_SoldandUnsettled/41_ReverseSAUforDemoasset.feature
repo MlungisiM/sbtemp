@@ -1,7 +1,7 @@
-@TS59
-Feature: To Reverse SAU for Demo asset  after Month End
+@TS41
+Feature: To Reverse SAU for Demo asset  
 
-  Scenario Outline: Reverse SAU for Demo asset after Month end.
+  Scenario Outline: Reverse SAU for Demo asset
     Given User Launches WFS Application
     When Select the DealingCompany <Schema>
     	#List of Schemas are SBSA, SBNA, SBSZ, SBSAIA, SBKE, SBBW	
@@ -9,11 +9,10 @@ Feature: To Reverse SAU for Demo asset  after Month End
     And User logged onto WFS
     And Enter Loan VIN number  <VINNumber>  
 	And User Clicks Loan VIN Number 
-	And User Clicks Options
-	And User Clicks Reverse SAU Button
+	And User Clicks Reverse SAU Options
 	Then User Clicks on Reverse Button
 
   
     Examples: 
       | Schema | UserID    | Password | VINNumber        |AlertStatus|
-      | SBSA   | Lufuno    | P@ssw0rd | QECDEOV549LOAN43A|OVERRIDDEN|
+      | SBSA   | Lufuno    | P@ssw0rd | POLOVVW123SBSA111|OVERRIDDEN|

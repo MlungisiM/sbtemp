@@ -20,5 +20,5 @@ Feature: Create Supplier Group on WFS
   
 Examples: 
 |Schema|UserID |Password |Reference                |Name               |Type               |IdColumn    |PageSizeSelection|  
-|SBSA  |Lufuno |P@ssw0rd |Lufo Supplier GroupTest  |Lufo Supplier Group|Plan Supplier Group|TATASATest  |100              |   
+|SBSA  |Lufuno |P@ssw0rd |Lufo Supplier GroupTest1  |Lufo Supplier Group|Plan Supplier Group|TATASATest  |100              |   
    

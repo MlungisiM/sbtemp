@@ -21,4 +21,4 @@ Feature: To make a Payout to Supplier after successful Loan creation
   
     Examples: 
       | Schema | UserID| Password | PaymentOrgType | DebitCredit | CashPosting | GlobalSearch     | Organisation |
-      | SBSA   | Lufuno| P@ssw0rd | Supplier       | Credit      | 12000       | DEJDE1V706LOAN54B| MahindraSA      |
+      | SBSA   | Lufuno| P@ssw0rd | Supplier       | Credit      | 11000       | QACDE4V659LOAN64A| MahindraSA      |

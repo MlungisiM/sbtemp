@@ -188,7 +188,7 @@ public class WFSObjectsDefinition extends base {
 // SBSA Supplier Selection List:
 public static final String OBJ_RenaultSA ="|id|mainForm:organisationTable:0:idColumn";
 public static final String OBJ_TACSA ="|id|mainForm:organisationTable:2:idColumn";
-public static final String OBJ_RefMahindraSA ="|id|mainForm:organisationTable:3:idColumn";
+public static final String OBJ_RefMahindraSA ="|id|mainForm:organisationTable:1:idColumn";
 public static final String OBJ_RefHavalSA ="|id|mainForm:organisationTable:9:idColumn";
 
 //public static final String OBJ_Dealerslist_Dropdown = "|id|mainForm:organisationTable:pageSizeSelection";
@@ -216,8 +216,8 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
 	//public static final String OBJ_MahindraDemoP_Link = "||//a[@title='MahindraDem-P']";
 	public static final String OBJ_MahindraDemoP = "|id|mainForm:selectionTable:7:reference";
 	public static final String OBJ_MahindraDemoPlan = "|id|mainForm:selectionTable:1:reference";
-	public static final String OBJ_MahindraNewP_Link = "||//a[@title='MahindraNew-P']";
-	public static final String OBJ_MahindraNewPlan = "|id|mainForm:selectionTable:5:reference";
+	//public static final String OBJ_MahindraNewP_Link = "||//a[@title='MahindraNew-P']";
+	public static final String OBJ_MahindraNewPlan = "|id|mainForm:selectionTable:5:j_id_3a";
 	//public static final String OBJ_UsedP_Link = "||//a[@title='Used-P']";
 	public static final String OBJ_UsedP = "|id|mainForm:selectionTable:31:reference";
 	public static final String OBJ_UsedPlan = "|id|mainForm:selectionTable:12:reference";
@@ -270,7 +270,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
 	public static final String OBJ_Skip_Button = "|id|mainForm:skipButton";
 	public static final String OBJ_InvoiceNumber_TEXTBOX = "|id|mainForm:agreementInvoices:0:invoiceNumber";
 	public static final String OBJ_Organisation = "|id|mainForm:organisation";
-	public static final String OBJ_ItemDescription_HyperLink = "|id|mainForm:items:0:itemLink";
+	public static final String OBJ_NewPassenger_HyperLink = "|id|mainForm:items:0:itemLink";
 	public static final String OBJ_Make_Dropdown = "|id|mainForm:j_id_22_2_1_4_1_1_2";
 	public static final String OBJ_Model_Dropdown = "|id|mainForm:j_id_22_2_1_4_2_1_2";
 	public static final String OBJ_Variant_Dropdown = "|id|mainForm:j_id_22_2_1_4_3_1_2";
@@ -355,7 +355,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
 	//public static final String OBJ_SubHeader = "|class|subHeader"; //Available Transactions
 	public static final String OBJ_PostingReference_TEXTBOX = "|id|mainForm:postingReference";
 	public static final String OBJ_cashPostingTransaction_Table="|xpath|=//input[@id='mainForm:cashPostingTransactionTable:globalSearch']";
-	public static final String OBJ_GlobalSearch_Tab= "|xpath|//body[1]/form[1]/div[1]/main[1]/div[2]/div[10]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[1]/td[1]";
+	public static final String OBJ_GlobalSearch_Tab= "|xpath|\"//*[@id=\\\"mainForm:internalAccountTransactionTable_globalSearch_Input\\\"]/tbody/tr/td[1]\"";
 	public static final String OBJ_GlobalSearch_Table="|xpath|=//html/body/form/div/div[6]/div[5]/div[2]/div[9]/table/thead/tr[2]/td/table/tbody/tr/td[1]/table/tbody/tr/td[1]";//Global Search
 	public static final String OBJ_GlobalSearch_Posting= "|id|mainForm:cashPostingTransactionTable:globalSearch"; 
 	public static final String OBJ_GlobalSearch= "|xpath|////input[@globalSearch='Button'])[3]"; 
@@ -475,7 +475,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
     public static final String OBJ_globalSearch_TextBox="|id|mainForm:organisationTable:globalSearch";
     //public static final String OBJ_globalSearch_OrganisationTable="|xpath|/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[4]/div[1]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[1]/td[2]/input[1]";
     public static final String OBJ_internalAccount_TextBox="|id|mainForm:internalAccountTransactionTable:globalSearch";
-    public static final String OBJ_DealerName_TEXTBOX = "|id|mainForm:data_DealerName";//driver.findElement(By.xpath("xpath")).sendKeys(Keys.ENTER);
+    public static final String OBJ_DealerName_TEXTBOX = "|id|mainForm:data_DealerName";//driver.get().findElement(By.xpath("xpath")).sendKeys(Keys.ENTER);
     public static final String OBJ_organisationTable_apakTableSearchButton="|id|=mainForm:organisationTable_apakTableSearchButton";
     public static final String OBJ_Table_SizeSelection = "|id|mainForm:organisationSelectionTable:pageSizeSelection";
     public static final String OBJ_organisationTable_Column = "|id|mainForm:organisationTable:0:idColumn";
@@ -552,7 +552,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
     public static final String OBJ_idplanTable_globalSearch ="|id|mainForm:id_planTable:globalSearch";
     public static final String OBJ_vrm_TEXTBOX ="|id|mainForm:data_vrm";
     public static final String OBJ_selectButton ="|id|mainForm:selectButton";
-    public static final String OBJ_SupplierName_TEXTBOX = "|id|mainForm:data_SupplierName";//driver.findElement(By.xpath("xpath")).sendKeys(Keys.ENTER);
+    public static final String OBJ_SupplierName_TEXTBOX = "|id|mainForm:data_SupplierName";//driver.get().findElement(By.xpath("xpath")).sendKeys(Keys.ENTER);
     public static final String OBJ_Update_button ="|id|mainForm:update";
     public static final String OBJ_main ="|id|main";     
     

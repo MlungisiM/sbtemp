@@ -19,4 +19,4 @@ Feature: To Reverse the Settled Loan of Demo asset
   
     Examples: 
       | Schema | UserID    | Password | Identification   |
-      | SBSA   | Lufuno    | P@ssw0rd | CIVICH133SBSA1126| 
+      | SBSA   | Lufuno    | P@ssw0rd | QECDE1V649LOAN44A| 

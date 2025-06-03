@@ -1,7 +1,7 @@
-@TS56
-Feature: To Reverse SAU for Demo asset  
+@TS42
+Feature: To Reverse SAU for Used asset  
 
-  Scenario Outline: Reverse SAU for Demo asset
+  Scenario Outline: Reverse SAU for Used asset
     Given User Launches WFS Application
     When Select the DealingCompany <Schema>
     	#List of Schemas are SBSA, SBNA, SBSZ, SBSAIA, SBKE, SBBW	
@@ -15,4 +15,4 @@ Feature: To Reverse SAU for Demo asset
   
     Examples: 
       | Schema | UserID    | Password | VINNumber        |AlertStatus|
-      | SBSA   | Lufuno    | P@ssw0rd | QECDEOV549LOAN44A|OVERRIDDEN|
+      | SBSA   | Lufuno    | P@ssw0rd | PEC56AV569LOAN55A|OVERRIDDEN |

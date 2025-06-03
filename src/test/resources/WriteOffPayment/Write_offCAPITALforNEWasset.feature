@@ -23,4 +23,4 @@ Feature: To Write Off Capital for New Asset from Payment Processing on WFS
     Then User posts the Transaction
   Examples: 
       | Schema | UserID| Password | PaymentOrgType|PaymentCategory2|DebitCredit| WriteOffAmount|GlobalSearch     | Organisation |
-      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Other           |Debit      | 16000         |QECNV349LOAN42224| Motolink     |
+      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Other           |Debit      | 120000         |TOYCORSBSA813001N| Kelston     |

@@ -17,4 +17,4 @@ Feature: To Attach same name documents on a Loan
   
     Examples: 
       | Schema | UserID    | Password | VINNumber        |FilPath                                                          |
-      | SBSA   | Lufuno    | P@ssw0rd | CIVICH123SBSA1117|"C:\Users\a159225\OneDrive - Standard Bank\Pictures\TESTDOC1.jpg"|
+      | SBSA   | Lufuno    | P@ssw0rd |TATAOENV833SBSA29 |"C:\Users\a159225\OneDrive - Standard Bank\Pictures\TESTDOC1.jpg"|

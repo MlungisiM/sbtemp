@@ -37,4 +37,4 @@ Feature: To Rescind the New asset Loan
   
     Examples: 
       | Identification   | Schema|UserID|Password|UserID1   | Password1|GlobalSearch     |
-      | UEJ25DV706LOAN54B| SBSA  |Lufuno|P@ssw0rd|BEManagerT| P@ssw0rd |MAZDACV823SBSA112|
+      | PEC55DV569LOAN54A| SBSA  |Lufuno|P@ssw0rd|BEManagerT| P@ssw0rd |PEC55DV569LOAN54A|

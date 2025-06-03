@@ -11,6 +11,10 @@ import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.*;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.commons.io.FileUtils;
@@ -45,7 +49,7 @@ import static utility.GlobalVariable.AUT_MAX_WAIT;
 public class base {
 
 	protected static final ThreadLocal <WebDriver>driver = new ThreadLocal<>();
-	WebDriver webdriver;
+	//WebDriver webdriver;
 	public static Actions actions;
 	public String parentWindow = null;
 	public static Logger log = LogManager.getLogger(base.class);
@@ -61,7 +65,6 @@ public class base {
 	}
 
 
-
 	public static void LaunchBrowser() throws Exception {
 
 		String browserName = prop.getProperty("browser");
@@ -72,7 +75,7 @@ public class base {
 			if ("chrome".equalsIgnoreCase(browserName)) {
 				WebDriverManager.chromedriver().setup();
 				ChromeOptions options = new ChromeOptions();// Create options for Firefox
-				options.addArguments("--headless=new");// Run in headless mode
+				//options.addArguments("--headless=new");// Run in headless mode
 				driver.set(new ChromeDriver(options));
 				log.info("Starting Chrome driver");
 			} else if ("firefox".equalsIgnoreCase(browserName)) {
@@ -92,10 +95,13 @@ public class base {
 			driver.get().get(prop.getProperty("acc59.url"));
 			long finish = System.currentTimeMillis();
 			long Total = (finish - start) / 1000;
-			driver.get().manage().window().fullscreen();
+			driver.get().manage().window().maximize();
 			driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 			System.out.println("Total time it took the system to respond is: " + Total + " seconds");
 			log.info("Total time it took the system to respond is: " + Total + " seconds");
+			driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			actions = new Actions(driver.get());
+
 		} catch (Exception e) {
 			e.printStackTrace();
 			System.out.print("unable to start " + browserName + " browser");
@@ -180,7 +186,7 @@ public class base {
 		String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
 		StringBuilder salt = new StringBuilder();
 		Random rnd = new Random();
-		while (salt.length() < 10) { // length of the random string.
+		while (salt.length() < 17) { // length of the random string.
 			int index = (int) (rnd.nextFloat() * SALTCHARS.length());
 			salt.append(SALTCHARS.charAt(index));
 		}
@@ -305,8 +311,12 @@ public  void switchToChildWindow(){
 	        wait.until(ExpectedConditions.alertIsPresent());
 	        Alert alert = driver.get().switchTo().alert();
 	        alert.accept();
+			log.info("Alert is accepted");
 	     
 	    } catch (Exception e) {
+			e.printStackTrace();
+			e.getMessage();
+			log.error("Alert could not be accepted");
 	    }
 	}
 	
@@ -316,8 +326,12 @@ public  void switchToChildWindow(){
 	        wait.until(ExpectedConditions.alertIsPresent());
 	        Alert alert = driver.get().switchTo().alert();
 	        alert.dismiss();
+			log.info("Alert is declined");
 	     
 	    } catch (Exception e) {
+			e.printStackTrace();
+			e.getMessage();
+			log.error("Alert could not be declined");
 	    }
 	}
 	
@@ -382,25 +396,22 @@ public  void switchToChildWindow(){
 //
 
 
+	public static void captureEvidence(Scenario result) throws Exception{
+		try{
+			byte[] screenshotBytes = ((TakesScreenshot) driver.get()).getScreenshotAs(OutputType.BYTES);
+			Thread.sleep(2000);
+			result.attach(screenshotBytes, "image/png", "screenshot taken");
+
+		}catch(Exception e){
+			throw new UserDefinedException("Unable to capture screenshot -- "+e.getMessage());
+		}
+	}
 
 
-
-//	public static void captureEvidence(Scenario result) throws Exception{
-//		try{
-//			byte[] screenshotBytes = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-//			Thread.sleep(2000);
-//			result.attach(screenshotBytes, "image/png", "screenshot taken");
-//
-//		}catch(Exception e){
-//			throw new UserDefinedException("Unable to capture screenshot -- "+e.getMessage());
-//		}
-//	}
-	
-				
-//	public static void uploaddocument(String filename) throws AWTException, IOException{
-//			WebElement flname=driver.findElement(By.name("file"));
-//			flname.sendKeys((filename).replace("\"", ""));
-//		}
+	public static void uploaddocument(String filename) throws AWTException, IOException{
+			WebElement flname=driver.get().findElement(By.name("file"));
+			flname.sendKeys((filename).replace("\"", ""));
+		}
 		
 	public void waitFor(String object, String data) throws Exception{
 		try{
@@ -507,8 +518,8 @@ public  void switchToChildWindow(){
 	/*public static void input(String UIName, String objTechName,
 			int data) {
 		try{
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(GlobalVariable.AUT_MAX_WAIT));
-			WebElement element = driver.findElement(ObjectMap.getLocator(objTechName));
+			WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(GlobalVariable.AUT_MAX_WAIT));
+			WebElement element = driver.get().findElement(ObjectMap.getLocator(objTechName));
 			wait.until(ExpectedConditions.visibilityOf(element));
 			element.clear();
 			element.sendKeys(data);

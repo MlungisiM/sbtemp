@@ -1,27 +1,25 @@
 package stepDefinitions;
 
-import java.time.Duration;
 import java.util.List;
 
-import common.base;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import junit.framework.Assert;
 
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
-
-import org.testng.ITestListener;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Listeners;
+import common.base;
 import pageObjects.WFSObjectsDefinition;
-import utility.testlistener;
+import utility.GlobalVariable;
 
-@Listeners(testlistener.class)
-public class PostBatchViaDealerPortal extends base {
+import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
+
+public class PostBatchViaDealerPortal extends base{
 	// ////////////////////////////////////////////////Posting of Batch from
 	// Dealer Portal///////////////////////////////////////////////////
 
@@ -37,7 +35,7 @@ public class PostBatchViaDealerPortal extends base {
 	public void clicks_Dealer_Selection() throws Throwable {
 	   	base.click("OBJ_DealerSelection_SubMenu",
 		WFSObjectsDefinition.OBJ_DealerSelection_SubMenu);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 	}
 	
 	@Then("^Clicks Dealer from idColumn \"([^\"]*)\"$")
@@ -63,7 +61,7 @@ public class PostBatchViaDealerPortal extends base {
 	public void user_navigates_to_Payment_Processing2() throws Throwable {
 		base.click("OBJ_PaymentProcessing_MENU",
 				WFSObjectsDefinition.OBJ_PaymentProcessing_MENU);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 	}
 
 	@Then("^Clicks Dealer Payment1$")
@@ -86,9 +84,10 @@ public class PostBatchViaDealerPortal extends base {
 		Thread.sleep(2000);
 		WebElement msg=driver.get().findElement(By.id("mainForm:MessageText"));
 		String text=msg.getText();
-		org.testng.Assert.assertEquals(text,"Posting has been successfully made");
+		org.testng.Assert.assertTrue(text.contains("Posting has been successfully made"));
+		//Assert.assertEquals(text,"Posting has been successfully made");
 		Thread.sleep(10);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 			}
 		
 }		

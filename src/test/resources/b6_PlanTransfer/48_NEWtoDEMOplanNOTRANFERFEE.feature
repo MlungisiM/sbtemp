@@ -1,4 +1,4 @@
-@TS61
+@TS48
 Feature: To Plan Transfer New to a Demo Asset on WFS
 
   Scenario Outline:To Plan Transfer New to a Demo Asset on WFS
@@ -17,9 +17,6 @@ Feature: To Plan Transfer New to a Demo Asset on WFS
 	#And User Clicks on Select Button
 	Then User clicks on Transfer Button
 	
-	
-	
-	
  Examples:
 | Schema | UserID | Password |VINNumber	       |RegistrationNumber|Kilometres|
-| SBSA   | Lufuno | P@ssw0rd |RRKKIOK123SBSA112|LWT556			  |36000     |
+| SBSA   | Lufuno | P@ssw0rd |QECNV549LOAN42114|LWT656			  |36000     |

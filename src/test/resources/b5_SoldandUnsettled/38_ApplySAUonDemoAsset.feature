@@ -1,7 +1,7 @@
-@TS65
-Feature: To Amend Interest free Period on New Asset to maturity date on WFS
+@TS38
+Feature: To Apply SAU on Demo Asset on WFS
 
-  Scenario Outline:To Amend charging profile on New Asset
+  Scenario Outline:To Apply SAU on Demo Asset
    Launching the WFS Application
     Given User Launches WFS Application
     When Select the DealingCompany <Schema>
@@ -10,14 +10,14 @@ Feature: To Amend Interest free Period on New Asset to maturity date on WFS
 	And User logged onto WFS
 	And Enter Loan VIN number  <VINNumber>  
 	And User Clicks Loan VIN Number 
-	And User Clicks View
-	And User Clicks Charging Profile Amend
-	And user Selects Maturity Date
+	And User Clicks Options
+	And User Clicks Apply SAU Options
+	And User selects Overrridden on AlertStatus
 	And User clicks on Apply
 	
 	
 	
 	
  Examples:
-| Schema | UserID | Password |VINNumber	       |Month|Year|
-| SBSA   | Lufuno | P@ssw0rd |PECNV539LOAN42114|June |2025|
+| Schema | UserID | Password |VINNumber	       |AlertStatus| 
+| SBSA   | Lufuno | P@ssw0rd |POLOVVW123SBSA111|OVERRIDDEN |

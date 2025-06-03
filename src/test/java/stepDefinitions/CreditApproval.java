@@ -1,36 +1,34 @@
 package stepDefinitions;
 
-import common.base;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 
-import org.testng.ITestListener;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Listeners;
+import common.base;
 import pageObjects.WFSObjectsDefinition;
 import utility.UserDefinedException;
-import utility.testlistener;
 
-import java.time.Duration;
+import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
 
-@Listeners(testlistener.class)
-public class CreditApproval extends base {
-
-	//////////////////////////////////////////////////Load a Credit Approval///////////////////////////////////////////////////
+public class CreditApproval extends base{
+		
+//////////////////////////////////////////////////Load a Credit Approval///////////////////////////////////////////////////
 	public Object objDriver;
 	public Object element;
 	private static final String RegistrationNumber = null;
 	@Then("^User navigates to LoanManagementMenu$")
 	public void user_navigates_to_LoanManagementMenu() throws Throwable {
 	 base.click("OBJ_LoanManagement_Menu", WFSObjectsDefinition.OBJ_LoanManagement_Menu);
-	//base.captureEvidence(BaseStepDefs.CurrentScenario);
+	base.captureEvidence(CurrentScenario);
 	}
 	@Then("^Clicks on Credit Approval$")
 	public void clicks_on_Credit_Approval() throws Throwable {
 	   	base.click("OBJ_credit_approval", WFSObjectsDefinition.OBJ_credit_approval);
-	   	//base.captureEvidence(BaseStepDefs.CurrentScenario);
+	   	base.captureEvidence(CurrentScenario);
 	}
 	@Then("^Clicks on Create$")
 	   	public void clicks_on_Create() throws Throwable {
@@ -49,14 +47,14 @@ public class CreditApproval extends base {
 	public void user_captures_SupplierName_in_the_TEXTBOX(String SupplierName) throws Throwable {
 		base.input("OBJ_globalSearch_TextBox",
 				WFSObjectsDefinition.OBJ_globalSearch_TextBox, SupplierName);
-		  		//base.captureEvidence(BaseStepDefs.CurrentScenario);
-				WebElement textbox = driver.findElement(By
+		  		base.captureEvidence(CurrentScenario);
+				WebElement textbox = driver.get().findElement(By
 						.name("mainForm:organisationTable_globalSearch"));
 				textbox.sendKeys(Keys.ENTER);
-				driver.findElement(
+				driver.get().findElement(
 						By.id("mainForm:organisationTable:0:companyNameColumn"))
 						.click();
-		  		driver.findElement(By.id("mainForm:selectOrganisationButton")).click();*/
+		  		driver.get().findElement(By.id("mainForm:selectOrganisationButton")).click();*/
 
 @When("^selects  IdColumn2 \"([^\"]*)\"$")
 public void selects_IdColumn2(String arg1) throws Throwable {
@@ -85,8 +83,8 @@ public void selects_IdColumn2(String arg1) throws Throwable {
 						By.id("mainForm:organisationTable:0:idColumn"))
 						.click();
 			}
-			base.WaitForPageLoad(5);
-			//base.captureEvidence(BaseStepDefs.CurrentScenario);
+			base.WaitForPageLoad(5);			
+			base.captureEvidence(CurrentScenario);
 			base.click("OBJ_Select_HyperLink", WFSObjectsDefinition.OBJ_Select_HyperLink);
 			}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Supplier " +arg1 + " >>> " + e.getMessage());	
@@ -108,7 +106,7 @@ public void selects_IdColumn2(String arg1) throws Throwable {
 		public void user_captures_DemoDescriptiveData(String Vin, String RegistrationNumber) throws Throwable {
 		base.input("OBJ_Vin_TEXTBOX", WFSObjectsDefinition.OBJ_Vin_TEXTBOX, Vin);
 		base.input("OBJ_RegistrationNumber_TEXTBOX", WFSObjectsDefinition.OBJ_RegistrationNumber_TEXTBOX, RegistrationNumber);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 		Thread.sleep(2);
 }
 	@Then("^User clicks on Update$")
@@ -116,7 +114,7 @@ public void selects_IdColumn2(String arg1) throws Throwable {
 	    base.click("OBJ_Update_button",WFSObjectsDefinition.OBJ_Update_button);
 	    driver.get().findElement(By.id("mainForm:update")).click();
 	    base.click("OBJ_main",WFSObjectsDefinition.OBJ_main);
-	    //base.captureEvidence(BaseStepDefs.CurrentScenario);
+	    base.captureEvidence(CurrentScenario);
 		Thread.sleep(2);
 }
 }

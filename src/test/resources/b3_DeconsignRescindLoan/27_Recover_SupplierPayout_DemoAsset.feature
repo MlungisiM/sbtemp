@@ -14,6 +14,6 @@ Feature: To recover the supplier payout for DEMO Loan
 	And User captures GlobalSearch "<GlobalSearch>"
     Then User posts the Transaction
   
-    Examples:
-      | PaymentOrgType | DebitCredit | CashPosting | GlobalSearch      | Organisation |
-      | Supplier       | Debit       | 12000       | CIVICH133SBSA1116 | MahindraSA   |
+    Examples: 
+      | PaymentOrgType | DebitCredit | CashPosting | GlobalSearch     | Organisation |
+      | Supplier       | Debit       | 12000       | QACDE3V649LOAN64A| MahindraSA   |

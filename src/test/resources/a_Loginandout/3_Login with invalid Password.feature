@@ -1,5 +1,5 @@
 @TS03
-Feature: To Login to the Wholesale Finance Software application with Invalid Password
+Feature: To Login to VAF - WFS Application with Invalid Password
 
   Scenario Outline: Launching the WFS Application
     Given User Launches WFS Application
@@ -9,6 +9,6 @@ Feature: To Login to the Wholesale Finance Software application with Invalid Pas
 	And User logged onto WFS
 	Then Close the Browser
   
-    Examples:
-      | Schema | UserID | Password |
-      | SBSA   | Luf    | Passc0de |
+    Examples: 
+      | Schema | UserID    | Password |
+      | SBSA   | Lufuno    | Passc0de | 

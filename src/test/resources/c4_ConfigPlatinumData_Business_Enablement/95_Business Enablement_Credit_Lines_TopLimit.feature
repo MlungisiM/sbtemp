@@ -19,5 +19,5 @@ Feature: Create Dealer Top Credit Limit on WFS
   
 Examples: 
 |Schema|UserID |Password|IdColumn   |Reference    |Name              |Currency|Limit   |Start Date|End Date   |Review Date|Facilities   |Asset Types|Tags|Suppliers                    |  
-|SBSA  |Lufuno|P@ssw0rd|LUFOCARSTEST|01LufoCarsTop|LUFOCARS Top Limit|ZAR     |1000000|12/07/24  |31/07/25   |30/06/25   |Demo New Used|Car HCV LCV|PRI |HavalSA MahindraSA TATASATest|   
+|SBSA  |Lufuno|P@ssw0rd|LUFOCARSTEST|01LufoCarsTop1|LUFOCARS Top Limit|ZAR     |1000000|12/07/24  |31/07/25   |30/06/25   |Demo New Used|Car HCV LCV|PRI |HavalSA MahindraSA TATASATest|   
    

@@ -32,9 +32,9 @@ Feature: To Create the Loan for Demo Car from Loan Management on WFS
     ##Then User confirms the Logout
 
 
-    Examples: 
-      | Schema | UserID| Password | InvoiceNumber | Make | Model  | Derivative|Vin              | RegistrationNumber|Kilometres| GrossCost | Dealer|IdColumn1   | FP            | Narrative |Narrative | AlertStatus  | ApproverComments |Identification| 
-      | SBSA   | Lufuno| P@ssw0rd | A002Version708| Tata | Indigo | 16        |DEJDE1V706LOAN54B| HGN7P9         |35000     |12000      | Kelston |MahindraSA| MahindraDemoP    | Override  |Override  | OVERRIDDEN   | Approved         |DEJDE1V706LOAN54B|
+    Examples:
+      | Schema | UserID | Password | InvoiceNumber  | Make | Model  | Derivative | Vin               | RegistrationNumber | Kilometres | GrossCost | Dealer  | IdColumn1  | FP            | Narrative | Narrative | AlertStatus | ApproverComments | Identification    |
+      | SBSA   | Lufuno | P@ssw0rd | A002Version813 | Tata | Indigo | 16         | QACDE4V659LOAN6FG | HHH5P9             | 35000      | 11000     | Kelston | MahindraSA | MahindraDemoP | Override  | Override  | OVERRIDDEN  | Approved         | QACDE4V659LOAN64A |
       
       
 

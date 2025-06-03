@@ -1,25 +1,18 @@
 package stepDefinitions;
 
-import common.base;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
-import org.openqa.selenium.By;
 
-//import com.gargoylesoftware.htmlunit.javascript.background.JavaScriptExecutor;
-import org.testng.ITestListener;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Listeners;
+import io.cucumber.java.en.Given;
+import org.openqa.selenium.By;
+import common.base;
 import pageObjects.WFSObjectsDefinition;
 import utility.UserDefinedException;
-import utility.testlistener;
+import io.cucumber.java.en.When;
 
-import java.time.Duration;
+import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
-
-@Listeners(testlistener.class)
 public class SuppOrgsandLimits extends base {
 
-	/////////////////////////////////////////////////////////////////////////Maintain Dealer details from Administration///////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////Maintain Dealer details from Administration///////////////////////////////////////	
 @Given("^User navigates to Administration2a$")
 	public void user_navigates_to_Administration1() throws Throwable {
 	base.click("OBJ_Administration_Menu", WFSObjectsDefinition.OBJ_Administration_Menu);
@@ -33,22 +26,22 @@ public void user_clicks_IdColumn(String IdColumn) throws Throwable {
 			try{
 				if(IdColumn.equals("LUFOCARSTEST")){
 					base.click("OBJ_IdColumn62", WFSObjectsDefinition.OBJ_IdColumn62);
-					//driver.findElement(By.xpath("//span[text()='LUFOCARSTEST'])[1]")).click();
+					//driver.get().findElement(By.xpath("//span[text()='LUFOCARSTEST'])[1]")).click();
 				}
 				else if(IdColumn.equals("TiffanyCars")){
 					base.click("OBJ_idColumn1_TiffanyCars", WFSObjectsDefinition.OBJ_idColumn1_TiffanyCars);
-					//driver.findElement(By.id("mainForm:organisationTable:1:idColumn")).click();
+					//driver.get().findElement(By.id("mainForm:organisationTable:1:idColumn")).click();
 				}
 				else if(IdColumn.equals("Avura")){
 					base.click("OBJ_idColumn5_Avura", WFSObjectsDefinition.OBJ_idColumn5_Avura);
-					//driver.findElement(By.id("mainForm:organisationTable:5:idColumn")).click();
+					//driver.get().findElement(By.id("mainForm:organisationTable:5:idColumn")).click();
 				}
 				else if(IdColumn.equals("Kelston")){
 					base.click("OBJ_idColumn4_Kelston", WFSObjectsDefinition.OBJ_idColumn4_Kelston);
-					//driver.findElement(By.id("mainForm:organisationTable:4:idColumn")).click();
+					//driver.get().findElement(By.id("mainForm:organisationTable:4:idColumn")).click();
 				}
 			base.WaitForPageLoad(5);
-			//base.captureEvidence(BaseStepDefs.CurrentScenario);
+			base.captureEvidence(CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to select the IdColumn " +IdColumn + " >>> " + e.getMessage());
 			}		
@@ -75,7 +68,7 @@ public void user_clicks_Supplier(String Supplier) throws Throwable {
 					
 				}
 			base.WaitForPageLoad(5);
-			//base.captureEvidence(BaseStepDefs.CurrentScenario);
+			base.captureEvidence(CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to select the Supplier " +Supplier + " >>> " + e.getMessage());
 			}		
@@ -83,16 +76,16 @@ public void user_clicks_Supplier(String Supplier) throws Throwable {
 @When("^User clicks Edit$")
 public void user_clicks_Edit() throws Throwable {
 	base.click("OBJ_amendButton", WFSObjectsDefinition.OBJ_amendButton);
-	//driver.findElement(By.xpath("//input[@id='mainForm:amendButton]")).click();
-	//base.captureEvidence(BaseStepDefs.CurrentScenario);
+	//driver.get().findElement(By.xpath("//input[@id='mainForm:amendButton]")).click();
+	base.captureEvidence(CurrentScenario);
 }
 @When("^User captures details \"([^\"]*)\"\"([^\"]*)\"$")
 public void user_captures_details(String VATNumber, String TradingAs) throws Throwable {
 	base.input("OBJ_company_VATNumber", WFSObjectsDefinition.OBJ_company_VATNumber, VATNumber);
 	base.WaitForPageLoad(5);
-	//driver.findElement(By.id("mainForm:tradingName")).sendKeys(Keys.ENTER);
+	//driver.get().findElement(By.id("mainForm:tradingName")).sendKeys(Keys.ENTER);
 	base.input("OBJ_trading_Name", WFSObjectsDefinition.OBJ_trading_Name, TradingAs);
-	//captureEvidence(BaseStepDefs.CurrentScenario);
+	captureEvidence(CurrentScenario);
 	driver.get().findElement(By.id("mainForm:globalSupplierSave")).click();
 	}
 
@@ -100,7 +93,7 @@ public void user_captures_details(String VATNumber, String TradingAs) throws Thr
 public void user_clicks_Save() throws Throwable {
 	driver.get().findElement(By.xpath("//input[@id='mainForm:globalDealerSave']")).click();
 	//base.click("OBJ_globalDealingCompanySave", WFSObjectsDefinition.OBJ_globalDealingCompanySave);
-	//base.captureEvidence(BaseStepDefs.CurrentScenario);
+	base.captureEvidence(CurrentScenario);
 
 }
 

@@ -17,5 +17,5 @@ Feature: To Deconsign the Demo asset Loan
   
     Examples: 
       | Schema | UserID    | Password | Identification   |
-      | SBSA   | Lufuno    | P@ssw0rd | CIVICH133SBSA1116| 
+      | SBSA   | Lufuno    | P@ssw0rd |QACDE3V649LOAN64A | 
 

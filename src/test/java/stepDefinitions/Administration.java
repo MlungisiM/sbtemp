@@ -1,18 +1,16 @@
 package stepDefinitions;
 
 import common.base;
-import io.cucumber.java.en.And;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-import org.testng.annotations.Listeners;
 import pageObjects.WFSObjectsDefinition;
 import utility.UserDefinedException;
-import utility.testlistener;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.And;
 
-@Listeners(testlistener.class)
-public class Administration extends base{
+import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
+public class Administration extends base {	
 //////////////////////////////////////////////////Approve from CoAuthorization///////////////////////////////////////////////////
 	@Given("^User navigates to Administration$")
 	public void  user_navigates_to_Administration() throws Throwable {
@@ -22,13 +20,13 @@ public class Administration extends base{
 	@When("^User clicks on Users$")
 	public void user_clicks_on_Users() throws Throwable {
 		base.click("OBJ_Users_SubMenu", WFSObjectsDefinition.OBJ_Users_SubMenu);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 	}
 	
 	@And("^User clicks on CreateUser$")
 	public void user_clicks_on_CreateUser() throws Throwable {
 		base.click("OBJ_CreateUser_Button", WFSObjectsDefinition.OBJ_CreateUser_Button);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 	}
 	
 	@And("^User captures UserName (.*)$")
@@ -71,7 +69,7 @@ public class Administration extends base{
 			base.click("OBJ_Department_SupplierAdmin", WFSObjectsDefinition.OBJ_Department_SupplierAdmin);
 		}		
 		base.WaitForPageLoad(5);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Department " +Department + " >>> " + e.getMessage());	
 		}
@@ -111,7 +109,7 @@ public class Administration extends base{
 		else if(Department.equals("SupplierAdmin")){
 			base.click("OBJ_Department_SupplierAdmin", WFSObjectsDefinition.OBJ_Department_SupplierAdmin);
 		}		
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Department " +Department + " >>> " + e.getMessage());	
 		}
@@ -150,7 +148,7 @@ public class Administration extends base{
 				base.click("OBJ_DealerSelection_TiffanyCars", WFSObjectsDefinition.OBJ_DealerSelection_TiffanyCars);
 			}
 		base.WaitForPageLoad(5);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 		base.click("OBJ_OrgSelect_Button", WFSObjectsDefinition.OBJ_OrgSelect_Button);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Organisation " +Organisation + " >>> " + e.getMessage());	
@@ -159,19 +157,19 @@ public class Administration extends base{
 	
 	@And("^User captures Userdetails \"(.*)\" \"(.*)\" \"(.*)\" \"(.*)\"$")
 	public void User_captures_credentials(String FirstName, String SurName, String Email, String Position) throws Throwable {	
-		base.input("OBJ_FirstName_TEXTBOX", WFSObjectsDefinition.OBJ_FirstName_TEXTBOX, FirstName);
+		base.input("OBJ_FirstName_TEXTBOX", WFSObjectsDefinition.OBJ_FirstName_TEXTBOX, FirstName);	
 		base.input("OBJ_SurName_TEXTBOX", WFSObjectsDefinition.OBJ_SurName_TEXTBOX, SurName);
-		base.input("OBJ_Email_TEXTBOX", WFSObjectsDefinition.OBJ_Email_TEXTBOX, Email);
+		base.input("OBJ_Email_TEXTBOX", WFSObjectsDefinition.OBJ_Email_TEXTBOX, Email);	
 		base.input("OBJ_Position_TEXTBOX", WFSObjectsDefinition.OBJ_Position_TEXTBOX, Position);
 		base.click("OBJ_Language_Dropdown", WFSObjectsDefinition.OBJ_Language_Dropdown);
-		base.click("OBJ_Language_EngZA", WFSObjectsDefinition.OBJ_Language_EngZA);
+		base.click("OBJ_Language_EngZA", WFSObjectsDefinition.OBJ_Language_EngZA);	
 	}	
 	
 	@Then("^User clicks on Save$")
 	public void user_clicks_Save() throws Throwable {
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
-		base.click("OBJ_Save_Button", WFSObjectsDefinition.OBJ_Save_Button);
-		base.WaitForPageLoad(5);
+		base.captureEvidence(CurrentScenario);
+		base.click("OBJ_Save_Button", WFSObjectsDefinition.OBJ_Save_Button);		
+		base.WaitForPageLoad(5);			
 	}
 	
 	@And("^User searches for SelectUser (.*)$")
@@ -192,9 +190,9 @@ public class Administration extends base{
 				base.click("OBJ_UserSelect_CarolNolo", WFSObjectsDefinition.OBJ_UserSelect_CarolNolo);
 			}
 			else if(ViewUser.equals("CharneTerblance")){
-				base.click("OBJ_UserSelect_CharneTerblance", WFSObjectsDefinition.OBJ_UserSelect_CharneTerblance);
+				base.click("OBJ_UserSelect_CharneTerblance", WFSObjectsDefinition.OBJ_UserSelect_CharneTerblance); 
 			}
-			//base.captureEvidence(BaseStepDefs.CurrentScenario);
+			base.captureEvidence(CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to select the User " +ViewUser + " >>> " + e.getMessage());	
 			}
@@ -204,14 +202,14 @@ public class Administration extends base{
 	public void user_clicks_Enable() throws Throwable {
 		base.click("OBJ_EnableUser_Checkbox", WFSObjectsDefinition.OBJ_EnableUser_Checkbox);
 		base.WaitForPageLoad(5);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(CurrentScenario);		
 	}
 	
 	@And("^User clicks on ResetPassword$")
 	public void user_clicks_ResetPassword() throws Throwable {
 		base.click("OBJ_ResetPassword_Button", WFSObjectsDefinition.OBJ_ResetPassword_Button);
 		base.WaitForPageLoad(5);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(CurrentScenario);		
 	}
 		
 	@Then("^User clicks on Maintain (.*)$")
@@ -227,7 +225,7 @@ public class Administration extends base{
 			else if(Maintain.equals("View")){
 				base.click("OBJ_View_Button", WFSObjectsDefinition.OBJ_View_Button);
 			}
-			//base.captureEvidence(BaseStepDefs.CurrentScenario);
+			base.captureEvidence(CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to click on Maintain Users " +Maintain + " >>> " + e.getMessage());	
 			}

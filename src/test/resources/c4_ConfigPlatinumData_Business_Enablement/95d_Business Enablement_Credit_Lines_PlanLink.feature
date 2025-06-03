@@ -19,6 +19,6 @@ Feature: Create PlanLink Credit Line on WFS
   
 Examples: 
 |Schema|UserID |Password|IdColumn   |Reference         |Name              |Type    |Currency|Limit   |Start Date|End Date   |Review Date|Facilities   |Asset Types|Suppliers                    |  
-|SBSA  |Lufuno|P@ssw0rd|LUFOCARSTEST|05LufoCarsPlanLink|LUFOCARS Plan Link|Notional|ZAR     |0       |12/07/24  |31/07/25   |30/06/25   |Demo New Used|Car HCV LCV|HavalSA MahindraSA TATASATest|   
+|SBSA  |Lufuno|P@ssw0rd|LUFOCARSTEST|05LufoCarsPlanLink1|LUFOCARS Plan Link|Notional|ZAR     |0       |12/07/24  |31/07/25   |30/06/25   |Demo New Used|Car HCV LCV|HavalSA MahindraSA TATASATest|   
    
 

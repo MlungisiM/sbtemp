@@ -19,5 +19,5 @@ Feature: Create Dealer Demo Credit Limit on WFS
   
 Examples: 
 |Schema|UserID |Password|IdColumn    |Reference    |Name              |Currency|Limit   |Start Date|End Date|Review Date|Facilities   |Asset Types|Tags|Suppliers |  
-|SBSA  |Lufuno |P@ssw0rd|LUFOCARSTEST|03LufoCarsDemo|LUFOCARS Demo Limit|ZAR     |400000  |12/07/24  |31/07/25|30/06/25   | Demo         |Car  LCV   |PRI |HavalSA|   
+|SBSA  |Lufuno |P@ssw0rd|LUFOCARSTEST|03LufoCarsDemo1|LUFOCARS Demo Limit|ZAR     |400000  |12/07/24  |31/07/25|30/06/25   | Demo         |Car  LCV   |PRI |HavalSA|   
    

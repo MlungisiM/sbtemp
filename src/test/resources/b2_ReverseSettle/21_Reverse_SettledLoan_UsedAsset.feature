@@ -17,4 +17,4 @@ Feature: To Reverse the Settled Loan of Used asset
 
     Examples: 
       | Schema | UserID    | Password | Identification   |
-      | SBSA   | Lufuno    | P@ssw0rd | MAZDACV823SBSA113| 
+      | SBSA   | Lufuno    | P@ssw0rd | PEC45DV569LOAN54A| 

@@ -23,4 +23,4 @@ Feature: To make a Payout to Dealer after successful Loan creation
   
     Examples: 
       | Schema | UserID| Password | PaymentOrgType | DebitCredit | CashPosting | GlobalSearch     | Organisation |
-      | SBSA   | Lufuno| P@ssw0rd | Dealer         | Credit      | 9000        | MAZDACV823SBSA113| Kelston     |
+      | SBSA   | Lufuno| P@ssw0rd | Dealer         | Credit      | 8000        | PEC27AV569LOAN55A| Kelston      |

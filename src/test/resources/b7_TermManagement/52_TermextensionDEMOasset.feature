@@ -1,4 +1,4 @@
-@TS67
+@TS52
 Feature: To Extend term on Demo Asset on WFS
 
   Scenario Outline:To Extend term on Demo Asset on WFS
@@ -23,4 +23,4 @@ Feature: To Extend term on Demo Asset on WFS
 	
  Examples:
 | Schema | UserID | Password |VINNumber	       |ExtensionDays|Narrative | AlertStatus  | ApproverComments |
-| SBSA   | Lufuno | P@ssw0rd |AMENDENV813SBSA11|30           |Override  | OVERRIDDEN   | Approved         |
+| SBSA   | Lufuno | P@ssw0rd |MAZDACXX123SBSA11|30           |Override  | OVERRIDDEN   | Approved         |

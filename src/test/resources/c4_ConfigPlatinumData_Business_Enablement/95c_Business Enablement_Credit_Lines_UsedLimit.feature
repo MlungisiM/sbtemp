@@ -19,5 +19,5 @@ Feature: Create Dealer Used Credit Limit on WFS
   
 Examples: 
 |Schema|UserID |Password|IdColumn    |Reference     |Name               |Currency|Limit   |Start Date|End Date|Review Date|Facilities   |Asset Types|Tags| 
-|SBSA  |Lufuno |P@ssw0rd|LUFOCARSTEST|04LufoCarsUsed|LUFOCARS Used Limit|ZAR     |300000  |12/07/24  |31/07/25|30/06/25   | Demo        |Car  LCV   |PRI |  
+|SBSA  |Lufuno |P@ssw0rd|LUFOCARSTEST|04LufoCarsUsed1|LUFOCARS Used Limit|ZAR     |300000  |12/07/24  |31/07/25|30/06/25   | Demo        |Car  LCV   |PRI |  
    

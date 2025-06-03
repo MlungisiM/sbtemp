@@ -23,4 +23,4 @@ Feature: To Write Off Interest for New Asset from Payment Processing on WFS
     Then User posts the Transaction
   Examples: 
       | Schema | UserID| Password | PaymentOrgType|PaymentCategory|DebitCredit| WriteOffInterest|GlobalSearch1 | Organisation |VINNumber        |
-      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 3057.53         |31108357     | Motolink     |XTRAIL123SBSA1111 |
+      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 99.76            |31109518     | Kelston     |TOYCORSBSA813001N |

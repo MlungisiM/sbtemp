@@ -14,8 +14,7 @@ Feature: To Deconsign the New asset Loan
     And  User clicks on DeconsignAgreement
     And User selects alert status
     Then User clicks on Deconsign
-
   
     Examples: 
       | Schema | UserID    | Password | Identification   |
-      | SBSA   | Lufuno    | P@ssw0rd | CITROENV813SBSA13| 
+      | SBSA   | Lufuno    | P@ssw0rd |AECNV549LOAN42224 |

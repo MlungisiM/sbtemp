@@ -18,4 +18,4 @@ Feature: To Post Demo Asset History from GLHistoryPosting on WFS
 	
  Examples:
 | Schema | UserID | Password |VINNumber	       | 
-| SBSA   | Lufuno | P@ssw0rd |MAZDACV813SBSA112|
+| SBSA   | Lufuno | P@ssw0rd |MOTOACV843SBSA323|

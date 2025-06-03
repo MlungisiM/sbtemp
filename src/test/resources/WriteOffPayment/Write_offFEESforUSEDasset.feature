@@ -24,4 +24,4 @@ Feature: To Write Off Fees for Used Asset from Payment Processing on WFS
     
   Examples: 
       | Schema | UserID| Password | PaymentOrgType|PaymentCategory|DebitCredit| WriteOffAmount|GlobalSearch | Organisation |VINNumber        |
-      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 180           |31108005     | Avura        |6FPFXXMX2FNG08554|
+      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 180           |31109563     | Avura        |W1V44781324146746|

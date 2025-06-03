@@ -37,4 +37,4 @@ Feature: To Rescind the Demo asset Loan
   
     Examples: 
       | Identification   | Schema|UserID|Password|UserID1   | Password1|GlobalSearch     |
-      | DEJDE1V706LOAN54B| SBSA  |Lufuno|P@ssw0rd|BEManagerT| P@ssw0rd |DEJDE1V706LOAN54B|
+      | QACDE2V649LOAN64A| SBSA  |Lufuno|P@ssw0rd|BEManagerT| P@ssw0rd |QACDE2V649LOAN64A|

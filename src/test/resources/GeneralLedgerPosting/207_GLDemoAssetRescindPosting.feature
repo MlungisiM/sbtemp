@@ -18,4 +18,4 @@ Feature: To Post Demo Asset Rescind History from GLHistoryPosting on WFS
 	
  Examples:
 | Schema | UserID | Password |VINNumber	       | 
-| SBSA   | Lufuno | P@ssw0rd |DEJDE1V706LOAN54B|
+| SBSA   | Lufuno | P@ssw0rd |DEJDE3V706LOAN65B|

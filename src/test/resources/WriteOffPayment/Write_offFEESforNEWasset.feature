@@ -24,4 +24,4 @@ Feature: To Write Off Fees for New Asset from Payment Processing on WFS
     
   Examples: 
       | Schema | UserID| Password | PaymentOrgType|PaymentCategory|DebitCredit| WriteOffAmount|GlobalSearch | Organisation |VINNumber        |
-      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 200           |31108081     | Motolink     |LGWEE4A5XRL612511|
+      | SBSA   | Lufuno| P@ssw0rd | Dealer        |Goodwill       |Debit      | 200           |31109525     | Kelston      |CITROENV813SBSA15|

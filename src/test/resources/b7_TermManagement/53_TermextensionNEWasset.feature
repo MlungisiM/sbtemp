@@ -1,4 +1,4 @@
-@TS66
+@TS53
 Feature: To Extend term on New Asset on WFS
 
   Scenario Outline:To Extend term on New Asset on WFS
@@ -23,4 +23,4 @@ Feature: To Extend term on New Asset on WFS
 	
  Examples:
 | Schema | UserID | Password |VINNumber	       |ExtensionDays|Narrative | AlertStatus  | ApproverComments |
-| SBSA   | Lufuno | P@ssw0rd |CITROENV813SBSA11|30           |Override  | OVERRIDDEN   | Approved         |
+| SBSA   | Lufuno | P@ssw0rd |CITROENV813SBSA14|30           |Override  | OVERRIDDEN   | Approved         |

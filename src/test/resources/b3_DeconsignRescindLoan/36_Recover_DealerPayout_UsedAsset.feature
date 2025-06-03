@@ -23,4 +23,4 @@ Feature: To recover the Dealer payout for Used Loan
   
     Examples: 
       | Schema | UserID    | Password | PaymentOrgType | DebitCredit | CashPosting | GlobalSearch     | Organisation|
-      | SBSA   | Lufuno    | P@ssw0rd | Dealer         | Debit       | 9000        | MAZDACV823SBSA112| Kelston     |
+      | SBSA   | Lufuno    | P@ssw0rd | Dealer         | Debit       | 9000        | PEC55DV569LOAN54A| Kelston     |

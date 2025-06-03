@@ -1,37 +1,39 @@
 package stepDefinitions;
 
 import common.base;
-import org.testng.annotations.Listeners;
+import io.cucumber.java.en.Given;
 import pageObjects.WFSObjectsDefinition;
+import utility.GlobalVariable;
 import utility.UserDefinedException;
 import io.cucumber.java.en.And;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import utility.testlistener;
 
+import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
-@Listeners(testlistener.class)
 public class StepDefinitions extends base {
 	public String parentWindow;
-
-	//////////////////////////////////////////////////Launch WFS Application///////////////////////////////////////////////////
+	
+//////////////////////////////////////////////////Launch WFS Application///////////////////////////////////////////////////	
 	
 	@Given("^User Launches WFS Application$")
 	public void WFS_application_Launch() throws Exception{
+
 		try {
-			LaunchBrowser();
-			System.out.println("Browser launched successfully");
-			log.info("Browser launched successfully");
+			base.LaunchBrowser();
+			StepDefinitions.navigateTo(GlobalVariable.AUT_URL);
+			base.captureEvidence(CurrentScenario);
+			System.out.println("Browser opened successfully");
+			log.info("Browser opened successfully");
 		}
 		catch (Exception e) {
 			e.printStackTrace();
-			e.getMessage();
-			System.out.println("Browser NOT launched successfully");
-			log.info("Browser NOT launched successfully");
+			e.printStackTrace();
+			System.out.println("Browser failed to open");
+			log.error("Browser failed to open");
 		}
-	     //StepDefinitions.navigateTo(GlobalVariable.AUT_URL);
-	     //base.captureEvidence();
+
+
 	}	
 	
 	@When("^Select the DealingCompany (.*)$")
@@ -64,17 +66,17 @@ public class StepDefinitions extends base {
 	
 	@And("^User captures Login credentials \"(.*)\" \"(.*)\"$")
 	public void User_captures_credentials(String userID, String password) throws Throwable {	
-		base.input("OBJ_UserID_TEXTBOX", WFSObjectsDefinition.OBJ_UserID_TEXTBOX, userID);
+		base.input("OBJ_UserID_TEXTBOX", WFSObjectsDefinition.OBJ_UserID_TEXTBOX, userID);	
 		base.input("OBJ_Password_TEXTBOX", WFSObjectsDefinition.OBJ_Password_TEXTBOX, password);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		//base.captureEvidence(CurrentScenario);	
 	}	
 	
 	@Then("^User logged onto WFS$")
 	public void User_Clicks_Login_Button() throws Exception {
 		base.click("OBJ_Login_BUTTON", WFSObjectsDefinition.OBJ_Login_BUTTON);
 		System.out.println("Logged on to WFS Successfully");
-		base.WaitForPageLoad(50);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.WaitForPageLoad(50);		
+		base.captureEvidence(CurrentScenario);
 		Thread.sleep(5L);
 	}	
 	
@@ -95,7 +97,7 @@ public class StepDefinitions extends base {
 	@Then("^Close the Browser$")
 	public void User_Closes_Browser() throws Exception{
 		Thread.sleep(5L);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 		base.closeBrowser();
 	}
 }

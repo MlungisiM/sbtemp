@@ -16,4 +16,4 @@ Feature: To recover the supplier payout for NEW Loan
   
     Examples: 
       | PaymentOrgType | DebitCredit | CashPosting | GlobalSearch     | Organisation |
-      | Supplier       | Debit       | 16000       | CITROENV813SBSA13| MahindraSA      |
+      | Supplier       | Debit       | 16000       |AECNV549LOAN42224| MahindraSA    |

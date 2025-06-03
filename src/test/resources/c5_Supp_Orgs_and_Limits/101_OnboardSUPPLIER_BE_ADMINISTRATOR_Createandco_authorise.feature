@@ -28,7 +28,7 @@ Feature: On board Supplier Create and Co-authorize
   
 Examples: 
 |Schema|UserID |Password|Reference ID|VAT Number|Branding|Invoice Language|Company Name|Trading As|Company Reg No|Region|ContactType2|Reference2|Title2|First Name2|Surname2|Position2|Telephone2|Mobile2|Email2|preferedMethodOfContact2|LocationReference|LocationName|Street|Locality|Town|Postcode|Country|OrgReference|Type|LinkedOrganisationReference|Description|OrgReference1|Type1|LinkedOrganisationReference1|Description1|BankAccountType|BankReference|SortCode|AccountNumber|AccountTitle|BankDescription|BankName|BranchName|BankAddress|BankTelephone|  
-|SBSA  |Lufuno|P@ssw0rd|OnboardSupplierA002 |42001590918B|-|English|OnboardSupplierA02|OnboardSupplierA02|1994/003426/07B1|ZA|Main|ONBOARDMainA02|Mr|Patrick	|Maboe|Manager|0114431222|0822190301|Patl@gmail.com|Email|OnboardLocationA002 |Riverside Place|100 Main Road|Sandton|Johannesburg|2090|SA|A222200002|Organisation|SBSA|SBG BPID|A333300001B|Organisation|SBSA|VAF Supplier CodeA02|Normal|OnboardAPrime02|051001|499999998|Supplier01B Prime1|SBSA WholesaleFTest|StandardBankT|Eastgate|Shop5 EastgateMall|0860777222|   
+|SBSA  |Lufuno|P@ssw0rd|OnboardSupplierA002 |42001590918B|-|English|OnboardSupplierA02|OnboardSupplierA02|1994/003426/07B1|ZA|Main|ONBOARDMainA03|Mr|Patrick	|Maboe|Manager|0114431222|0822190301|Patl@gmail.com|Email|OnboardLocationA002 |Riverside Place|100 Main Road|Sandton|Johannesburg|2090|SA|A222200002|Organisation|SBSA|SBG BPID|A333300001B|Organisation|SBSA|VAF Supplier CodeA03|Normal|OnboardAPrime03|051001|499999998|Supplier01B Prime1|SBSA WholesaleFTest|StandardBankT|Eastgate|Shop5 EastgateMall|0860777222|   
 
 @Assign
 Scenario Outline:Assign created supplier to approver.

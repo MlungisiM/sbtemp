@@ -18,4 +18,4 @@ Feature: To Post Reverse Settled Used Asset on GLHistoryPosting on WFS
 	
  Examples:
 | Schema | UserID | Password |VINNumber	       | 
-| SBSA   | Lufuno | P@ssw0rd |REVSEDV539LOAN211|
+| SBSA   | Lufuno | P@ssw0rd |MOTOACV843SBSA323|

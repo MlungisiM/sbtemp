@@ -1,4 +1,4 @@
-@TS68
+@TS54
 Feature: To Extend term on Used Asset on WFS
 
   Scenario Outline:To Extend term on Used Asset on WFS
@@ -18,9 +18,6 @@ Feature: To Extend term on Used Asset on WFS
 	#And User selects Overrridden on AlertStatus
 	Then User clicks Extend
 	
-	
-	
-	
  Examples:
 | Schema | UserID | Password |VINNumber	       |ExtensionDays|Narrative | AlertStatus  | ApproverComments |
-| SBSA   | Lufuno | P@ssw0rd |MAZDACV813SBSA112|30           |Override  | OVERRIDDEN   | Approved         |
+| SBSA   | Lufuno | P@ssw0rd |ZADMAC123SBSA1111|30           |Override  | OVERRIDDEN   | Approved         |

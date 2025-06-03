@@ -18,4 +18,4 @@ Feature: To Post Settled Demo Asset History from GLHistoryPosting on WFS
 	
  Examples:
 | Schema | UserID | Password |VINNumber        | 
-| SBSA   | Lufuno | P@ssw0rd |LJ11PABEXRC081756|
+| SBSA   | Lufuno | P@ssw0rd |DEDDE2V716LOAN75B|

@@ -1,15 +1,2 @@
-09:08:42.710 [TestNG-PoolService-4] INFO  - Starting Chrome driver
-09:08:42.710 [TestNG-PoolService-3] INFO  - Starting Chrome driver
-09:08:42.710 [TestNG-PoolService-2] INFO  - Starting Chrome driver
-09:08:42.710 [TestNG-PoolService-1] INFO  - Starting Chrome driver
-09:08:45.307 [TestNG-PoolService-1] INFO  - Total time it took the system to respond is: 0 seconds
-09:08:45.307 [TestNG-PoolService-1] INFO  - Browser launched successfully
-09:08:45.401 [TestNG-PoolService-4] INFO  - Total time it took the system to respond is: 2 seconds
-09:08:45.401 [TestNG-PoolService-4] INFO  - Browser launched successfully
-09:08:45.403 [TestNG-PoolService-3] INFO  - Total time it took the system to respond is: 0 seconds
-09:08:45.403 [TestNG-PoolService-3] INFO  - Browser launched successfully
-09:08:45.439 [TestNG-PoolService-2] INFO  - Total time it took the system to respond is: 2 seconds
-09:08:45.439 [TestNG-PoolService-2] INFO  - Browser launched successfully
-09:08:52.034 [TestNG-PoolService-2] INFO  - Browser closed successfully
-09:08:52.034 [TestNG-PoolService-4] INFO  - Browser closed successfully
-09:08:52.202 [TestNG-PoolService-3] INFO  - Browser closed successfully
+19:55:05.579 [main] ERROR - Error occurred while navigating to LoanManagementMenu
+19:55:05.582 [main] ERROR - Error occurred while clicking on CreateLoan

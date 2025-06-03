@@ -44,4 +44,4 @@ Feature: Create USED Passenger Plan on WFS
   
     Examples: 
 |Schema|UserID|Password|FPS           |Reference|description       |SupplierGroup|Facility|Currency|term Type|Business Process Permissions        |document Production               |chargingProfile                                            |Business Rules|Interest Item|Collection Nett|Collection Tax|
-|SBSA  |Lufuno|P@ssw0rd|USED_WHOLESALE|USED-PTest1|UsedPassengerTest|TATA_GROUP   |USED     |ZAR     |Schedule |Revision 1: Used Asset Permissions|Revision 2: Used Asset Documents|Revision 3: Dealer Interest|Used Passenger and Light Commercial Business Rules|Revision 1: Standard Interest|365 Days - No Curtailments - Nett|365 Days - No Curtailments - VAT| 
+|SBSA  |Lufuno|P@ssw0rd|USED_WHOLESALE|USED-PTest2|UsedPassengerTest2|TATA_GROUP   |USED     |ZAR     |Schedule |Revision 1: Used Asset Permissions|Revision 2: Used Asset Documents|Revision 3: Dealer Interest|Used Passenger and Light Commercial Business Rules|Revision 1: Standard Interest|365 Days - No Curtailments - Nett|365 Days - No Curtailments - VAT| 

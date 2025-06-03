@@ -21,4 +21,4 @@ Feature: To Settle-up the Used asset Loan
   
     Examples: 
       | Schema | UserID    | Password | Identification   |
-      | SBSA   | Lufuno    | P@ssw0rd | MAZDACV823SBSA113| 
+      | SBSA   | Lufuno    | P@ssw0rd | PEC45DV569LOAN54A| 

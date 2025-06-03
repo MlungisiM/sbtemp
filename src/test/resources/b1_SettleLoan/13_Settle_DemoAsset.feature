@@ -22,4 +22,4 @@ Feature: To Settle-up the Demo asset Loan
   
     Examples: 
       | Schema | UserID    | Password | Identification   |
-      | SBSA   | Lufuno    | P@ssw0rd | CIVICH133SBSA1126| 
+      | SBSA   | Lufuno    | P@ssw0rd | QECDE1V649LOAN44A| 

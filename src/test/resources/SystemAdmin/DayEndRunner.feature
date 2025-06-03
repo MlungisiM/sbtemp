@@ -23,6 +23,6 @@ Then User clicks on OpenSystem
 
 
 Examples:
-| Schema | UserID     | Password|
-| SBSA   | A159225    | Passc0de|	
+| Schema | UserID     | Password |
+| SBSA   | A159225    | Passc0de1|	
 	

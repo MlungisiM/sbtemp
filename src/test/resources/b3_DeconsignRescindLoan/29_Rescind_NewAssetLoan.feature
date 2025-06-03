@@ -37,4 +37,4 @@ Feature: To Rescind the New asset Loan
   
     Examples: 
       | Identification   | Schema|UserID|Password|UserID1   | Password1|GlobalSearch     |
-      | PEJ63R17069BB3004| SBSA  |Lufuno|P@ssw0rd|BEManagerT| P@ssw0rd |CITROENV813SBSA15|
+      | AECNV249LOAN42224| SBSA  |Lufuno|P@ssw0rd|BEManagerT| P@ssw0rd |AECNV249LOAN42224|

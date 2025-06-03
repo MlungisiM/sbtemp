@@ -7,14 +7,14 @@ import org.testng.annotations.*;
 
 
 @CucumberOptions(
-		features = "src/test/resources/a_Loginandout/",
+		features = "src/test/resources/b_LoanCreation/",
 		glue = "stepDefinitions",
 		monochrome = true,
 		plugin = {"pretty","html:target/cucumber-reports.html"})
 
 public class testRunner extends AbstractTestNGCucumberTests{
 	@Override
-	@DataProvider(parallel = true)
+	@DataProvider(parallel = false)
 	public Object[][] scenarios() {
 		return super.scenarios();
 	}

@@ -1,4 +1,4 @@
-@TS54
+@TS43
 Feature: To Apply SAU on New Asset previously plan transfer on WFS
 
   Scenario Outline:To Apply SAU on New Asset previously plan transferred.
@@ -19,5 +19,5 @@ Feature: To Apply SAU on New Asset previously plan transfer on WFS
 	
 	
  Examples:
-| Schema | UserID | Password |VINNumber       |AlertStatus| 
-| SBSA   | Lufuno | P@ssw0rd |MA1RC4WYPR2037163|OVERRIDDEN |
+| Schema | UserID | Password |VINNumber        |AlertStatus| 
+| SBSA   | Lufuno | P@ssw0rd |AECNV149LOAN42224|OVERRIDDEN |

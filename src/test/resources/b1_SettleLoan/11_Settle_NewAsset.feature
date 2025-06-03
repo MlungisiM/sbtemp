@@ -16,4 +16,4 @@ Feature: To Settle-up the New asset Loan
   
     Examples: 
       | Schema | UserID| Password |Identification   |
-      | SBSA   | Lufuno| P@ssw0rd |CITROENV813SBSA17| 
+      | SBSA   | Lufuno| P@ssw0rd |QECNV539LOAN42114| 

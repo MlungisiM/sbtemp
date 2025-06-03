@@ -21,4 +21,4 @@ Feature: To recover the supplier payout for Demo Loan
   
     Examples: 
       | Schema | UserID    | Password | PaymentOrgType | DebitCredit | CashPosting | GlobalSearch     | Organisation |
-      | SBSA   | Lufuno    | P@ssw0rd | Supplier       | Debit       | 12000       | DEJDE1V706LOAN54B| MahindraSA      |
+      | SBSA   | Lufuno    | P@ssw0rd | Supplier       | Debit       | 11000       |QACDE2V649LOAN64A | MahindraSA   |

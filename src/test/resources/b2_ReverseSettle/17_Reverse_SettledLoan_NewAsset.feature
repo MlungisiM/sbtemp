@@ -18,4 +18,4 @@ Feature: To Reverse the Settled Loan of New asset
   
     Examples: 
       | Schema | UserID    | Password | Identification    |AlertStatus|
-      | SBSA   | Lufuno    | P@ssw0rd | CITROENV813SBSA17 | OVERRIDDEN|
+      | SBSA   | Lufuno    | P@ssw0rd | QECNV539LOAN42114 | OVERRIDDEN|

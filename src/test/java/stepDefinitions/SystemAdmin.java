@@ -1,24 +1,22 @@
 package stepDefinitions;
 
-import java.time.Duration;
-
-import common.base;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Listeners;
+import common.base;
 import pageObjects.WFSObjectsDefinition;
-import utility.testlistener;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
-@Listeners(testlistener.class)
+import java.time.Duration;
+
+import static stepDefinitions.BaseStepDefs.CurrentScenario;
+
 public class SystemAdmin extends base {
-
-	//////////////////////////////////////////////////DayEndRunner///////////////////////////////////////////////////
+	
+//////////////////////////////////////////////////DayEndRunner///////////////////////////////////////////////////
 	
 	@When("^User clicks Dealing Company Selection$")
 	public void user_clicks_Dealing_Company_Selection() throws Throwable {
@@ -29,8 +27,6 @@ public class SystemAdmin extends base {
 	public void user_clicks_SBSA() throws Throwable {
 		base.click("OBJ_OrganisationIdColumn" ,WFSObjectsDefinition.OBJ_OrganisationIdColumn);
 	}
-	
-	
 	
 	
 	@Given("^User navigates to SystemAdmin$")
@@ -46,17 +42,17 @@ public class SystemAdmin extends base {
 	@And("^User clicks on CloseSystem$")
 	public void user_clicks_on_CloseSystem() throws Throwable {
 		base.click("OBJ_CloseSystem_Button", WFSObjectsDefinition.OBJ_CloseSystem_Button);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 	}
 	@When("^User clicks IncrementSystemDate$")
 	public void user_clicks_IncrementSystemDate() throws Throwable {
 		base.click("OBJ_incrementSystemDate_Button", WFSObjectsDefinition.OBJ_incrementSystemDate_Button);
 		Thread.sleep(2);
 		base.checkAlert_Accept();
-		WebDriverWait wait= new WebDriverWait(driver.get(), Duration.ofSeconds(20));
+		WebDriverWait wait= new WebDriverWait(driver.get(), Duration.ofSeconds(30));
 		wait.until(ExpectedConditions.visibilityOf(driver.get().findElement(By.id("mainForm:openSystemButton"))));
 		base.WaitForPageLoad(30);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 		
 	   
 	
@@ -75,7 +71,7 @@ public class SystemAdmin extends base {
 				    .pollingEvery(5, TimeUnit.SECONDS);
 			wait1.until(ExpectedConditions.elementToBeClickable(By.id("mainForm:openSystemButton"))).click();
 			try{
-				WebElement element = driver.findElement(By.xpath(WFSObjectsDefinition.OBJ_Progress_Bar));
+				WebElement element = driver.get().findElement(By.xpath(WFSObjectsDefinition.OBJ_Progress_Bar));
 				Boolean enabled = element.isEnabled();				
 				System.out.print(enabled);
 				driver.manage().timeouts().implicitlyWait(60, TimeUnit.SECONDS);
@@ -89,14 +85,14 @@ public class SystemAdmin extends base {
 	
 	@Then("^User clicks on OpenSystem$")
 	public void user_clicks_OpenSystem() throws Throwable {	
-		 //driver.findElement(By.id("mainForm:openSystemButton")).click();
-		//WebElement OpenSystem = driver.findElement(By.xpath("//input[@value='Open System']"));
+		 //driver.get().findElement(By.id("mainForm:openSystemButton")).click();
+		//WebElement OpenSystem = driver.get().findElement(By.xpath("//input[@value='Open System']"));
 		//OpenSystem.sendKeys(Keys.ENTER);
 		driver.get().findElement(By.xpath("//input[@value='Open System']")).click();
 		//base.click("OBJ_OpenSystem_Button", WFSObjectsDefinition.OBJ_OpenSystem_Button);
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);
+		base.captureEvidence(CurrentScenario);
 		/*driver.manage().timeouts().implicitlyWait(50, TimeUnit.SECONDS);
-		WebElement element = driver.findElement(By.id("mainForm:openSystemButton"));
+		WebElement element = driver.get().findElement(By.id("mainForm:openSystemButton"));
 		Boolean displayed = element.isDisplayed();
 		System.out.print(displayed);
 		Wait<WebDriver> wait1 = new FluentWait<>(driver)
@@ -111,7 +107,7 @@ public class SystemAdmin extends base {
 			base.click("OBJ_OpenSystem_Button", WFSObjectsDefinition.OBJ_OpenSystem_Button);
 			System.out.println("System opened successfully from Catch block");		
 			}
-		//base.captureEvidence(BaseStepDefs.CurrentScenario);*/
+		base.captureEvidence(CurrentScenario);*/
 	}
 }
 

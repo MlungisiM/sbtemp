@@ -19,5 +19,5 @@ Feature: Create Dealer New Credit Limit on WFS
   
 Examples: 
 |Schema|UserID |Password|IdColumn    |Reference    |Name              |Currency|Limit   |Start Date|End Date|Review Date|Facilities   |Asset Types|Tags|Suppliers |  
-|SBSA  |Lufuno |P@ssw0rd|LUFOCARSTEST|02LufoCarsNew1|LUFOCARS New Limit|ZAR     |500000  |12/07/24  |31/07/25|30/06/25   | New         |Car  LCV   |PRI |MahindraSA|   
+|SBSA  |Lufuno |P@ssw0rd|LUFOCARSTEST|02LufoCarsNew2|LUFOCARS New Limit|ZAR     |500000  |12/07/24  |31/07/25|30/06/25   | New         |Car  LCV   |PRI |MahindraSA|   
    

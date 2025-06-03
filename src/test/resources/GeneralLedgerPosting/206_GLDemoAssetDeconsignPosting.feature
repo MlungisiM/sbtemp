@@ -18,4 +18,4 @@ Feature: To Post New Asset Deconsign History from GLHistoryPosting on WFS
 	
  Examples:
 | Schema | UserID | Password |VINNumber	       | 
-| SBSA   | Lufuno | P@ssw0rd |DEJDEOV706LOAN54B|
+| SBSA   | Lufuno | P@ssw0rd |DEJDE2V706LOAN75B|

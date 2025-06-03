@@ -1,5 +1,5 @@
 @TS01
-Feature: To Login to Wholesale Finance Software Application with Valid Credentials
+Feature: To Login to VAF - WFS Application with Valid Credentials
 
   Scenario Outline: Launching the WFS Application
     Given User Launches WFS Application
@@ -11,6 +11,6 @@ Feature: To Login to Wholesale Finance Software Application with Valid Credentia
     Then User confirms the Logout
 
   
-    Examples:
-      | Schema | UserID | Password |
-      | SBSA   | Lufuno | P@ssw0rd |
+    Examples: 
+      | Schema | UserID    | Password|
+      | SBSA   | Lufuno    | P@ssw0rd| 

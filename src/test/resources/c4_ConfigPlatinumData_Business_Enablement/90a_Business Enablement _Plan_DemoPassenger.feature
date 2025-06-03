@@ -42,4 +42,4 @@ Feature: Create Demo Passenger Plan on WFS
   
     Examples: 
 |Schema|UserID|Password|FPS           |Reference|description       |SupplierGroup|Facility|Currency|term Type|Business Process Permissions        |document Production               |chargingProfile                                            |Business Rules|Interest Item|Collection Nett|Collection Tax|
-|SBSA  |Lufuno|P@ssw0rd|DEMO_WHOLESALE|Demo-PTest|DemoPassengerTest|TATA_GROUP   |DEMO     |ZAR     |Schedule |Revision 1:New & Demo Asset Permissions|Revision 2:New & Demo Asset Documents|Revision 4: Supplier Non Interest - Dealer 30 IFP 365|New & Demo Asset Business Rules|Revision 1: Standard Interest|365 Days - No Curtailments - Nett|365 Days - No Curtailments - VAT| 
+|SBSA  |Lufuno|P@ssw0rd|DEMO_WHOLESALE|Demo-PTest3|DemoPassengerTest|TATA_GROUP   |DEMO     |ZAR     |Schedule |Revision 1:New & Demo Asset Permissions|Revision 2:New & Demo Asset Documents|Revision 4: Supplier Non Interest - Dealer 30 IFP 365|New & Demo Asset Business Rules|Revision 1: Standard Interest|365 Days - No Curtailments - Nett|365 Days - No Curtailments - VAT| 
