@@ -42,7 +42,7 @@ public class SystemAdmin extends base {
 	@And("^User clicks on CloseSystem$")
 	public void user_clicks_on_CloseSystem() throws Throwable {
 		base.click("OBJ_CloseSystem_Button", WFSObjectsDefinition.OBJ_CloseSystem_Button);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}
 	@When("^User clicks IncrementSystemDate$")
 	public void user_clicks_IncrementSystemDate() throws Throwable {
@@ -52,7 +52,7 @@ public class SystemAdmin extends base {
 		WebDriverWait wait= new WebDriverWait(driver.get(), Duration.ofSeconds(30));
 		wait.until(ExpectedConditions.visibilityOf(driver.get().findElement(By.id("mainForm:openSystemButton"))));
 		base.WaitForPageLoad(30);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		
 	   
 	
@@ -90,7 +90,7 @@ public class SystemAdmin extends base {
 		//OpenSystem.sendKeys(Keys.ENTER);
 		driver.get().findElement(By.xpath("//input[@value='Open System']")).click();
 		//base.click("OBJ_OpenSystem_Button", WFSObjectsDefinition.OBJ_OpenSystem_Button);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		/*driver.manage().timeouts().implicitlyWait(50, TimeUnit.SECONDS);
 		WebElement element = driver.get().findElement(By.id("mainForm:openSystemButton"));
 		Boolean displayed = element.isDisplayed();
@@ -107,7 +107,7 @@ public class SystemAdmin extends base {
 			base.click("OBJ_OpenSystem_Button", WFSObjectsDefinition.OBJ_OpenSystem_Button);
 			System.out.println("System opened successfully from Catch block");		
 			}
-		base.captureEvidence(CurrentScenario);*/
+		//base.captureEvidence(CurrentScenario);*/
 	}
 }
 

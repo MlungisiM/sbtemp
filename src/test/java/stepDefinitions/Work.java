@@ -23,7 +23,7 @@ public class Work extends base {
 	public void user_clicks_Work_Admin_Submenu() throws Throwable {
 		base.click("OBJ_workadmin_SubMenu",
 				WFSObjectsDefinition.OBJ_workadmin_SubMenu);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		base.WaitForPageLoad(5);
 	}
 
@@ -31,7 +31,7 @@ public class Work extends base {
 	public void user_Clicks_on_Work_category_table() throws Throwable {
 		base.click("OBJ_workcategory_reference",
 				WFSObjectsDefinition.OBJ_workcategory_reference);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		base.WaitForPageLoad(5);
 	}
 
@@ -39,7 +39,7 @@ public class Work extends base {
 	public void user_Clicks_Edit() throws Throwable {
 		base
 				.click("OBJ_edit_button", WFSObjectsDefinition.OBJ_edit_button);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		base.WaitForPageLoad(5);
 	}
 		/*@Given("^User selects Assigned To(.*)$")
@@ -54,7 +54,7 @@ public class Work extends base {
 			Select selectObject = new Select(selectElement);
 			selectObject.selectByVisibleText("BEManagerT" );
 			base.WaitForPageLoad(5);
-			base.captureEvidence(CurrentScenario);*/
+			//base.captureEvidence(CurrentScenario);*/
 			
 				
 
@@ -71,7 +71,7 @@ public class Work extends base {
 					selectObject.selectByVisibleText("TesterCSManager");
 							}
 							base.WaitForPageLoad(5);
-							base.captureEvidence(CurrentScenario);*/
+							//base.captureEvidence(CurrentScenario);*/
 	@Given("^User selects Assigned To<BEManagerT>$")
 	public void user_selects_Assigned_To_BEManagerT() throws Throwable {
 		WebElement selectElement = driver.get().findElement(By.id("mainForm:assignedTo"));
@@ -89,7 +89,7 @@ public class Work extends base {
 	@Given("^User Clicks Assign$")
 	public void user_Clicks_Assign() throws Throwable {
 		base.click("OBJ_Assign", WFSObjectsDefinition.OBJ_Assign);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}
 
 	@Given("^User selects Status \"([^\"]*)\"$")
@@ -103,6 +103,6 @@ public class Work extends base {
 	public void user_Clicks_Change() throws Throwable {
 		base.click("OBJ_Change_button",
 				WFSObjectsDefinition.OBJ_Change_button);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}
 }

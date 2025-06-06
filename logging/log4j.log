@@ -1,2 +1,52 @@
-19:55:05.579 [main] ERROR - Error occurred while navigating to LoanManagementMenu
-19:55:05.582 [main] ERROR - Error occurred while clicking on CreateLoan
+09:01:29.255 [TestNG-PoolService-4] ERROR - Error occurred while navigating to LoanManagementMenu
+09:01:29.255 [TestNG-PoolService-2] ERROR - Error occurred while navigating to LoanManagementMenu
+09:01:29.257 [TestNG-PoolService-2] ERROR - Error occurred while clicking on CreateLoan
+09:01:29.258 [TestNG-PoolService-4] ERROR - Error occurred while clicking on CreateLoan
+09:01:29.258 [TestNG-PoolService-6] ERROR - Error occurred while navigating to LoanManagementMenu
+09:01:29.258 [TestNG-PoolService-6] ERROR - Error occurred while clicking on CreateLoan
+09:01:37.611 [TestNG-PoolService-1] INFO  - Starting Chrome driver
+09:01:37.611 [TestNG-PoolService-5] INFO  - Starting Chrome driver
+09:01:37.611 [TestNG-PoolService-7] INFO  - Starting Chrome driver
+09:01:37.611 [TestNG-PoolService-3] INFO  - Starting Chrome driver
+09:01:44.293 [TestNG-PoolService-3] INFO  - Total time it took the system to respond is: 6 seconds
+09:01:44.295 [TestNG-PoolService-5] INFO  - Total time it took the system to respond is: 6 seconds
+09:01:44.293 [TestNG-PoolService-7] INFO  - Total time it took the system to respond is: 6 seconds
+09:01:44.293 [TestNG-PoolService-1] INFO  - Total time it took the system to respond is: 6 seconds
+09:01:44.326 [TestNG-PoolService-7] INFO  - Browser opened successfully
+09:01:44.327 [TestNG-PoolService-3] INFO  - Browser opened successfully
+09:01:44.327 [TestNG-PoolService-1] INFO  - Browser opened successfully
+09:01:44.329 [TestNG-PoolService-5] INFO  - Browser opened successfully
+09:01:59.497 [TestNG-PoolService-1] INFO  - Screenshot taken
+09:02:20.325 [TestNG-PoolService-7] ERROR - could not post the Transaction <<< Unable to Click button OBJ_PostRecvPymt_BUTTON >>> stale element reference: stale element not found
+  (Session info: chrome=137.0.7151.56)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-element-reference-exception
+Build info: version: '4.32.0', revision: 'd17c8aa950'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.1.1', java.version: '11.0.22'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [c63923493a12bb998a643876951fe255, clickElement {id=f.3DD86721C38C53F07CF980A00F2E5035.d.76375A57F37C3CC379C78B3B78236C19.e.505}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 137.0.7151.56, chrome: {chromedriverVersion: 137.0.7151.68 (2989ffee9373..., userDataDir: /var/folders/sw/07r_1l557kv...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56179}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56179/devtoo..., se:cdpVersion: 137.0.7151.56, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (c63923493a12bb998a643876951fe255)] -> id: mainForm:cashPostingPostBatchButton]
+Session ID: c63923493a12bb998a643876951fe255
+09:02:21.112 [TestNG-PoolService-5] ERROR - could not post the Transaction <<< Unable to Click button OBJ_PostRecvPymt_BUTTON >>> stale element reference: stale element not found
+  (Session info: chrome=137.0.7151.56)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-element-reference-exception
+Build info: version: '4.32.0', revision: 'd17c8aa950'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.1.1', java.version: '11.0.22'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [45076ccb54f888f7bbbbdc0c93d7f547, isElementDisplayed {id=f.CD2D2660138A5A550E53C8CC7A6D1FCB.d.6BFA56F3045FAA1AAF7AD26577BC1D05.e.596}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 137.0.7151.56, chrome: {chromedriverVersion: 137.0.7151.68 (2989ffee9373..., userDataDir: /var/folders/sw/07r_1l557kv...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56177}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56177/devtoo..., se:cdpVersion: 137.0.7151.56, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (45076ccb54f888f7bbbbdc0c93d7f547)] -> id: mainForm:cashPostingPostBatchButton]
+Session ID: 45076ccb54f888f7bbbbdc0c93d7f547
+09:02:21.364 [TestNG-PoolService-3] ERROR - could not post the Transaction <<< Unable to Click button OBJ_PostRecvPymt_BUTTON >>> stale element reference: stale element not found
+  (Session info: chrome=137.0.7151.56)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-element-reference-exception
+Build info: version: '4.32.0', revision: 'd17c8aa950'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.1.1', java.version: '11.0.22'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [12599dfc897b8ea5cde3df71eee23037, isElementDisplayed {id=f.0AA08A5742E52C784C79E977DA5E6458.d.AF83B30541CF010ED2B22B55EFF12A9A.e.600}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 137.0.7151.56, chrome: {chromedriverVersion: 137.0.7151.68 (2989ffee9373..., userDataDir: /var/folders/sw/07r_1l557kv...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56178}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56178/devtoo..., se:cdpVersion: 137.0.7151.56, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (12599dfc897b8ea5cde3df71eee23037)] -> id: mainForm:cashPostingPostBatchButton]
+Session ID: 12599dfc897b8ea5cde3df71eee23037
+09:02:30.431 [TestNG-PoolService-3] INFO  - Screenshot taken
+09:02:30.456 [TestNG-PoolService-5] INFO  - Could not take the screenshot
+09:02:31.497 [TestNG-PoolService-7] INFO  - Screenshot taken

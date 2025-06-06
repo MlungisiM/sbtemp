@@ -20,7 +20,7 @@ public class SuppOrgsandLimits extends base {
 
 @When("^User clicks IdColumn\"([^\"]*)\"$")
 public void user_clicks_IdColumn(String IdColumn) throws Throwable {
-	base.select("OBJ_Dealerslist_Dropdown", WFSObjectsDefinition.OBJ_Dealerslist_Dropdown, "100");
+	base.select("OBJ_Dealerslist_Table", WFSObjectsDefinition.OBJ_Dealerslist_Table, "100");
 			driver.get().findElement(By.id("apakTableGoNextButton")).click();
 			base.WaitForPageLoad(5);
 			try{
@@ -41,7 +41,7 @@ public void user_clicks_IdColumn(String IdColumn) throws Throwable {
 					//driver.get().findElement(By.id("mainForm:organisationTable:4:idColumn")).click();
 				}
 			base.WaitForPageLoad(5);
-			base.captureEvidence(CurrentScenario);
+			//base.captureEvidence(CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to select the IdColumn " +IdColumn + " >>> " + e.getMessage());
 			}		
@@ -68,7 +68,7 @@ public void user_clicks_Supplier(String Supplier) throws Throwable {
 					
 				}
 			base.WaitForPageLoad(5);
-			base.captureEvidence(CurrentScenario);
+			//base.captureEvidence(CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to select the Supplier " +Supplier + " >>> " + e.getMessage());
 			}		
@@ -77,7 +77,7 @@ public void user_clicks_Supplier(String Supplier) throws Throwable {
 public void user_clicks_Edit() throws Throwable {
 	base.click("OBJ_amendButton", WFSObjectsDefinition.OBJ_amendButton);
 	//driver.get().findElement(By.xpath("//input[@id='mainForm:amendButton]")).click();
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 @When("^User captures details \"([^\"]*)\"\"([^\"]*)\"$")
 public void user_captures_details(String VATNumber, String TradingAs) throws Throwable {
@@ -93,7 +93,7 @@ public void user_captures_details(String VATNumber, String TradingAs) throws Thr
 public void user_clicks_Save() throws Throwable {
 	driver.get().findElement(By.xpath("//input[@id='mainForm:globalDealerSave']")).click();
 	//base.click("OBJ_globalDealingCompanySave", WFSObjectsDefinition.OBJ_globalDealingCompanySave);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 
 }
 

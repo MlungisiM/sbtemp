@@ -25,7 +25,7 @@ public class GLHistoryPosting extends base{
 		Thread.sleep(2L);
 		//base.WaitForPageLoad(30);
 		base.input("OBJ_StockSearch_TEXTBOX", WFSObjectsDefinition.OBJ_StockSearch_TEXTBOX,VINNumber);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		WebElement textbox = driver.get().findElement(By
 				.id("mainForm:globalSearchInput"));
 		textbox.sendKeys(Keys.ENTER);
@@ -38,7 +38,7 @@ public class GLHistoryPosting extends base{
 	public void clicks_search_button() throws Throwable{
 		Thread.sleep(1000);
 		base.click("OBJ_Search_Button" ,WFSObjectsDefinition.OBJ_Search_Button);
-		base.captureEvidence(CurrentScenario);*/
+		//base.captureEvidence(CurrentScenario);*/
 	
 	
 	
@@ -75,13 +75,13 @@ public class GLHistoryPosting extends base{
 	{
 		driver.get().findElement(By.xpath("//body/form[@id='mainForm']/div[1]/main[1]/div[2]/div[4]/div[1]/div[1]/div[2]/div[1]/input[1]")).click();
 		//base.click("OBJ_summaryDisplayDescNomRadio", WFSObjectsDefinition.OBJ_summaryDisplayDescNomRadio);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}
 	
 	@Then("^User Clicks Search button for posting Mapping Details$")
 	public void user_Clicks_Search_button_for_posting_Mapping_Details() throws Throwable {
 	   	driver.get().findElement(By.id("mainForm:trialBalanceSearchButtonLink")).click();
-	   	base.captureEvidence(CurrentScenario);
+	   	//base.captureEvidence(CurrentScenario);
 		//base.click("Confirm search",WFSObjectsDefinition.OBJ_trialBalanceSearchButtonLink);
 	}
 ///////////////////////////////////////////////////Apply SAU on Loan from StockSearch///////////////////////////////////////////////////
@@ -89,25 +89,25 @@ public class GLHistoryPosting extends base{
 	   	public void user_Clicks_Apply_SAU_Options() throws Throwable {
 	   	driver.get().findElement(By.id("mainForm:sauAgreementButton")).click();
 	   	driver.get().findElement(By.id("mainForm:applyButton")).click();
-		base.captureEvidence(CurrentScenario);  
+		//base.captureEvidence(CurrentScenario);  
 	   	}
 ///////////////////////////////////////////////////Reverse SAU on Loan from StockSearch///////////////////////////////////////////////////
 	   	@When("^User Clicks Reverse SAU Options$")
 	   	public void user_Clicks_Reverse_SAU_Options() throws Throwable {
 	   		base.click("OBJ_Reverse_SAU_Options" ,WFSObjectsDefinition.OBJ_Reverse_SAU_Options);
-			base.captureEvidence(CurrentScenario);
+			//base.captureEvidence(CurrentScenario);
 	   	}
 	   	@Then("^User Clicks on Reverse Button$")
 	   	public void user_Clicks_on_Reverse_Button() throws Throwable {
 	   		base.click("OBJ_Reverse_Button" ,WFSObjectsDefinition.OBJ_Reverse_Button);
-		   	base.captureEvidence(CurrentScenario);
+		   	//base.captureEvidence(CurrentScenario);
 
 	}
 	   	@When("^User Clicks Reverse SAU Button$")
 	   	public void user_Clicks_ReverseSAU_Button() throws Throwable {
 	   	driver.get().findElement(By.id("mainForm:reverseSauAgreementButton")).click();
 	  		//base.click("OBJ_ReverseSAU_Button" ,WFSObjectsDefinition.OBJ_ReverseSAU_Button);
-		   	//base.captureEvidence(CurrentScenario);		
+		   	////base.captureEvidence(CurrentScenario);		
 
 }
 ///////////////////////////////////////////////////Plan Transfer on Loan from StockSearch///////////////////////////////////////////////////
@@ -115,7 +115,7 @@ public class GLHistoryPosting extends base{
 	   	public void user_Clicks_Plan_Transfer_Option() throws Throwable {
 	   		driver.get().findElement(By.id("mainForm:transferAgreementButton")).click();
 			//base.click("OBJ_GLHistory_Button",WFSObjectsDefinition.OBJ_GLHistory_Button);
-		 	base.captureEvidence(CurrentScenario);
+		 	//base.captureEvidence(CurrentScenario);
 		 	
 	   	}
 	   	
@@ -126,14 +126,14 @@ public class GLHistoryPosting extends base{
 	   		driver.get().findElement(By.id("mainForm:selectButton")).click();
 	   		driver.get().findElement(By.id("mainForm:items:0:itemLink")).click();
 			//base.click("OBJ_DemoAsset",WFSObjectsDefinition.OBJ_DemoAsset);
-		 	base.captureEvidence(CurrentScenario);
+		 	//base.captureEvidence(CurrentScenario);
 	   	}
 	   	@When("^User Clicks on Used Asset$")
 	   	public void user_Clicks_on_Used_Asset() throws Throwable {
 	   		driver.get().findElement(By.id("mainForm:selectionTable:0:j_id_3b")).click();
 	   		driver.get().findElement(By.id("mainForm:selectButton")).click();
 	   		driver.get().findElement(By.id("mainForm:items:0:itemLink")).click();
-	   		base.captureEvidence(CurrentScenario);
+	   		//base.captureEvidence(CurrentScenario);
 	   	
 }
 	   	@When("^User captures DemoDescriptiveData\"([^\"]*)\" \"([^\"]*)\"$")
@@ -141,12 +141,12 @@ public class GLHistoryPosting extends base{
 		   	base.input("OBJ_RegistrationNumber_TEXTBOX", WFSObjectsDefinition.OBJ_RegistrationNumber_TEXTBOX, RegistrationNumber);
 			base.input("OBJ_Kilometres", WFSObjectsDefinition.OBJ_Kilometres, Kilometres);
 			driver.get().findElement(By.id("mainForm:update")).click();
-			base.captureEvidence(CurrentScenario);
+			//base.captureEvidence(CurrentScenario);
 		}
 	   	@When("^User captures UsedDescriptiveData\"([^\"]*)\"$")
 		public void user_captures_UsedDescriptiveData(String ModelYear) throws Throwable {
 		    base.input("OBJ_ModelYear_TEXTBOX", WFSObjectsDefinition.OBJ_ModelYear_TEXTBOX, ModelYear);
-		   	base.captureEvidence(CurrentScenario);
+		   	//base.captureEvidence(CurrentScenario);
 		   	Thread.sleep(1000);
 }
 
@@ -154,13 +154,13 @@ public class GLHistoryPosting extends base{
 	   	public void user_captures_ItemDetails(String Derivative) throws Throwable {
 	   	base.input("OBJ_Derivative_TEXTBOX", WFSObjectsDefinition.OBJ_Derivative_TEXTBOX, Derivative);
 	   	 driver.get().findElement(By.id("mainForm:update")).click();
-			base.captureEvidence(CurrentScenario);
+			//base.captureEvidence(CurrentScenario);
 }
 
 	   	@Then("^User clicks on Transfer Button$")
 	   	public void user_clicks_on_Transfer_Button() throws Throwable {
 	   	driver.get().findElement(By.id("mainForm:transferButton")).click();
 	   	//base.click("OBJ_transfer_Button", WFSObjectsDefinition.OBJ_transfer_Button);
-		base.captureEvidence(CurrentScenario);   	
+		//base.captureEvidence(CurrentScenario);   	
 }
 }

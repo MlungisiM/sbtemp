@@ -35,7 +35,7 @@ public class PostBatchViaDealerPortal extends base{
 	public void clicks_Dealer_Selection() throws Throwable {
 	   	base.click("OBJ_DealerSelection_SubMenu",
 		WFSObjectsDefinition.OBJ_DealerSelection_SubMenu);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}
 	
 	@Then("^Clicks Dealer from idColumn \"([^\"]*)\"$")
@@ -61,7 +61,7 @@ public class PostBatchViaDealerPortal extends base{
 	public void user_navigates_to_Payment_Processing2() throws Throwable {
 		base.click("OBJ_PaymentProcessing_MENU",
 				WFSObjectsDefinition.OBJ_PaymentProcessing_MENU);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}
 
 	@Then("^Clicks Dealer Payment1$")
@@ -87,7 +87,7 @@ public class PostBatchViaDealerPortal extends base{
 		org.testng.Assert.assertTrue(text.contains("Posting has been successfully made"));
 		//Assert.assertEquals(text,"Posting has been successfully made");
 		Thread.sleep(10);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 			}
 		
 }		

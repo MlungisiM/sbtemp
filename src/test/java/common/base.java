@@ -41,6 +41,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import com.google.common.base.Function;
+import org.testng.ITestResult;
 import utility.GlobalVariable;
 import utility.ObjectMap;
 import utility.UserDefinedException;
@@ -75,7 +76,7 @@ public class base {
 			if ("chrome".equalsIgnoreCase(browserName)) {
 				WebDriverManager.chromedriver().setup();
 				ChromeOptions options = new ChromeOptions();// Create options for Firefox
-				//options.addArguments("--headless=new");// Run in headless mode
+				options.addArguments("--headless=new");// Run in headless mode
 				driver.set(new ChromeDriver(options));
 				log.info("Starting Chrome driver");
 			} else if ("firefox".equalsIgnoreCase(browserName)) {
@@ -147,19 +148,19 @@ public class base {
 	}
 
 	//take screenshot
-	public static void captureEvidence(String screenshotName) throws Exception{
-		TakesScreenshot screenshot = (TakesScreenshot) driver.get();
-		File file = screenshot.getScreenshotAs(OutputType.FILE);
-		try {
-			FileUtils.copyFile(file, new File("./reports/" + screenshotName + ".png"));
-			System.out.println("Screenshot captured successfully");
-			log.info("Screenshot captured successfully");
-		} catch (IOException e) {
-			e.printStackTrace();
-			e.getMessage();
-			log.error("Screenshot NOT captured");
-		}
-	}
+//	public static void captureEvidence(String screenshotName) throws Exception{
+//		TakesScreenshot screenshot = (TakesScreenshot) driver.get();
+//		File file = screenshot.getScreenshotAs(OutputType.FILE);
+//		try {
+//			FileUtils.copyFile(file, new File("./reports/" + screenshotName + ".png"));
+//			System.out.println("Screenshot captured successfully");
+//			log.info("Screenshot captured successfully");
+//		} catch (IOException e) {
+//			e.printStackTrace();
+//			e.getMessage();
+//			log.error("Screenshot NOT captured");
+//		}
+//	}
 
 	//generate the current date and time
 	public String generateDateTimeString() {
@@ -170,13 +171,16 @@ public class base {
 
 	//takes screenshot and saves the screenshot in the reports folder
 	public void takeScreenshot(String screenshotName) {
-		TakesScreenshot screenshot = (TakesScreenshot) driver;
+		TakesScreenshot screenshot = (TakesScreenshot) driver.get();
 		File file = screenshot.getScreenshotAs(OutputType.FILE);
 		try {
 			FileUtils.copyFile(file, new File("./reports/" + screenshotName + ".png"));
+			System.out.println("Screenshot taken");
 			log.info("Screenshot taken");
-		} catch (IOException e) {
+		} catch (Exception e) {
 			e.printStackTrace();
+			e.getMessage();
+			System.out.println("Could not take the screenshot");
 			log.info("Could not take the screenshot");
 		}
 	}
@@ -514,6 +518,8 @@ public  void switchToChildWindow(){
  }
 		
 	}
+
+	//public void onTestSuccess(ITestResult iTestResult, Scenario scenario);
 
 	/*public static void input(String UIName, String objTechName,
 			int data) {

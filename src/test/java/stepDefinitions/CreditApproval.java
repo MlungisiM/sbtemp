@@ -23,12 +23,12 @@ public class CreditApproval extends base{
 	@Then("^User navigates to LoanManagementMenu$")
 	public void user_navigates_to_LoanManagementMenu() throws Throwable {
 	 base.click("OBJ_LoanManagement_Menu", WFSObjectsDefinition.OBJ_LoanManagement_Menu);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 	}
 	@Then("^Clicks on Credit Approval$")
 	public void clicks_on_Credit_Approval() throws Throwable {
 	   	base.click("OBJ_credit_approval", WFSObjectsDefinition.OBJ_credit_approval);
-	   	base.captureEvidence(CurrentScenario);
+	   	//base.captureEvidence(CurrentScenario);
 	}
 	@Then("^Clicks on Create$")
 	   	public void clicks_on_Create() throws Throwable {
@@ -47,7 +47,7 @@ public class CreditApproval extends base{
 	public void user_captures_SupplierName_in_the_TEXTBOX(String SupplierName) throws Throwable {
 		base.input("OBJ_globalSearch_TextBox",
 				WFSObjectsDefinition.OBJ_globalSearch_TextBox, SupplierName);
-		  		base.captureEvidence(CurrentScenario);
+		  		//base.captureEvidence(CurrentScenario);
 				WebElement textbox = driver.get().findElement(By
 						.name("mainForm:organisationTable_globalSearch"));
 				textbox.sendKeys(Keys.ENTER);
@@ -84,7 +84,7 @@ public void selects_IdColumn2(String arg1) throws Throwable {
 						.click();
 			}
 			base.WaitForPageLoad(5);			
-			base.captureEvidence(CurrentScenario);
+			//base.captureEvidence(CurrentScenario);
 			base.click("OBJ_Select_HyperLink", WFSObjectsDefinition.OBJ_Select_HyperLink);
 			}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Supplier " +arg1 + " >>> " + e.getMessage());	
@@ -106,7 +106,7 @@ public void selects_IdColumn2(String arg1) throws Throwable {
 		public void user_captures_DemoDescriptiveData(String Vin, String RegistrationNumber) throws Throwable {
 		base.input("OBJ_Vin_TEXTBOX", WFSObjectsDefinition.OBJ_Vin_TEXTBOX, Vin);
 		base.input("OBJ_RegistrationNumber_TEXTBOX", WFSObjectsDefinition.OBJ_RegistrationNumber_TEXTBOX, RegistrationNumber);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		Thread.sleep(2);
 }
 	@Then("^User clicks on Update$")
@@ -114,7 +114,7 @@ public void selects_IdColumn2(String arg1) throws Throwable {
 	    base.click("OBJ_Update_button",WFSObjectsDefinition.OBJ_Update_button);
 	    driver.get().findElement(By.id("mainForm:update")).click();
 	    base.click("OBJ_main",WFSObjectsDefinition.OBJ_main);
-	    base.captureEvidence(CurrentScenario);
+	    //base.captureEvidence(CurrentScenario);
 		Thread.sleep(2);
 }
 }

@@ -51,7 +51,7 @@ public class PostBatch500 extends base {
 			throws Throwable {
 		base.input("OBJ_globalSearch_TextBox",
 				WFSObjectsDefinition.OBJ_globalSearch_TextBox, DealerName);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		WebElement textbox = driver.get().findElement(By
 				.name("mainForm:organisationTable_globalSearch_Input"));
 		textbox.sendKeys(Keys.ENTER);
@@ -111,8 +111,8 @@ public class PostBatch500 extends base {
 		Thread.sleep(2000);
 		WebElement msg=driver.get().findElement(By.id("mainForm:MessageText"));
 		String text=msg.getText();
-		Assert.assertEquals(text,"Posting has been successfully made");	
-		base.captureEvidence(CurrentScenario);
+		org.testng.Assert.assertEquals(text,"Posting has been successfully made");
+		//base.captureEvidence(CurrentScenario);
 			}
 		
 			}

@@ -28,7 +28,7 @@ Scenario Outline:Assign Maintained supplier to approver.
    #And User Logout from WFS Application 
    #Then User confirms the Logout
 		
- Examples: 
+ Examples:
       | Schema | UserID    | Password|To	         |
       | SBSA   | BEManagerT| P@ssw0rd|TesterCSManager|
 
@@ -42,11 +42,12 @@ Scenario Outline: Approve Maintained supplier.
    And User clicks Work Admin Submenu	
    And User Clicks on Work category table 
    And User Clicks Edit
-   And User selects Status "<Accepted>"
+   And User selects Status "<Status>"
    And User Clicks Change
    And User Logout from WFS Application 
    Then User confirms the Logout
-   
+
+  Examples:
 | Schema | UserID         |Password|Status|
 | SBSA   | TesterCSManager|P@ssw0rd|Accepted|
 

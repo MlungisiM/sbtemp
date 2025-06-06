@@ -19,7 +19,7 @@ public class BaseStepDefs {
 	    @After
 	    public void after(Scenario scenario) throws Exception {
 	    	    if (scenario.isFailed()) {
-	    	    	base.captureEvidence(CurrentScenario);
+	    	    	//base.captureEvidence(CurrentScenario);
 	    	    	System.out.println("This is after Scenario: Captured all screenshots" );
 	    	    }	    	
 	        

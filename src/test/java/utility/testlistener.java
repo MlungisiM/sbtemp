@@ -1,11 +1,13 @@
 package utility;
 
 import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.MediaEntityBuilder;
 import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 import common.base;
+import io.cucumber.java.Scenario;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -14,17 +16,19 @@ public class testlistener extends base implements ITestListener{
 
     public static ExtentReports extent = new ExtentReports();
     private static ExtentSparkReporter reporter = new ExtentSparkReporter("./reports/WFS_Automation_Execution_Results.html");
+    public static Scenario CurrentScenario;
 
 
     @Override
     public void onTestStart(ITestResult result) {
+
         ITestListener.super.onTestStart(result);
     }
 
     @Override
     public void onTestSuccess(ITestResult iTestResult) {
         ITestListener.super.onTestSuccess(iTestResult);
-        String passedTest = iTestResult.getMethod().getMethodName();
+        String passedTest = iTestResult.getMethod().getMethodName()+"_"+generateDateTimeString();
         reporter.config().setDocumentTitle("WFS Automation Execution Results");
         reporter.config().setReportName("WFS Automation Execution Results");
         reporter.config().setTheme(Theme.DARK);
@@ -38,7 +42,7 @@ public class testlistener extends base implements ITestListener{
     @Override
     public void onTestFailure(ITestResult iTestResult) {
         ITestListener.super.onTestFailure(iTestResult);
-        String failedTest = iTestResult.getMethod().getDescription();
+        String failedTest = iTestResult.getMethod().getMethodName();
         reporter.config().setDocumentTitle("WFS Automation Execution Results");
         reporter.config().setReportName("WFS Automation Execution Results");
         reporter.config().setTheme(Theme.DARK);

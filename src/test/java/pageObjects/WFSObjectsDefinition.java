@@ -181,7 +181,7 @@ public class WFSObjectsDefinition extends base {
 	
 	////////////////////////// Loan Creation from Loan Management: //////////////////////////
 	// SBSA Dealer Selection List:
-	public static final String OBJ_Dealerslist_Dropdown = "|id|mainForm:organisationTable:pageSizeSelection";
+	public static final String OBJ_Dealerslist_Table = "|id|mainForm:organisationTable:pageSizeSelection";
 	
 	
 //////////////////////////Loan Creation from Loan Management: //////////////////////////

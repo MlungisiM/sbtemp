@@ -1,28 +1,47 @@
 package stepDefinitions;
 
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import common.base;
+import io.cucumber.java.Scenario;
 import io.cucumber.java.en.Given;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.Listeners;
+import org.testng.annotations.Test;
 import pageObjects.WFSObjectsDefinition;
 import utility.GlobalVariable;
 import utility.UserDefinedException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import utility.testlistener;
+
+import java.time.Duration;
 
 import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
+@Listeners(testlistener.class)
 public class StepDefinitions extends base {
+
 	public String parentWindow;
+	WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(30));
+	private static ExtentReports extent = new ExtentReports();
+
 	
 //////////////////////////////////////////////////Launch WFS Application///////////////////////////////////////////////////	
-	
+	@Test(description = "Launch web browser")
 	@Given("^User Launches WFS Application$")
 	public void WFS_application_Launch() throws Exception{
 
 		try {
 			base.LaunchBrowser();
-			StepDefinitions.navigateTo(GlobalVariable.AUT_URL);
-			base.captureEvidence(CurrentScenario);
+			//StepDefinitions.navigateTo(GlobalVariable.AUT_URL);
+			//base.captureEvidence(CurrentScenario);
 			System.out.println("Browser opened successfully");
 			log.info("Browser opened successfully");
 		}
@@ -68,7 +87,7 @@ public class StepDefinitions extends base {
 	public void User_captures_credentials(String userID, String password) throws Throwable {	
 		base.input("OBJ_UserID_TEXTBOX", WFSObjectsDefinition.OBJ_UserID_TEXTBOX, userID);	
 		base.input("OBJ_Password_TEXTBOX", WFSObjectsDefinition.OBJ_Password_TEXTBOX, password);
-		//base.captureEvidence(CurrentScenario);	
+		//base.captureEvidence(CurrentScenario);
 	}	
 	
 	@Then("^User logged onto WFS$")
@@ -76,7 +95,7 @@ public class StepDefinitions extends base {
 		base.click("OBJ_Login_BUTTON", WFSObjectsDefinition.OBJ_Login_BUTTON);
 		System.out.println("Logged on to WFS Successfully");
 		base.WaitForPageLoad(50);		
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		Thread.sleep(5L);
 	}	
 	
@@ -91,13 +110,16 @@ public class StepDefinitions extends base {
 	
 	@Then("^User confirms the Logout$")
 	public void User_Clicks_Yes_Button() throws Exception{
-		base.checkAlert_Accept();
+		//base.checkAlert_Accept();
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mainForm:gotologin"))).isDisplayed();
+		Assert.assertTrue(driver.get().findElement(By.id("mainForm:gotologin")).isDisplayed());
+
 	}
 	
 	@Then("^Close the Browser$")
 	public void User_Closes_Browser() throws Exception{
 		Thread.sleep(5L);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		base.closeBrowser();
 	}
 }

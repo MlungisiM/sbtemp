@@ -27,7 +27,7 @@ public class PostSundry extends base {
 	@When("^User clicks on Sundry$")
 	public void user_clicks_on_Sundry() throws Throwable {
 		base.click("OBJ_Sundry_SubMenu", WFSObjectsDefinition.OBJ_Sundry_SubMenu);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}
 	@When("^selects  IdColumn \"([^\"]*)\"$")
 	public void selects_IdColumn(String arg1) throws Throwable {
@@ -54,7 +54,7 @@ public class PostSundry extends base {
 							.click();
 				}
 			base.WaitForPageLoad(5);
-			base.captureEvidence(CurrentScenario);
+			//base.captureEvidence(CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to select the arg1 " +arg1 + " >>> " + e.getMessage());
 			}		
@@ -72,7 +72,7 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 		base.input("OBJ_InvoiceNumber", WFSObjectsDefinition.OBJ_InvoiceNumber, arg1);
 		base.click("OBJ_Organisation", WFSObjectsDefinition.OBJ_Organisation);
 		//driver.get().findElement(By.id("mainForm:organisation")).sendKeys(Keys.ENTER);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}
 	@And("^User selects To(.*)$")
 	public void user_selects_To(String To) throws Throwable {
@@ -83,7 +83,7 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 		//selectObject.selectByVisibleText("BAIC");
 		//base.select("OBJ_Organisation_Selection", WFSObjectsDefinition.OBJ_Organisation_Selection, To);
 				base.WaitForPageLoad(10);
-				base.captureEvidence(CurrentScenario);
+				//base.captureEvidence(CurrentScenario);
 	}
 	@And("^User selects DebitCredit1 (.*)$")
 	public void user_selects_DebitCredit1(String DebitCredit) throws Throwable {
@@ -133,7 +133,7 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 				selectObject.selectByVisibleText("Initial Documentation Fee");;
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the ItemCategory " +ItemCategory + " >>> " + e.getMessage());
 		}		
@@ -143,13 +143,13 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 	@And("^User captures Cost (.*)$")
 	public void user_captures_Cost(String Cost) throws Throwable {
 		base.input("OBJ_costInput", WFSObjectsDefinition.OBJ_costInput, Cost);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		base.WaitForPageLoad(10);
 	}
 		@When("^Clicks Add Item$")
 		public void clicks_Add_Item() throws Throwable {
 			base.click("OBJ_addItemButton", WFSObjectsDefinition.OBJ_addItemButton);
-			base.captureEvidence(CurrentScenario);
+			//base.captureEvidence(CurrentScenario);
 			base.WaitForPageLoad(10);
 		
 		
@@ -161,7 +161,7 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 				By.xpath("//input[@id='mainForm:applyButton']"))
 				.click();	
 		//base.click("OBJ_Apply", WFSObjectsDefinition.OBJ_Apply);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		
 }
 //////////////////////////////////////////////////Sundry from Stock Search///////////////////////////////////////////////////
@@ -171,7 +171,7 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 	{   
 		Thread.sleep(2L);
 		base.input("OBJ_StockSearch_TEXTBOX", WFSObjectsDefinition.OBJ_StockSearch_TEXTBOX,VINNumber);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		WebElement textbox = driver.get().findElement(By
 				.id("mainForm:globalSearchInput"));
 		textbox.sendKeys(Keys.ENTER);
@@ -192,12 +192,12 @@ public void user_Clicks_Select_Organisation() throws Throwable {
 	@When("^User clicks Sundry Options$")
 	public void user_clicks_Sundry_Options() throws Throwable {
 		base.click("OBJ_Sundry_BUTTON", WFSObjectsDefinition.OBJ_Sundry_BUTTON);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}
 	@Then("^Clicks Submit For Review Button$")
 	public void clicks_Submit_For_Review_Button() throws Throwable {
 		base.click("OBJ_Submit_for_Review_Button", WFSObjectsDefinition.OBJ_Submit_for_Review_Button);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 	}		
 		
 	

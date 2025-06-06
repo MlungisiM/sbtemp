@@ -25,12 +25,12 @@ public class ConfigPlatinumData extends base {
 @When("^User clicks on Finance Plans$")
 public void user_clicks_on_Finance_Plans() throws Throwable {
 base.click("OBJ_finance_Plans_SubMenu", WFSObjectsDefinition.OBJ_finance_Plans_SubMenu);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @And("^User clicks on Create Button$")
 public void user_clicks_on_Create_Button() throws Throwable {
 base.click("OBJ_Create_Button", WFSObjectsDefinition.OBJ_Create_Button);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @And("^User clicks on FinancePlanSelection (.*)$")
 public void user_clicks_on_FinancePlanSelection(String FPS) throws Throwable {
@@ -58,7 +58,7 @@ public void user_clicks_on_FinancePlanSelection(String FPS) throws Throwable {
 		}
 	base.WaitForPageLoad(5);
 	base.click("OBJ_Select_Button", WFSObjectsDefinition.OBJ_Select_Button);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 		throw new UserDefinedException("<<< Not able to select the Financial Plan Selection " +FPS + " >>> " + e.getMessage());	
 	}
@@ -66,13 +66,13 @@ public void user_clicks_on_FinancePlanSelection(String FPS) throws Throwable {
 @And("^User captures Reference (.*)$") 
 public void user_captures_Reference(String Reference) throws Throwable {		
 base.input("OBJ_reference", WFSObjectsDefinition.OBJ_reference, Reference);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 
 }
 @When("^User captures description(.*)$") 
 public void user_captures_description(String description) throws Throwable {		
 base.input("OBJ_description", WFSObjectsDefinition.OBJ_description, description);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @And("^User Select Supplier Group(.*)$")
 public void user_select_Supplier_Group(String SupplierGroup) throws Throwable {	
@@ -81,7 +81,7 @@ public void user_select_Supplier_Group(String SupplierGroup) throws Throwable {
 	Select selectObject = new Select(selectElement);
 selectObject.selectByVisibleText("TATA_GROUP");
 //base.select("OBJ_supplier_Group", WFSObjectsDefinition.OBJ_supplier_Group,SupplierGroup);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User Select Asset TypeHCV$")
 public void user_Select_Asset_TypeHCV() throws Throwable {
@@ -90,16 +90,18 @@ public void user_Select_Asset_TypeHCV() throws Throwable {
 	Select selectObject = new Select(selectElement);
 selectObject.selectByVisibleText("HCV");
 //base.select("OBJ_PlanAvailabilityType", WFSObjectsDefinition.OBJ_PlanAvailabilityType,AssetType);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User selects AssetType<AssetType>$")
-public void user_selects_AssetType_AssetType() throws Throwable {{	
-	WebElement selectElement = driver.get().findElement(
-	By.id("mainForm:assetType"));
-	Select selectObject = new Select(selectElement);
-selectObject.selectByVisibleText("LCV");
+public void user_selects_AssetType_AssetType() throws Throwable {
+	{
+		WebElement selectElement = driver.get().findElement(
+				By.id("mainForm:assetType"));
+		Select selectObject = new Select(selectElement);
+		selectObject.selectByVisibleText("LCV");
 //base.select("OBJ_PlanAvailabilityType", WFSObjectsDefinition.OBJ_PlanAvailabilityType,AssetType);
-base.captureEvidence(CurrentScenario);}
+//base.captureEvidence(CurrentScenario);}
+	}
 }
 @When("^User selects Facility <Facility>$")
 public void user_selects_Facility_Facility() throws Throwable {
@@ -107,7 +109,7 @@ public void user_selects_Facility_Facility() throws Throwable {
 			By.id("mainForm:facility"));
 	Select selectObject = new Select(selectElement);
 	selectObject.selectByVisibleText("NEW");
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 @When("^User Select FacilityDEMO$")
 public void user_Select_FacilityDEMO() throws Throwable {
@@ -115,7 +117,7 @@ public void user_Select_FacilityDEMO() throws Throwable {
 			By.id("mainForm:facility"));
 	Select selectObject = new Select(selectElement);
 	selectObject.selectByVisibleText("DEMO");
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 	
 }
 @When("^User Select FacilityLIGHT_COMMERCIAL$")
@@ -124,7 +126,7 @@ public void user_Select_FacilityLIGHT_COMMERCIAL() throws Throwable {
 			By.id("mainForm:facility"));
 	Select selectObject = new Select(selectElement);
 	selectObject.selectByVisibleText("LIGHT_COMMERCIAL");
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 	
 }
 @When("^User Select Facility COURTESY$")
@@ -133,7 +135,7 @@ public void user_Select_Facility_COURTESY() throws Throwable {
 			By.id("mainForm:facility"));
 	Select selectObject = new Select(selectElement);
 	selectObject.selectByVisibleText("COURTESY");
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 @When("^User Select FacilityUSED$")
 public void user_Select_FacilityUSED() throws Throwable {
@@ -141,12 +143,12 @@ public void user_Select_FacilityUSED() throws Throwable {
 			By.id("mainForm:facility"));
 	Select selectObject = new Select(selectElement);
 	selectObject.selectByVisibleText("USED");
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 /*@And("^User Select Currency(.*)$")
 public void user_select_Currency(String Currency) throws Throwable {	
 base.select("OBJ_currency", WFSObjectsDefinition.OBJ_currency,Currency);
-base.captureEvidence(CurrentScenario);*/
+//base.captureEvidence(CurrentScenario);*/
 
 @And("^User Select term Type(.*)$")
 public void user_select_term_Type(String termType) throws Throwable {
@@ -155,7 +157,7 @@ public void user_select_term_Type(String termType) throws Throwable {
 			Select selectObject = new Select(selectElement);
 		selectObject.selectByVisibleText("Schedule");
 //base.select("OBJ_termType", WFSObjectsDefinition.OBJ_termType,termType);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @And("^User Select Availability To Dealers(.*)$")
 public void user_select_Availability_To_Dealers(String termType) throws Throwable {
@@ -164,43 +166,43 @@ public void user_select_Availability_To_Dealers(String termType) throws Throwabl
 			Select selectObject = new Select(selectElement);
 		selectObject.selectByVisibleText("Restricted");
 //base.select("OBJ_termType", WFSObjectsDefinition.OBJ_termType,termType);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @And("^User Select Business Process Permissions(.*)$")
 public void user_select_Business_Process_Permissions(String BusinessProcessPermissions) throws Throwable {
 	driver.get().findElement(By.xpath("//select[@id='mainForm:businessProcessPermissions']")).sendKeys(BusinessProcessPermissions, Keys.ENTER);
 	base.WaitForPageLoad(10);
 	//base.select("OBJ_businessProcessPermissions", WFSObjectsDefinition.OBJ_businessProcessPermissions,BusinessProcessPermissions);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 
 }
 @And("^User Select document Production(.*)$")
 public void user_select_document_Production(String documentProduction) throws Throwable {
 driver.get().findElement(By.id("mainForm:documentProduction")).sendKeys(documentProduction, Keys.ENTER);
 //base.select("OBJ_documentProduction", WFSObjectsDefinition.OBJ_documentProduction,documentProduction);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Add Invoice Button$")
 public void user_clicks_on_Add_Invoice_Button() throws Throwable {
 base.click("OBJ_addInvoiceButton", WFSObjectsDefinition.OBJ_addInvoiceButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks Select Invoice table$")
 public void user_clicks_Select_Invoice_table() throws Throwable {
 base.click("OBJ_invoiceTableplanItem", WFSObjectsDefinition.OBJ_invoiceTableplanItem);
 base.click("OBJ_InvoiceeditButton", WFSObjectsDefinition.OBJ_InvoiceeditButton);
 base.click("OBJ_applyButton", WFSObjectsDefinition.OBJ_applyButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Add Interest Item Button$")
 public void user_clicks_on_Add_Interest_Item_Button() throws Throwable {
 base.click("OBJ_addInterestItemButton", WFSObjectsDefinition.OBJ_addInterestItemButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Select Interest Table$")
 public void user_clicks_on_Select_Interest_Table() throws Throwable {
 base.click("OBJ_interestItemTableplanItem", WFSObjectsDefinition.OBJ_interestItemTableplanItem);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @And("^User Select chargingProfile(.*)$")
 public void user_select_chargingProfile(String chargingProfile) throws Throwable {
@@ -208,27 +210,27 @@ base.click("OBJ_InteresteditButton", WFSObjectsDefinition.OBJ_InteresteditButton
 driver.get().findElement(By.id("mainForm:chargingProfile")).sendKeys(chargingProfile, Keys.ENTER);
 base.click("OBJ_applyButton", WFSObjectsDefinition.OBJ_applyButton);
 //base.select("OBJ_documentProduction", WFSObjectsDefinition.OBJ_documentProduction,documentProduction);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Add Main Item Button$")
 public void user_clicks_on_Add_Main_Item_Button() throws Throwable {
 base.click("OBJ_addMainItemButton", WFSObjectsDefinition.OBJ_addMainItemButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks Select Main Item Table$")
 public void user_clicks_Select_Main_Item_Table() throws Throwable {
 base.click("OBJ_mainItemTableplanItem", WFSObjectsDefinition.OBJ_mainItemTableplanItem);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks Select Main Item Table1$")
 public void user_clicks_Select_Main_Item_Table1() throws Throwable {
 base.click("OBJ_mainItemTableplanItem1", WFSObjectsDefinition.OBJ_mainItemTableplanItem1);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks Used Commercial$")
 public void user_clicks_Used_Commercial() throws Throwable {
 base.click("OBJ_mainItemTableplanItem1", WFSObjectsDefinition.OBJ_mainItemTableplanItem1);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User Selects ItemTableplans \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\"\"([^\"]*)\"$")
 public void user_Selects_ItemTableplans(String arg1, String arg2, String arg3, String arg4) throws Throwable {
@@ -239,77 +241,77 @@ driver.get().findElement(By.id("mainForm:scheduleProfile_collectionNett")).sendK
 driver.get().findElement(By.id("mainForm:scheduleProfile_collectionTax")).sendKeys(arg4, Keys.ENTER);
 base.click("OBJ_applyButton", WFSObjectsDefinition.OBJ_applyButton);
 //base.select("OBJ_documentProduction", WFSObjectsDefinition.OBJ_documentProduction,documentProduction);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Add Document Setting$")
 public void user_clicks_on_Add_Document_Setting() throws Throwable {
 base.click("OBJ_addDocumentSettingsButton", WFSObjectsDefinition.OBJ_addDocumentSettingsButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks Add Button$")
 public void user_clicks_Add_Button() throws Throwable {
 base.click("OBJ_addButton", WFSObjectsDefinition.OBJ_addButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Invoice$")
 public void user_clicks_on_Invoice() throws Throwable {
 base.click("OBJ_Invoice", WFSObjectsDefinition.OBJ_Invoice);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Apply Document changes$")
 public void user_clicks_on_Apply_Document_changes() throws Throwable {
 base.click("OBJ_applyDocumentChanges", WFSObjectsDefinition.OBJ_applyDocumentChanges);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks Apply$")
 public void user_clicks_Apply() throws Throwable {
 base.click("OBJ_applyButton", WFSObjectsDefinition.OBJ_applyButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on add Additional Item Button$")
 public void user_clicks_on_add_Additional_Item_Button() throws Throwable {
 base.click("OBJ_addAdditionalItemButton", WFSObjectsDefinition.OBJ_addAdditionalItemButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on additional Item Table$")
 public void user_clicks_on_additional_Item_Table() throws Throwable {
 base.click("OBJ_additionalItemTableplanItem", WFSObjectsDefinition.OBJ_additionalItemTableplanItem);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on innerItemTable1$")
 public void user_clicks_on_innerItemTable1() throws Throwable {
 base.click("OBJ_innerItemTable1", WFSObjectsDefinition.OBJ_innerItemTable1);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Commercial Service Fee$")
 public void user_clicks_on_Commercial_Service_Fee() throws Throwable {
 base.click("OBJ_innerItemTable2", WFSObjectsDefinition.OBJ_innerItemTable2);
 base.click("OBJ_ItemTableplan_editButton", WFSObjectsDefinition.OBJ_ItemTableplan_editButton);
 base.click("OBJ_applyButton", WFSObjectsDefinition.OBJ_applyButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on innerItemTable2$")
 public void user_clicks_on_innerItemTable2() throws Throwable {
 base.click("OBJ_innerItemTable2", WFSObjectsDefinition.OBJ_innerItemTable2);
 base.click("OBJ_ItemTableplan_editButton", WFSObjectsDefinition.OBJ_ItemTableplan_editButton);
 base.click("OBJ_applyButton", WFSObjectsDefinition.OBJ_applyButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 
 }
 @When("^User clicks on innerItemTable6$")
 public void user_clicks_on_innerItemTable6() throws Throwable {
 base.click("OBJ_innerItemTable6", WFSObjectsDefinition.OBJ_innerItemTable6);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Conversion_Fees$")
 public void user_clicks_on_Conversion_Fees() throws Throwable {
 base.click("OBJ_innerItemTable6", WFSObjectsDefinition.OBJ_innerItemTable6);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @Then("^User clicks on Update Button$")
 public void user_clicks_on_Update_Button() throws Throwable {
 base.click("OBJ_updateButton", WFSObjectsDefinition.OBJ_updateButton);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 
 ///////////////////////////////////////////////////////Add Dealing Company Details from Administration///////////////////////////////////////
@@ -320,7 +322,7 @@ base.click("OBJ_Administration_Menu", WFSObjectsDefinition.OBJ_Administration_Me
 @When("^User clicks on Dealing Companies SubMenu$")
 public void user_clicks_on_Dealing_Companies_SubMenu() throws Throwable {
 base.click("OBJ_Dealing_Companies_SubMenu", WFSObjectsDefinition.OBJ_Dealing_Companies_SubMenu);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User Captures Main Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
 public void user_Captures_Main_Details(String ReferenceID, String VATNumber, String Branding, String InvoiceLanguage, String CompanyName, String TradinAs, String CompanyRegNo, String Region) throws Throwable {
@@ -371,7 +373,7 @@ public void user_captures_Contact_Details1(String ContactType1, String Reference
 				selectObject.selectByVisibleText("Main");;
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the ContactType1 " +ContactType1 + " >>> " + e.getMessage());
 		}		
@@ -406,7 +408,7 @@ public void user_captures_Contact_Details1(String ContactType1, String Reference
 				selectObject.selectByVisibleText("Telephone");;
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the preferedMethodOfContact1 " +preferedMethodOfContact1 + " >>> " + e.getMessage());
 		}		
@@ -448,7 +450,7 @@ public void user_captures_Contact_Details(String ContactType, String Reference, 
 				selectObject.selectByVisibleText("Main");;
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the ContactType " +ContactType + " >>> " + e.getMessage());
 		}		
@@ -483,7 +485,7 @@ public void user_captures_Contact_Details(String ContactType, String Reference, 
 				selectObject.selectByVisibleText("Telephone");;
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the preferedMethodOfContact " +preferedMethodOfContact + " >>> " + e.getMessage());
 		}		
@@ -506,17 +508,17 @@ public void user_captures_Location_Details(String LocationReference, String Loca
 public void user_clicks_on_Settings() throws Throwable {
 base.click("OBJ_settingsTab_anchor", WFSObjectsDefinition.OBJ_settingsTab_anchor);
 base.click("OBJ_settingsGeneralTab_anchor", WFSObjectsDefinition.OBJ_settingsGeneralTab_anchor);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Payment Methods$")
 public void user_clicks_on_Payment_Methods() throws Throwable {
 base.click("OBJ_paymentMethodTab_anchor", WFSObjectsDefinition.OBJ_paymentMethodTab_anchor);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Add Payment Method$")
 public void user_clicks_on_Add_Payment_Method() throws Throwable {
  base.click("OBJ_addPaymentMethod", WFSObjectsDefinition.OBJ_addPaymentMethod);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User captures Payment Method \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
 public void user_captures_Payment_Method(String methodReference, String debitCreditType, String interfaceType, String paymentMethodApprovalType, String paymentSplitter) throws Throwable {
@@ -551,19 +553,19 @@ public void user_captures_Payment_Methods(String arg1, String arg2, String arg3,
 @When("^User clicks on Organisation Default Settings$")
 public void user_clicks_on_Organisation_Default_Settings() throws Throwable {
 	base.click("defaultPaymentMethodsSubTab_anchor", WFSObjectsDefinition.defaultPaymentMethodsSubTab_anchor);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Bank Account Tab$")
 public void user_clicks_on_Bank_Account_Tab() throws Throwable {
 	base.WaitForPageLoad(10);
 	base.click("OBJ_BankAccount_Tab", WFSObjectsDefinition.OBJ_BankAccount_Tab);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User clicks on Add Bank Account$")
 public void user_clicks_on_Add_Bank_Account() throws Throwable {
 	base.click("OBJ_addBankAccount", WFSObjectsDefinition.OBJ_addBankAccount);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 
 }
 @When("^User captures Bank Account \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -593,7 +595,7 @@ WebElement AccountType = driver.get().findElement(By
 	public void user_clicks_on_Save_Button1() throws Throwable {
 		//driver.get().findElement(By.id("mainForm:globalDealerSave")).click();
 		base.click("OBJ_globalDealingCompanySave", WFSObjectsDefinition.OBJ_globalDealingCompanySave);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 
 }
 
@@ -601,17 +603,17 @@ WebElement AccountType = driver.get().findElement(By
 public void user_clicks_on_Save_Button() throws Throwable {
 	driver.get().findElement(By.id("mainForm:globalDealerSave")).click();
 	//base.click("OBJ_globalDealingCompanySave", WFSObjectsDefinition.OBJ_globalDealingCompanySave);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Dealer SubMenu$")
 public void user_clicks_on_Dealer_SubMenu() throws Throwable {
 	base.click("OBJ_dealers_SubMenu", WFSObjectsDefinition.OBJ_dealers_SubMenu);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Additional Details$")
 public void user_clicks_on_Additional_Details() throws Throwable {
 	base.click("OBJ_additionalDetails_Tab", WFSObjectsDefinition.OBJ_additionalDetails_Tab);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User captures Additional Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -625,13 +627,13 @@ public void user_captures_Additional_Details(String CustomerSegment, String Deal
 	base.input("OBJ_Authorised_Main_Dealer_Contact", WFSObjectsDefinition.OBJ_Authorised_Main_Dealer_Contact,AuthorisedMainDealerContact);
 	base.select("OBJ_Business_Unit", WFSObjectsDefinition.OBJ_Business_Unit, BusinessUnit);
 	base.WaitForPageLoad(10);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 
 }
 @When("^User clicks on Supplier SubMenu$")
 public void user_clicks_on_Supplier_SubMenu() throws Throwable {
 	base.click("OBJ_Supplier_SubMenu", WFSObjectsDefinition.OBJ_Supplier_SubMenu);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 	
 }
 @When("^User captures Contact Details2\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -669,7 +671,7 @@ public void user_captures_Contact_Details2(String ContactType2, String Reference
 				selectObject.selectByVisibleText("Main");;
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the ContactType2 " +ContactType2 + " >>> " + e.getMessage());
 		}		
@@ -704,7 +706,7 @@ public void user_captures_Contact_Details2(String ContactType2, String Reference
 				selectObject.selectByVisibleText("Telephone");;
 			}
 		base.WaitForPageLoad(5);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the preferedMethodOfContact2 " +preferedMethodOfContact2 + " >>> " + e.getMessage());
 		}		
@@ -714,7 +716,7 @@ public void user_captures_Contact_Details2(String ContactType2, String Reference
 @When("^User clicks on Add Organisation Reference$")
 public void user_clicks_on_Add_Organisation_Reference() throws Throwable {
 	base.click("OBJ_addOrganisation_Reference", WFSObjectsDefinition.OBJ_addOrganisation_Reference);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User captures Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -739,12 +741,12 @@ public void user_captures_Details1(String OrgReference1, String Type1, String Li
 @Then("^User clicks on Global Supplier Save  Button$")
 public void user_clicks_on_global_supplier_save_Button() throws Throwable {
 base.click("OBJ_globalSupplierSave", WFSObjectsDefinition.OBJ_globalSupplierSave);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 //////////////////////////////////////////////////////Credit Line////////////////////////////////////////
 @When("^User Select organisationTable Column \"([^\"]*)\"$")
 public void user_select_organisationTable_Column(String arg1) throws Throwable {
-		base.select("OBJ_Dealerslist_Dropdown", WFSObjectsDefinition.OBJ_Dealerslist_Dropdown, "100");
+		base.select("OBJ_Dealerslist_Table", WFSObjectsDefinition.OBJ_Dealerslist_Table, "100");
 		driver.get().findElement(By.id("apakTableGoNextButton")).click();
 		driver.get().findElement(
 				By.id("mainForm:organisationTable:63:idColumn"))
@@ -753,23 +755,23 @@ public void user_select_organisationTable_Column(String arg1) throws Throwable {
 				//By.id("mainForm:organisationTable:62:idColumn"))
 				//.click();
 		base.WaitForPageLoad(5);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Edit Button$")
 public void user_clicks_on_Edit_Button() throws Throwable {
 	base.click("OBJ_amendButton", WFSObjectsDefinition.OBJ_amendButton);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on creditLimitTab$")
 public void user_clicks_on_creditLimitTab() throws Throwable {
 	base.click("OBJ_creditLimitTab", WFSObjectsDefinition.OBJ_creditLimitTab);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User clicks on Create Credit Limit$")
 public void user_clicks_on_Create_Credit_Limit() throws Throwable {
 	base.click("OBJ_creditLimit_Create_Button", WFSObjectsDefinition.OBJ_creditLimit_Create_Button);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 @When("^User Captures Credit Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
 public void user_Captures_Credit_Details(String Reference, String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags, String Suppliers) throws Throwable {
@@ -826,7 +828,7 @@ public void user_Captures_Credit_Details(String Reference, String Name, String C
 @Then("^User clicks on Save Changes$")
 public void user_clicks_on_Save_Changes() throws Throwable {
 	base.click("OBJ_creditLimit_SaveLimit", WFSObjectsDefinition.OBJ_creditLimit_SaveLimit);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 /////////////////////////////////////Credit New Limit/////////////////////////////////////////////////////
 @When("^User Captures New Limit \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -974,7 +976,7 @@ public void user_Captures_Used_Limit(String Reference, String Name, String Curre
 @When("^User clicks on Create Credit Line$")
 public void user_clicks_on_Create_Credit_Line() throws Throwable {
 	base.click("OBJ_creditLine_Create_Button", WFSObjectsDefinition.OBJ_creditLine_Create_Button);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 @When("^User Captures Plan Link \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
 public void user_Captures_Plan_Link(String Reference, String Name, String Type, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags) throws Throwable {
@@ -1029,13 +1031,13 @@ public void user_Captures_Plan_Link(String Reference, String Name, String Type, 
 @When("^User clicks on Groups SubMenu$")
 public void user_clicks_on_Groups_SubMenu() throws Throwable {
 	base.click("OBJ_groups", WFSObjectsDefinition.OBJ_groups);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User clicks on Create Group$")
 public void user_clicks_on_Create_Group() throws Throwable {
 	base.click("OBJ_createGroup", WFSObjectsDefinition.OBJ_createGroup);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User Captures Group Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -1058,7 +1060,7 @@ public void user_Captures_Group_Details(String Reference, String Name, String Ty
 @When("^User clicks on edit member$")
 	public void user_clicks_on_edit_member() throws Throwable {
 		base.click("OBJ_editMembers_Button", WFSObjectsDefinition.OBJ_editMembers_Button);
-		base.captureEvidence(CurrentScenario);
+		//base.captureEvidence(CurrentScenario);
 		
 }
 @When("^User select Pagesize Drop down$")
@@ -1083,17 +1085,17 @@ public void clicks_on_Supplier_IdColumn(String arg1) throws Throwable {
 @And("^User clicks on Accept$")
 public void user_clicks_on_accept() throws Throwable {
 base.click("OBJ_accept", WFSObjectsDefinition.OBJ_accept);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @Then("^User clicks on Save Changes Button\\.$")
 public void user_clicks_on_Save_Changes_Button() throws Throwable {
 base.click("OBJ_Save", WFSObjectsDefinition.OBJ_Save);
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Create With Wizard Button$")
 public void user_clicks_on_Create_With_Wizard_Button() throws Throwable {
 	base.click("OBJ_createByWizard_Button", WFSObjectsDefinition.OBJ_createByWizard_Button);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User Captures Basic Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -1117,7 +1119,7 @@ public void user_Captures_Basic_Details(String Region, String Currencies, String
 	base.input("OBJ_VAT_NUMBER_6", WFSObjectsDefinition.OBJ_VAT_NUMBER_6, VATNumber);
 	base.WaitForPageLoad(5);
 	driver.get().findElement(By.id("mainForm:button-0")).click();
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User captures Contact Data\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -1137,7 +1139,7 @@ public void user_captures_Contact_Data(String Title, String FirstName, String Su
 	base.input("OBJ_COUNTRY_13_0", WFSObjectsDefinition.OBJ_COUNTRY_13_0, Country);
 	base.WaitForPageLoad(5);
 	driver.get().findElement(By.id("mainForm:button-2")).click();
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User captures Bank Data \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -1153,7 +1155,7 @@ public void user_captures_Bank_Data(String SortCode, String AccountNumber, Strin
 	base.click("OBJ_Skip_button", WFSObjectsDefinition.OBJ_Skip_button);
 	driver.get().findElement(By.id("mainForm:button-1")).click();
 	driver.get().findElement(By.id("mainForm:button-2")).click(); 
-	//base.captureEvidence(CurrentScenario);	
+	////base.captureEvidence(CurrentScenario);	
 }
 @Then("^User clicks confirms on Apply Button$")
 public void user_clicks_confirms_on_Apply_Button() throws Throwable {
@@ -1161,13 +1163,13 @@ base.WaitForPageLoad(5);
 driver.get().findElement(By.id("mainForm:button-1")).click();
 base.click("OBJ_button_1_Next", WFSObjectsDefinition.OBJ_button_1_Next);
 //driver.get().findElement(By.xpath("//input[@id='mainForm:button-1']")).click();
-base.captureEvidence(CurrentScenario);
+//base.captureEvidence(CurrentScenario);
 }
 ////////////////////////////////////////////////////Maintain Credit Top Limit//////////////////////////////////////////
 @When("^User clicks on Credit Limit	Top Overview$")
 public void user_clicks_on_Credit_Limit_top_Overview() throws Throwable {
 base.click("OBJ_creditlimit_Top_Overview", WFSObjectsDefinition.OBJ_creditlimit_Top_Overview);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 
 }
 
@@ -1180,6 +1182,6 @@ base.WaitForPageLoad(5);
 @When("^User clicks on Credit Line Edit Button$")
 public void user_clicks_on_credit_line_Edit_Button() throws Throwable {
 	base.click("OBJ_creditLine_Edit_Button", WFSObjectsDefinition.OBJ_creditLine_Edit_Button);
-	base.captureEvidence(CurrentScenario);
+	//base.captureEvidence(CurrentScenario);
 }
 }
