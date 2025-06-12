@@ -8,7 +8,7 @@ import utility.testlistener;
 
 
 @CucumberOptions(
-		features = "src/test/resources/b_LoanCreation/",
+		features = "src/test/resources/c2_CreateUsersDealer/",
 		glue = "stepDefinitions",
 		monochrome = true,
 		plugin = {"pretty","html:target/cucumber-reports.html"})
@@ -16,7 +16,7 @@ import utility.testlistener;
 @Listeners({testlistener.class})
 public class testRunner extends AbstractTestNGCucumberTests{
 	@Override
-	@DataProvider(parallel = true)
+	@DataProvider(parallel = false)
 	public Object[][] scenarios() {
 		return super.scenarios();
 	}
@@ -28,7 +28,7 @@ public class testRunner extends AbstractTestNGCucumberTests{
 	Path for Reverse Settled Loan Regression pack - src/test/resources/b2_ReverseSettle/
 	Path for Deconsign & Rescind Loan Regression pack - src/test/resources/b3_DeconsignRescindLoan/
 	Path for DealerFee Payment for Dealer Fee Payment Regression pack - src/test/resources/b4_DealerFeePayment/
-	Path for Sold & Unsettled Loan Regression pack - src/test/resources/b5_SoldandUnsettled(SAU)/
+	Path for Sold & Unsettled Loan Regression pack - src/test/resources/b5_SoldandUnsettled/
 	Path for Loan Plan Transfer Regression pack - src/test/resources/b6_PlanTransfer/
 	Path for Loan Term Management Regression pack - src/test/resources/b7_TermManagement/
 	Path for Loan Creation Regression pack - src/test/resources/c_CreateUsersBE/
@@ -47,4 +47,9 @@ public class testRunner extends AbstractTestNGCucumberTests{
 	Path for Sundry Creation Regression pack - src/test/resources/Sundry/
 	Path for Sundry Creation Regression pack - src/test/resources/WriteOffPayment/	
 	*/
+
+
+
+
+
 

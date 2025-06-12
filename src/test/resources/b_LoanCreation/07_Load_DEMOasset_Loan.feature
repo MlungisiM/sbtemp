@@ -12,7 +12,7 @@ Feature: To Create the Loan for Demo Car from Loan Management on WFS
     	# HavalDemoP, MahindraDemoP
     And User captures LoanDetails <InvoiceNumber>
     And User captures ItemDetails "<Make>" "<Model>" "<Derivative>"
-    And User captures DemoDescriptiveData "<Vin>" "<RegistrationNumber>" "<Kilometres>"
+    And User captures DemoDescriptiveData "<Kilometres>"
 	And User captures FinancialDetails <GrossCost>
 	And User captures OverrideDetails "<AlertStatus>" "<Narrative>" "<ApproverComments>"
 	And User selects Overrridden on AlertStatus
@@ -33,8 +33,8 @@ Feature: To Create the Loan for Demo Car from Loan Management on WFS
 
 
     Examples:
-      | Schema | UserID | Password | InvoiceNumber  | Make | Model  | Derivative | Vin               | RegistrationNumber | Kilometres | GrossCost | Dealer  | IdColumn1  | FP            | Narrative | Narrative | AlertStatus | ApproverComments | Identification    |
-      | SBSA   | Lufuno | P@ssw0rd | A002Version813 | Tata | Indigo | 16         | QACDE4V659LOAN6FG | HHH5P9             | 35000      | 11000     | Kelston | MahindraSA | MahindraDemoP | Override  | Override  | OVERRIDDEN  | Approved         | QACDE4V659LOAN64A |
+      | Schema | UserID | Password | InvoiceNumber  | Make | Model  | Derivative |  |  | Kilometres | GrossCost | Dealer  | IdColumn1  | FP            | Narrative | Narrative | AlertStatus | ApproverComments |  |
+      | SBSA   | Lufuno | P@ssw0rd | A002Version813 | Tata | Indigo | 16         |  |  | 35000      | 11000     | Kelston | MahindraSA | MahindraDemoP | Override  | Override  | OVERRIDDEN  | Approved         |  |
       
       
 

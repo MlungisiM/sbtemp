@@ -1,36 +1,34 @@
 package stepDefinitions;
 
 
+import Pages.pageObjects;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import common.base;
-import pageObjects.WFSObjectsDefinition;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 
 import java.time.Duration;
-
-import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
 public class Reporting extends base{
 		
 //////////////////////////////////////////////////Pulling of Reports///////////////////////////////////////////////////
 	@Given("^User navigated to ReportsMenu$")
 	public void user_navigated_to_ReportsMenu() throws Throwable {
-		base.click("OBJ_Reports_Menu", WFSObjectsDefinition.OBJ_Reports_Menu);
+		base.click("OBJ_Reports_Menu", pageObjects.OBJ_Reports_Menu);
 		//base.captureEvidence(CurrentScenario);
 	}
 
 	@Then("^Clicks Reporting$")
 	public void clicks_Reporting() throws Throwable {
-		base.click("OBJ_Reporting_SubMenu",WFSObjectsDefinition.OBJ_Reporting_SubMenu);
+		base.click("OBJ_Reporting_SubMenu", pageObjects.OBJ_Reporting_SubMenu);
 		//base.captureEvidence(CurrentScenario);
 	}
 	@Given("^Clicks Excel on Loan Movement Summary Report$")
 	public void clicks_Excel_on_Loan_Movement_Summary_Report() throws Throwable {
-		base.click("OBJ_LMSReport", WFSObjectsDefinition.OBJ_LMSReport);
+		base.click("OBJ_LMSReport", pageObjects.OBJ_LMSReport);
 		//base.captureEvidence(CurrentScenario);
 		WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(17));
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mainForm:stock_movement_report_group_global:LOAN_MOVEMENT_SUMMARY_REPORT:download_EXCEL")));
@@ -38,7 +36,7 @@ public class Reporting extends base{
 	}
 	@Given("^Clicks Excel on Credit Utilisation Extract Report$")	
     public void clicks_Excel_on_credit_utilisation_extract_Report() throws Throwable {
-		base.click("OBJ_CUEReport", WFSObjectsDefinition.OBJ_CUEReport);
+		base.click("OBJ_CUEReport", pageObjects.OBJ_CUEReport);
 		//base.captureEvidence(CurrentScenario);
 		WebDriverWait wait = new WebDriverWait(driver.get(),Duration.ofSeconds(12));
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mainForm:credit_risk_report_group_global:CREDIT_UTILISATION_EXTRACT:download_EXCEL")));
@@ -47,7 +45,7 @@ public class Reporting extends base{
    }
 	@Given("^Clicks Excel on Delinquency and Ageing Report$")
 	public void clicks_Excel_on_Delinquency_and_Ageing_Report() throws Throwable {
-		base.click("OBJ_DAAReport", WFSObjectsDefinition.OBJ_DAAReport);
+		base.click("OBJ_DAAReport", pageObjects.OBJ_DAAReport);
 		//base.captureEvidence(CurrentScenario); 
 		WebDriverWait wait = new WebDriverWait(driver.get(),Duration.ofSeconds(14));
 		    //Wait for picture of doctor
@@ -56,7 +54,7 @@ public class Reporting extends base{
 	}
 	@Given("^Clicks PDF on Remittance Advice Report$")
 	public void clicks_PDF_on_Remittance_Advice_Report() throws Throwable {
-		base.click("OBJ_RAReport", WFSObjectsDefinition.OBJ_RAReport);
+		base.click("OBJ_RAReport", pageObjects.OBJ_RAReport);
 		//base.captureEvidence(CurrentScenario);
 		WebDriverWait wait = new WebDriverWait(driver.get(),Duration.ofSeconds(15));
 	    wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mainForm:cash_management_report_group_global:REMITTANCE_ADVICE:download_PDF")));
@@ -64,7 +62,7 @@ public class Reporting extends base{
 	}
 		@Given("^Clicks PDF on Remittance Advice Dealer Credit Only Report$")
 		public void clicks_PDF_on_Remittance_Advice_Dealer_Credit_Only_Report() throws Throwable {
-			base.click("OBJ_RADCReport", WFSObjectsDefinition.OBJ_RADCReport);
+			base.click("OBJ_RADCReport", pageObjects.OBJ_RADCReport);
 			//base.captureEvidence(CurrentScenario);
 			WebDriverWait wait = new WebDriverWait(driver.get(),Duration.ofSeconds(16));
 		    //Wait for picture of doctor
@@ -73,7 +71,7 @@ public class Reporting extends base{
 		}
 			@Given("^Clicks Excel on Daily Stock Movement Report$")
 			public void clicks_Excel_on_Daily_Stock_Movement_Report() throws Throwable {
-				base.click("OBJ_SMSReport", WFSObjectsDefinition.OBJ_SMSReport);
+				base.click("OBJ_SMSReport", pageObjects.OBJ_SMSReport);
 				//base.captureEvidence(CurrentScenario);
 				WebDriverWait wait = new WebDriverWait(driver.get(),Duration.ofSeconds(17));
 			    //Wait for picture of doctor
@@ -82,7 +80,7 @@ public class Reporting extends base{
 	}
 	@And("^Clicks generated$")
 	public static void clicks_generated() throws Throwable {
-		base.click("OBJ_generationStatus", WFSObjectsDefinition.OBJ_generationStatus);
+		base.click("OBJ_generationStatus", pageObjects.OBJ_generationStatus);
 		//base.captureEvidence(CurrentScenario);
 		Thread.sleep(9009);
 		
@@ -90,7 +88,7 @@ public class Reporting extends base{
 	@Then("^Clicks Download$")
 	public static void clicks_Download() throws Throwable {
 		Thread.sleep(4000);
-		base.click("OBJ_download_buttonid", WFSObjectsDefinition.OBJ_download_buttonid);
+		base.click("OBJ_download_buttonid", pageObjects.OBJ_download_buttonid);
 		//base.captureEvidence(CurrentScenario);
 		
 	

@@ -1,18 +1,16 @@
 package stepDefinitions;
 
+import Pages.pageObjects;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import common.base;
-import pageObjects.WFSObjectsDefinition;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.time.Duration;
-
-import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
 public class SystemAdmin extends base {
 	
@@ -20,33 +18,33 @@ public class SystemAdmin extends base {
 	
 	@When("^User clicks Dealing Company Selection$")
 	public void user_clicks_Dealing_Company_Selection() throws Throwable {
-		base.click("OBJ_DealingCompanySelection" ,WFSObjectsDefinition.OBJ_DealingCompanySelection);
+		base.click("OBJ_DealingCompanySelection" , pageObjects.OBJ_DealingCompanySelection);
 	}
 
 	@When("^User clicks SBSA$")
 	public void user_clicks_SBSA() throws Throwable {
-		base.click("OBJ_OrganisationIdColumn" ,WFSObjectsDefinition.OBJ_OrganisationIdColumn);
+		base.click("OBJ_OrganisationIdColumn" , pageObjects.OBJ_OrganisationIdColumn);
 	}
 	
 	
 	@Given("^User navigates to SystemAdmin$")
 	public void user_navigates_to_SystemAdmin() throws Throwable {
-		base.click("OBJ_SystemAdmin_MENU", WFSObjectsDefinition.OBJ_SystemAdmin_MENU);
+		base.click("OBJ_SystemAdmin_MENU", pageObjects.OBJ_SystemAdmin_MENU);
 	}
 
 	@When("^User clicks on DayEndRunner$")
 	public void user_clicks_on_DayEndRunner() throws Throwable {
-		base.click("OBJ_DayEndRunner_SubMenu", WFSObjectsDefinition.OBJ_DayEndRunner_SubMenu);
+		base.click("OBJ_DayEndRunner_SubMenu", pageObjects.OBJ_DayEndRunner_SubMenu);
 	}
 	
 	@And("^User clicks on CloseSystem$")
 	public void user_clicks_on_CloseSystem() throws Throwable {
-		base.click("OBJ_CloseSystem_Button", WFSObjectsDefinition.OBJ_CloseSystem_Button);
+		base.click("OBJ_CloseSystem_Button", pageObjects.OBJ_CloseSystem_Button);
 		//base.captureEvidence(CurrentScenario);
 	}
 	@When("^User clicks IncrementSystemDate$")
 	public void user_clicks_IncrementSystemDate() throws Throwable {
-		base.click("OBJ_incrementSystemDate_Button", WFSObjectsDefinition.OBJ_incrementSystemDate_Button);
+		base.click("OBJ_incrementSystemDate_Button", pageObjects.OBJ_incrementSystemDate_Button);
 		Thread.sleep(2);
 		base.checkAlert_Accept();
 		WebDriverWait wait= new WebDriverWait(driver.get(), Duration.ofSeconds(30));
@@ -58,8 +56,8 @@ public class SystemAdmin extends base {
 	
 	/*@And("^User clicks Increment System Date (.*)$")
 	public void user_clicks_Increment_System_Date(String IncrementDate) throws Throwable {		
-		//base.input("OBJ_DaysToAdvance_TEXTBOX", WFSObjectsDefinition.OBJ_DaysToAdvance_TEXTBOX, IncrementDate);
-		base.click("OBJ_IncrementSystemDate_Button", WFSObjectsDefinition.OBJ_IncrementSystemDate_Button);
+		//base.input("OBJ_DaysToAdvance_TEXTBOX", pageObjects.OBJ_DaysToAdvance_TEXTBOX, IncrementDate);
+		base.click("OBJ_IncrementSystemDate_Button", pageObjects.OBJ_IncrementSystemDate_Button);
 		base.checkAlert_Accept();
 		driver.manage().timeouts().implicitlyWait(60, TimeUnit.SECONDS);*/
 	}
@@ -71,13 +69,13 @@ public class SystemAdmin extends base {
 				    .pollingEvery(5, TimeUnit.SECONDS);
 			wait1.until(ExpectedConditions.elementToBeClickable(By.id("mainForm:openSystemButton"))).click();
 			try{
-				WebElement element = driver.get().findElement(By.xpath(WFSObjectsDefinition.OBJ_Progress_Bar));
+				WebElement element = driver.get().findElement(By.xpath(pageObjects.OBJ_Progress_Bar));
 				Boolean enabled = element.isEnabled();				
 				System.out.print(enabled);
 				driver.manage().timeouts().implicitlyWait(60, TimeUnit.SECONDS);
 				}
 			catch(Exception e){			
-				base.click("OBJ_Progress_Bar", WFSObjectsDefinition.OBJ_Progress_Bar);
+				base.click("OBJ_Progress_Bar", pageObjects.OBJ_Progress_Bar);
 				Thread.sleep(5000);*/
 				
 		
@@ -89,7 +87,7 @@ public class SystemAdmin extends base {
 		//WebElement OpenSystem = driver.get().findElement(By.xpath("//input[@value='Open System']"));
 		//OpenSystem.sendKeys(Keys.ENTER);
 		driver.get().findElement(By.xpath("//input[@value='Open System']")).click();
-		//base.click("OBJ_OpenSystem_Button", WFSObjectsDefinition.OBJ_OpenSystem_Button);
+		//base.click("OBJ_OpenSystem_Button", pageObjects.OBJ_OpenSystem_Button);
 		//base.captureEvidence(CurrentScenario);
 		/*driver.manage().timeouts().implicitlyWait(50, TimeUnit.SECONDS);
 		WebElement element = driver.get().findElement(By.id("mainForm:openSystemButton"));
@@ -100,11 +98,11 @@ public class SystemAdmin extends base {
 			    .pollingEvery(10, TimeUnit.SECONDS);
 		wait1.until(ExpectedConditions.elementToBeClickable(By.id("mainForm:openSystemButton"))).click();
 		try{
-			base.moveToElement("OBJ_OpenSys_Button", WFSObjectsDefinition.OBJ_Opensys_Button);
+			base.moveToElement("OBJ_OpenSys_Button", pageObjects.OBJ_Opensys_Button);
 			System.out.println("System opened successfully from Try block");
 			}
 		catch(Exception e){
-			base.click("OBJ_OpenSystem_Button", WFSObjectsDefinition.OBJ_OpenSystem_Button);
+			base.click("OBJ_OpenSystem_Button", pageObjects.OBJ_OpenSystem_Button);
 			System.out.println("System opened successfully from Catch block");		
 			}
 		//base.captureEvidence(CurrentScenario);*/

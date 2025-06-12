@@ -1,16 +1,13 @@
 package stepDefinitions;
 
+import Pages.pageObjects;
 import io.cucumber.java.en.Given;
-import junit.framework.Assert;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import common.base;
-import pageObjects.WFSObjectsDefinition;
 import io.cucumber.java.en.Then;
-
-import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
 public class PostBatch500 extends base {
 	// ////////////////////////////////////////////////Posting of Batch from
@@ -22,19 +19,19 @@ public class PostBatch500 extends base {
 	@Given("^User navigates to Payment Processing1$")
 	public void user_navigates_to_Payment_Processing1() throws Throwable {
 		base.click("OBJ_PaymentProcessing_MENU",
-				WFSObjectsDefinition.OBJ_PaymentProcessing_MENU);
+				pageObjects.OBJ_PaymentProcessing_MENU);
 	}
 
 	@Then("^Clicks Dealer Payment$")
 	public void selects_Dealer_Payment() throws Throwable {
 		base.click("OBJ_DealerPayment_SubMenu",
-				WFSObjectsDefinition.OBJ_DealerPayment_SubMenu);
+				pageObjects.OBJ_DealerPayment_SubMenu);
 	}
 
 	@Then("^Clicks Create$")
 	public void clicks_Create() throws Throwable {
 		base.click("OBJ_Create_BUTTON",
-				WFSObjectsDefinition.OBJ_Create_BUTTON);
+				pageObjects.OBJ_Create_BUTTON);
 		base.WaitForPageLoad(5);
 	}
 
@@ -42,7 +39,7 @@ public class PostBatch500 extends base {
 	public void clicks_globalSearch_OrganisationTable() throws Throwable {
 		//driver.get().findElement(By.name("mainForm:organisationTable:globalSearch")).click();   	
 		base.click(" OBJ_globalSearch_OrganisationTable",
-				WFSObjectsDefinition.OBJ_globalSearch_OrganisationTable);
+				pageObjects.OBJ_globalSearch_OrganisationTable);
 
 	}
 
@@ -50,7 +47,7 @@ public class PostBatch500 extends base {
 	public void user_captures_DealerName_in_the_TEXTBOX(String DealerName)
 			throws Throwable {
 		base.input("OBJ_globalSearch_TextBox",
-				WFSObjectsDefinition.OBJ_globalSearch_TextBox, DealerName);
+				pageObjects.OBJ_globalSearch_TextBox, DealerName);
 		//base.captureEvidence(CurrentScenario);
 		WebElement textbox = driver.get().findElement(By
 				.name("mainForm:organisationTable_globalSearch_Input"));

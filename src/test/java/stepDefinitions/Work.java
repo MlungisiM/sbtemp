@@ -1,13 +1,11 @@
 package stepDefinitions;
 
+import Pages.pageObjects;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 import common.base;
-import pageObjects.WFSObjectsDefinition;
-
-import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
 public class Work extends base {
 	
@@ -15,14 +13,14 @@ public class Work extends base {
 	// Work///////////////////////////////////////////////////
 	@Given("^User navigates to Work Menu$")
 	public void user_navigates_to_Work_Menu() throws Throwable {
-		base.click("OBJ_WorkMenu", WFSObjectsDefinition.OBJ_WorkMenu);
+		base.click("OBJ_WorkMenu", pageObjects.OBJ_WorkMenu);
 		base.WaitForPageLoad(10);
 	}
 
 	@Given("^User clicks Work Admin Submenu$")
 	public void user_clicks_Work_Admin_Submenu() throws Throwable {
 		base.click("OBJ_workadmin_SubMenu",
-				WFSObjectsDefinition.OBJ_workadmin_SubMenu);
+				pageObjects.OBJ_workadmin_SubMenu);
 		//base.captureEvidence(CurrentScenario);
 		base.WaitForPageLoad(5);
 	}
@@ -30,7 +28,7 @@ public class Work extends base {
 	@Given("^User Clicks on Work category table$")
 	public void user_Clicks_on_Work_category_table() throws Throwable {
 		base.click("OBJ_workcategory_reference",
-				WFSObjectsDefinition.OBJ_workcategory_reference);
+				pageObjects.OBJ_workcategory_reference);
 		//base.captureEvidence(CurrentScenario);
 		base.WaitForPageLoad(5);
 	}
@@ -38,7 +36,7 @@ public class Work extends base {
 	@Given("^User Clicks Edit$")
 	public void user_Clicks_Edit() throws Throwable {
 		base
-				.click("OBJ_edit_button", WFSObjectsDefinition.OBJ_edit_button);
+				.click("OBJ_edit_button", pageObjects.OBJ_edit_button);
 		//base.captureEvidence(CurrentScenario);
 		base.WaitForPageLoad(5);
 	}
@@ -88,7 +86,7 @@ public class Work extends base {
 		
 	@Given("^User Clicks Assign$")
 	public void user_Clicks_Assign() throws Throwable {
-		base.click("OBJ_Assign", WFSObjectsDefinition.OBJ_Assign);
+		base.click("OBJ_Assign", pageObjects.OBJ_Assign);
 		//base.captureEvidence(CurrentScenario);
 	}
 
@@ -102,7 +100,7 @@ public class Work extends base {
 	@Given("^User Clicks Change$")
 	public void user_Clicks_Change() throws Throwable {
 		base.click("OBJ_Change_button",
-				WFSObjectsDefinition.OBJ_Change_button);
+				pageObjects.OBJ_Change_button);
 		//base.captureEvidence(CurrentScenario);
 	}
 }

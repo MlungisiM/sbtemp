@@ -1,8 +1,14 @@
-package pageObjects;
+package Pages;
 
 import common.base;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 
-public class WFSObjectsDefinition extends base {
+public class pageObjects extends base {
+
+	private static ThreadLocal<WebDriver> driver = new ThreadLocal<WebDriver>();
 	
 	/******************************************************************************************************************************
 	 * ******************************************************* OBJECT REPOSITORY **************************************************
@@ -26,7 +32,7 @@ public class WFSObjectsDefinition extends base {
 	public static final String OBJ_Login_BUTTON = "|id|mainForm:login";
 	
 	//////////////////////////Administration: /////////////////////////////////////
-	public static final String OBJ_Administration_Menu = "|xpath|//ul/li[2]/a";
+	public static final String OBJ_Administration_Menu = "|xpath|//body/form[@id='mainForm']/div[@class='contentContainer']/div[@id='mainForm:apakmegamenu']/div[@class='apakMenu']/ul[@id='topnav']/li[2]/a[1]";
 	public static final String OBJ_dealers_SubMenu = "|id|dealers";
 	//public static final String OBJ_administration= "|xpath|//body/form[@id='mainForm']/div[1]/div[4]/div[1]/ul[1]/li[2]/a[1]";
 	public static final String OBJ_Users_SubMenu = "|id|users";
@@ -52,6 +58,7 @@ public class WFSObjectsDefinition extends base {
 	public static final String OBJ_Next_Button = "|id|mainForm:createNewUser";
 	public static final String OBJ_Organisationlist_Dropdown = "|id|mainForm:dealerTable:pageSizeSelection";
 	public static final String OBJ_OrgSelection_SBSA = "|xpath|//a[@title='SBSA']";
+	public static final String OBJ_OrgSelection_ABSA = "|id|mainForm:dealerTable:1:idColumn";
 	public static final String OBJ_OrgSelection_FordSA = "|xpath|//a[@title='FORDSA']";
 	public static final String OBJ_OrgSelection_HyundaiSA = "|xpath|//a[@title='HyundaiSA']";
 	public static final String OBJ_OrgSelection_SASA = "|xpath|//a[@title='SASA']";
@@ -181,7 +188,7 @@ public class WFSObjectsDefinition extends base {
 	
 	////////////////////////// Loan Creation from Loan Management: //////////////////////////
 	// SBSA Dealer Selection List:
-	public static final String OBJ_Dealerslist_Table = "|id|mainForm:organisationTable:pageSizeSelection";
+	public static final String OBJ_Dealerslist_Dropdown = "|id|mainForm:organisationTable:pageSizeSelection";
 	
 	
 //////////////////////////Loan Creation from Loan Management: //////////////////////////
@@ -217,7 +224,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
 	public static final String OBJ_MahindraDemoP = "|id|mainForm:selectionTable:7:reference";
 	public static final String OBJ_MahindraDemoPlan = "|id|mainForm:selectionTable:1:reference";
 	//public static final String OBJ_MahindraNewP_Link = "||//a[@title='MahindraNew-P']";
-	public static final String OBJ_MahindraNewPlan = "|id|mainForm:selectionTable:5:j_id_3a";
+	public static final String OBJ_MahindraNewPlan = "|id|mainForm:selectionTable:5:reference";
 	//public static final String OBJ_UsedP_Link = "||//a[@title='Used-P']";
 	public static final String OBJ_UsedP = "|id|mainForm:selectionTable:31:reference";
 	public static final String OBJ_UsedPlan = "|id|mainForm:selectionTable:12:reference";
@@ -270,7 +277,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
 	public static final String OBJ_Skip_Button = "|id|mainForm:skipButton";
 	public static final String OBJ_InvoiceNumber_TEXTBOX = "|id|mainForm:agreementInvoices:0:invoiceNumber";
 	public static final String OBJ_Organisation = "|id|mainForm:organisation";
-	public static final String OBJ_NewPassenger_HyperLink = "|id|mainForm:items:0:itemLink";
+	public static final String newpassenger_hyperlink = "|id|mainForm:items:0:itemLink";
 	public static final String OBJ_Make_Dropdown = "|id|mainForm:j_id_22_2_1_4_1_1_2";
 	public static final String OBJ_Model_Dropdown = "|id|mainForm:j_id_22_2_1_4_2_1_2";
 	public static final String OBJ_Variant_Dropdown = "|id|mainForm:j_id_22_2_1_4_3_1_2";
@@ -279,9 +286,9 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
 	public static final String OBJ_Populate_Button = "|xpath|//input[@value='Populate']";
 		
 	// Item Details of Car:
-	public static final String OBJ_Make_TEXTBOX = "|id|mainForm:make";
-	public static final String OBJ_Model_TEXTBOX = "|id|mainForm:model";
-	public static final String OBJ_Derivative_TEXTBOX = "|id|mainForm:derivative";
+	public static final String model_textbox = "|id|mainForm:model";
+	public static final String make_textbox = "//input[@id='mainForm:make']";
+	public static final String derivative_textbox = "|id|mainForm:derivative";
 	
 	// Descriptive Data Details of Car:
 	public static final String OBJ_Vin_TEXTBOX = "|id|mainForm:data_vin";
@@ -535,7 +542,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
     //public static final String OBJ_columnHeader ="|class|columnHeader apakTableTD";
     public static final String OBJ_DealerSelection_Motolink = "|xpath|//a[@title='Motolink']";
     public static final String OBJ_idColumn0_Motolink ="|id|mainForm:organisationTable:0:idColumn";
-    public static final String OBJ_idColumn4_Kelston ="|id|mainForm:organisationTable:4:idColumn";
+    public static final String OBJ_idColumn4_Kelston ="|id|mainForm:organisationTable:3:idColumn";
     public static final String OBJ_idColumn9_AstonCars ="|id|mainForm:organisationTable:9:idColumn";
     public static final String OBJ_idColumn5_Avura ="|id|mainForm:organisationTable:5:idColumn";
     public static final String OBJ_idColumn1_TiffanyCars ="|id|mainForm:organisationTable:1:idColumn";
@@ -724,7 +731,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
     public static final String OBJ_NonSupplierLoans = "|id|mainForm:validForNonSupplierLoans";
     public static final String OBJ_TATASATest= "|id|ui-multiselect-mainForm:suppliers-option-TATASATest";
     public static final String OBJ_HavalSA = "|id|ui-multiselect-mainForm:suppliers-option-HavalSA";
-    public static final String OBJ_MahindraSA= "|id|ui-multiselect-mainForm:suppliers-option-MahindraSA";
+    public static final String OBJ_MahindraSA= "|id|mainForm:organisationTable:1:companyNameColumn";
     public static final String OBJ_AssetTypes="|xpath|//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/span[1]/button[1]/span[2]";
     public static final String OBJ_Tags="|xpath|//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/span[1]/button[1]/span[2]";
     //public static final String OBJ_Suppliers="|class|=ui-multiselect ui-widget ui-state-default ui-corner-all";

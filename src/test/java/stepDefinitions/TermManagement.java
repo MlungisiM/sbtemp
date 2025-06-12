@@ -1,13 +1,11 @@
 package stepDefinitions;
 
+import Pages.pageObjects;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import common.base;
-import pageObjects.WFSObjectsDefinition;
-
-import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
 
 public class TermManagement extends base {
@@ -17,32 +15,32 @@ public class TermManagement extends base {
 public void user_clicks_options() throws Throwable
 {
 	//driver.get().findElement(By.className("stockSearchMenuItem")).click();
-	base.click("OBJ_Charging_Profile_Amend", WFSObjectsDefinition.OBJ_Charging_Profile_Amend);
+	base.click("OBJ_Charging_Profile_Amend", pageObjects.OBJ_Charging_Profile_Amend);
 	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^user Selects Date$")
 public void user_Selects_Date() throws Throwable {
-	base.click("OBJ_Charging_Timing",WFSObjectsDefinition.OBJ_Charging_Timing);
+	base.click("OBJ_Charging_Timing", pageObjects.OBJ_Charging_Timing);
 	Thread.sleep(10);
 	driver.get().findElement(By.xpath("//td[@data-handler='selectDay']/a[text()='20']")).click(); 
 	//base.captureEvidence(CurrentScenario);
 }
 @When("^user Selects Maturity Date$")
 public void user_Selects_Maturity_Date() throws Throwable {
-	 //base.click("OBJ_Charging_Timing",WFSObjectsDefinition.OBJ_Charging_Timing);
+	 //base.click("OBJ_Charging_Timing",pageObjects.OBJ_Charging_Timing);
 	 driver.get().findElement(By.xpath("//input[@id='mainForm:chargingTimingsList:0:startDate']")).clear();
 	 driver.get().findElement(By.xpath("//input[@id='mainForm:chargingTimingsList:0:startDate']")).sendKeys("02/06/25");
 	 //driver.get().findElement(By.xpath("//td[@data-handler='selectDay']/a[text()='02/06/25']")).click(); 
 		//base.captureEvidence(CurrentScenario);
-	 //base.click("OBJ_Next",WFSObjectsDefinition.OBJ_Next);
+	 //base.click("OBJ_Next",pageObjects.OBJ_Next);
 	//driver.get().findElement(By.xpath("//a[@data-handler='Next']")).click();
 	 //driver.get().findElement(By.className("ui-icon ui-icon-circle-triangle-e")).click(); 			
 	//String Month= driver.get().findElement (By.xpath("//td[@data-handler='selectMonth']")).getText();
     //String Year = driver.get().findElement (By.xpath("//td[@data-handler='selectMonth']")).getText();
    // while (!(Month.equals("June") && Year.equals("2025"))){   
-	  //base.click("OBJ_Month",WFSObjectsDefinition.OBJ_Month);
-	  //base.click("OBJ_Year",WFSObjectsDefinition.OBJ_Year);
+	  //base.click("OBJ_Month",pageObjects.OBJ_Month);
+	  //base.click("OBJ_Year",pageObjects.OBJ_Year);
 	//Month= driver.get().findElement (By.xpath("//td[@data-handler='selectMonth']")).getText();
     //Year = driver.get().findElement (By.xpath("//td[@data-handler='selectYear']")).getText();
 	
@@ -50,23 +48,23 @@ public void user_Selects_Maturity_Date() throws Throwable {
 ///////////////////////////////////////////////////Term Extension//////////////////////////////////////////////////
 @And("^User Clicks Extension$")
 public void user_clicks_Extension() throws Throwable{
-	base.click("OBJ_Extension_button", WFSObjectsDefinition.OBJ_Extension_button);
+	base.click("OBJ_Extension_button", pageObjects.OBJ_Extension_button);
 	//base.captureEvidence(CurrentScenario);
 }
  @When("^Enter term Extension Length (\\d+)$")
  public void enter_term_Extension_Length(String ExtensionDays) throws Throwable {
-	base.input("OBJ_termExtension_Length", WFSObjectsDefinition.OBJ_termExtension_Length,ExtensionDays);
+	base.input("OBJ_termExtension_Length", pageObjects.OBJ_termExtension_Length,ExtensionDays);
 	//base.captureEvidence(CurrentScenario);
 }
  @When("^User clicks termExtension$")
  public void user_clicks_termExtension() throws Throwable {
 	//driver.get().findElement(By.id("mainForm:termExtensionLengthButton")).click(); 
-	base.click("OBJ_Apply_term", WFSObjectsDefinition.OBJ_Apply_term);
+	base.click("OBJ_Apply_term", pageObjects.OBJ_Apply_term);
 	//base.captureEvidence(CurrentScenario);
 }
 @Then("^User clicks Extend$")
 public void user_clicks_Extend() throws Throwable {
-	base.click("OBJ_Extend", WFSObjectsDefinition.OBJ_Extend);		
+	base.click("OBJ_Extend", pageObjects.OBJ_Extend);
 	//base.captureEvidence(CurrentScenario);
 }
 }

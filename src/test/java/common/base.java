@@ -49,21 +49,22 @@ import static utility.GlobalVariable.AUT_MAX_WAIT;
 
 public class base {
 
-	protected static final ThreadLocal <WebDriver>driver = new ThreadLocal<>();
+	protected static ThreadLocal <WebDriver>driver = new ThreadLocal<>();
 	//WebDriver webdriver;
 	public static Actions actions;
 	public String parentWindow = null;
 	public static Logger log = LogManager.getLogger(base.class);
 	public static Properties prop = null;
 
+	public static WebDriver getDriver() {
+		return driver.get();
+	}
 
-	public void setDriver(WebDriver webdriver) {
+	public static void setDriver(WebDriver webdriver) {
 		driver.set(webdriver);
 	}
 
-	public WebDriver getDriver() {
-		return driver.get();
-	}
+
 
 
 	public static void LaunchBrowser() throws Exception {
@@ -76,7 +77,7 @@ public class base {
 			if ("chrome".equalsIgnoreCase(browserName)) {
 				WebDriverManager.chromedriver().setup();
 				ChromeOptions options = new ChromeOptions();// Create options for Firefox
-				options.addArguments("--headless=new");// Run in headless mode
+				//options.addArguments("--headless=new");// Run in headless mode
 				driver.set(new ChromeDriver(options));
 				log.info("Starting Chrome driver");
 			} else if ("firefox".equalsIgnoreCase(browserName)) {
@@ -185,12 +186,24 @@ public class base {
 		}
 	}
 
-	//generate random letters which are less than 10 characters
+	//generate random letters which are less than 17 characters, used to generate a VIN
 	public String getSaltString() {
 		String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
 		StringBuilder salt = new StringBuilder();
 		Random rnd = new Random();
 		while (salt.length() < 17) { // length of the random string.
+			int index = (int) (rnd.nextFloat() * SALTCHARS.length());
+			salt.append(SALTCHARS.charAt(index));
+		}
+		return salt.toString();
+
+	}
+	//generate random username
+	public String generateUsername() {
+		String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		StringBuilder salt = new StringBuilder();
+		Random rnd = new Random();
+		while (salt.length() < 8) { // length of the random string.
 			int index = (int) (rnd.nextFloat() * SALTCHARS.length());
 			salt.append(SALTCHARS.charAt(index));
 		}
@@ -210,6 +223,19 @@ public class base {
 		DecimalFormat df4 = new DecimalFormat("0000"); // 4 zeros
 		String phoneNumber = df3.format(num1) + "-" + df3.format(num2) + "-" + df4.format(num3);
 		return phoneNumber;
+	}
+
+	//generate random registration numbers
+	public String generateRegNumber() {
+		String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+		StringBuilder salt = new StringBuilder();
+		Random rnd = new Random();
+		while (salt.length() < 8) { // length of the random string.
+			int index = (int) (rnd.nextFloat() * SALTCHARS.length());
+			salt.append(SALTCHARS.charAt(index));
+		}
+		return salt.toString();
+
 	}
 
 	public static void navigateTo(String data) throws Exception {

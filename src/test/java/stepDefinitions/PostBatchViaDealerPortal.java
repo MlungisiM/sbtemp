@@ -2,21 +2,15 @@ package stepDefinitions;
 
 import java.util.List;
 
+import Pages.pageObjects;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
-import junit.framework.Assert;
 
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import common.base;
-import pageObjects.WFSObjectsDefinition;
-import utility.GlobalVariable;
-
-import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
 
 public class PostBatchViaDealerPortal extends base{
@@ -29,12 +23,12 @@ public class PostBatchViaDealerPortal extends base{
 	@Given("^User navigates to Account Enquiry$")
 	public void user_navigates_to_Account_Enquiry() throws Throwable {
 		base.click("OBJ_AccountEnquiry_Menu",
-		WFSObjectsDefinition.OBJ_AccountEnquiry_Menu);
+		pageObjects.OBJ_AccountEnquiry_Menu);
 	}
 	@Then("^Clicks Dealer Selection$")
 	public void clicks_Dealer_Selection() throws Throwable {
 	   	base.click("OBJ_DealerSelection_SubMenu",
-		WFSObjectsDefinition.OBJ_DealerSelection_SubMenu);
+		pageObjects.OBJ_DealerSelection_SubMenu);
 		//base.captureEvidence(CurrentScenario);
 	}
 	
@@ -46,7 +40,7 @@ public class PostBatchViaDealerPortal extends base{
 	    		Select selectObject = new Select(selectElement);
 	    		selectObject.selectByVisibleText("100");
 	    		Thread.sleep(2000);
-	    		 base.click("OBJ_IdColumn44",WFSObjectsDefinition.OBJ_IdColumn44);
+	    		 base.click("OBJ_IdColumn44", pageObjects.OBJ_IdColumn44);
 	    	 	 driver.get().findElement(By.id("mainForm:selectOrganisationButton")).click();
 	}
 	     
@@ -60,21 +54,21 @@ public class PostBatchViaDealerPortal extends base{
 	@Given("^User navigates to Payment Processing2$")
 	public void user_navigates_to_Payment_Processing2() throws Throwable {
 		base.click("OBJ_PaymentProcessing_MENU",
-				WFSObjectsDefinition.OBJ_PaymentProcessing_MENU);
+				pageObjects.OBJ_PaymentProcessing_MENU);
 		//base.captureEvidence(CurrentScenario);
 	}
 
 	@Then("^Clicks Dealer Payment1$")
 	public void selects_Dealer_Payment1() throws Throwable {
 		base.click("OBJ_DealerPayment_SubMenu",
-				WFSObjectsDefinition.OBJ_DealerPayment_SubMenu);
+				pageObjects.OBJ_DealerPayment_SubMenu);
 
 	}
 
 	@Then("^Clicks Create1$")
 	public void clicks_Create1() throws Throwable {
 		base.click("OBJ_Create_BUTTON",
-		WFSObjectsDefinition.OBJ_Create_BUTTON);
+		pageObjects.OBJ_Create_BUTTON);
 	}
 	@Then("^Clicks Make payment$")
 	public void clicks_Make_payment() throws Throwable {

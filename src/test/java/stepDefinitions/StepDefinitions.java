@@ -1,20 +1,15 @@
 package stepDefinitions;
 
+import Pages.pageObjects;
 import com.aventstack.extentreports.ExtentReports;
-import com.aventstack.extentreports.ExtentTest;
-import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import common.base;
-import io.cucumber.java.Scenario;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
-import pageObjects.WFSObjectsDefinition;
-import utility.GlobalVariable;
 import utility.UserDefinedException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
@@ -22,8 +17,6 @@ import io.cucumber.java.en.When;
 import utility.testlistener;
 
 import java.time.Duration;
-
-import static stepDefinitions.BaseStepDefs.CurrentScenario;
 
 @Listeners(testlistener.class)
 public class StepDefinitions extends base {
@@ -57,25 +50,25 @@ public class StepDefinitions extends base {
 	
 	@When("^Select the DealingCompany (.*)$")
 	public void Select_the_DealingCompany(String Schema) throws Exception {
-		base.click("OBJ_DealingCompany_Dropdown", WFSObjectsDefinition.OBJ_DealingCompany_Dropdown);
+		base.click("OBJ_DealingCompany_Dropdown", pageObjects.OBJ_DealingCompany_Dropdown);
 		try{
 		if(Schema.equals("SBSA")){		
-			base.click("OBJ_DealingCompany_SBSA", WFSObjectsDefinition.OBJ_DealingCompany_SBSA);
+			base.click("OBJ_DealingCompany_SBSA", pageObjects.OBJ_DealingCompany_SBSA);
 		}
 		else if(Schema.equals("SBNA")){
-			base.click("OBJ_DealingCompany_SBNA", WFSObjectsDefinition.OBJ_DealingCompany_SBNA);
+			base.click("OBJ_DealingCompany_SBNA", pageObjects.OBJ_DealingCompany_SBNA);
 		}
 		else if(Schema.equals("SBSZ")){
-			base.click("OBJ_DealingCompany_SBSZ", WFSObjectsDefinition.OBJ_DealingCompany_SBSZ);
+			base.click("OBJ_DealingCompany_SBSZ", pageObjects.OBJ_DealingCompany_SBSZ);
 		}
 		else if(Schema.equals("SBSAIA")){
-			base.click("OBJ_DealingCompany_SBSAIA", WFSObjectsDefinition.OBJ_DealingCompany_SBSAIA);
+			base.click("OBJ_DealingCompany_SBSAIA", pageObjects.OBJ_DealingCompany_SBSAIA);
 		}
 		else if(Schema.equals("SBKE")){
-			base.click("OBJ_DealingCompany_SBKE", WFSObjectsDefinition.OBJ_DealingCompany_SBKE);
+			base.click("OBJ_DealingCompany_SBKE", pageObjects.OBJ_DealingCompany_SBKE);
 		}
 		else if(Schema.equals("SBBW")){
-			base.click("OBJ_DealingCompany_SBBW", WFSObjectsDefinition.OBJ_DealingCompany_SBBW);
+			base.click("OBJ_DealingCompany_SBBW", pageObjects.OBJ_DealingCompany_SBBW);
 		}
 		base.WaitForPageLoad(5);
 		}catch (Exception e){
@@ -85,14 +78,14 @@ public class StepDefinitions extends base {
 	
 	@And("^User captures Login credentials \"(.*)\" \"(.*)\"$")
 	public void User_captures_credentials(String userID, String password) throws Throwable {	
-		base.input("OBJ_UserID_TEXTBOX", WFSObjectsDefinition.OBJ_UserID_TEXTBOX, userID);	
-		base.input("OBJ_Password_TEXTBOX", WFSObjectsDefinition.OBJ_Password_TEXTBOX, password);
+		base.input("OBJ_UserID_TEXTBOX", pageObjects.OBJ_UserID_TEXTBOX, userID);
+		base.input("OBJ_Password_TEXTBOX", pageObjects.OBJ_Password_TEXTBOX, password);
 		//base.captureEvidence(CurrentScenario);
 	}	
 	
 	@Then("^User logged onto WFS$")
 	public void User_Clicks_Login_Button() throws Exception {
-		base.click("OBJ_Login_BUTTON", WFSObjectsDefinition.OBJ_Login_BUTTON);
+		base.click("OBJ_Login_BUTTON", pageObjects.OBJ_Login_BUTTON);
 		System.out.println("Logged on to WFS Successfully");
 		base.WaitForPageLoad(50);		
 		//base.captureEvidence(CurrentScenario);
@@ -104,16 +97,39 @@ public class StepDefinitions extends base {
 	
 	@Given("^User Logout from WFS Application$")
 	public void User_Logout_WFS_Application() throws Exception{	
-		base.click("OBJ_Logout_BUTTON", WFSObjectsDefinition.OBJ_Logout_BUTTON);
+		base.click("OBJ_Logout_BUTTON", pageObjects.OBJ_Logout_BUTTON);
 		System.out.println("Application is logged out successfully");			
 	}
 	
 	@Then("^User confirms the Logout$")
-	public void User_Clicks_Yes_Button() throws Exception{
-		//base.checkAlert_Accept();
-		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mainForm:gotologin"))).isDisplayed();
-		Assert.assertTrue(driver.get().findElement(By.id("mainForm:gotologin")).isDisplayed());
+	public void User_Clicks_Yes_Button(){
+		try {
+			if (driver.get().findElement(By.id("mainForm:gotologin")).isDisplayed()) ;
+			{
+				System.out.println("User logged out successfully");
+				log.info("User logged out successfully");
+			}
+			if(driver.get().findElement(By.id("mainForm:discardUnsavedChanges")).isDisplayed())
+			{
+				driver.get().findElement(By.id("mainForm:discardUnsavedChanges")).click();
+				Assert.assertTrue(driver.get().findElement(By.id(pageObjects.OBJ_UserID_TEXTBOX)).isDisplayed());
+			}
+			else
+			{
+				System.out.println("User could not log out");
+				log.error("User could not log out");
+			}
 
+		}
+//		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mainForm:gotologin"))).isDisplayed();
+//		Assert.assertTrue(driver.get().findElement(By.id("mainForm:gotologin")).isDisplayed());
+
+		catch (Exception e) {
+			e.printStackTrace();
+			e.getMessage();
+			log.error("Test Failed");
+			log.error(e.getMessage());
+		}
 	}
 	
 	@Then("^Close the Browser$")

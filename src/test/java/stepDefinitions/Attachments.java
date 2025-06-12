@@ -6,7 +6,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import common.base;
-import pageObjects.WFSObjectsDefinition;
+import Pages.pageObjects;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 
@@ -32,7 +32,7 @@ public class Attachments extends base{
 	
 	@Then("^User Clicks View$")
 	public void user_Clicks_View() throws Throwable {
-	base.click("OBJ_viewAgreement_Button", WFSObjectsDefinition.OBJ_viewAgreement_Button);
+	base.click("OBJ_viewAgreement_Button", pageObjects.OBJ_viewAgreement_Button);
 	}
 	
 	@And("^User Clicks Add Note$")
