@@ -4,7 +4,7 @@ Feature: To Create the Loan for Demo Car from Loan Management on WFS
   Scenario Outline: Creation of Loan for Demo Car
     Given User navigated to LoanManagementMenu
     When User clicks on CreateLoan
-    And User selects the DealerLink <Dealer>
+    And Userr selects the DealerLink "<Dealer>"
     	# Motolink, AstonCars, HavalSprings, TiffanyCars
     And selects  IdColumn1 "<IdColumn1>"
 	    #Supplier

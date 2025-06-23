@@ -7,6 +7,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import common.base;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
@@ -23,15 +24,15 @@ public class LoanManagement extends base{
 
 	WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(10));
 	pageObjects _pageObjects = new pageObjects();
-		
-//////////////////////////////////////////////////Creation of Loan from Loan Management///////////////////////////////////////////////////
+	private ThreadLocal<WebDriver> dri;
+
+	//////////////////////////////////////////////////Creation of Loan from Loan Management///////////////////////////////////////////////////
 	@Test(description = "Create Loan for new car")
 	@Given("^User navigated to LoanManagementMenu$")
 	public void user_navigated_to_LoanManagementMenu() throws Throwable {
 		try {
-			wait.until(ExpectedConditions.elementToBeClickable(driver.get().findElement(By.xpath("//*[@id=\"topnav\"]/li[8]/a"))));
+			wait.until(ExpectedConditions.elementToBeClickable(driver.get().findElement(By.xpath("//*[@id=\"topnav\"]/li[2]/a"))));
 			base.click("OBJ_LoanManagement_Menu", pageObjects.OBJ_LoanManagement_Menu);
-			//base.captureEvidence(CurrentScenario);
 			log.info("User navigated to LoanManagementMenu");
 		}
 		catch (Exception e) {
@@ -58,47 +59,52 @@ public class LoanManagement extends base{
 
 	@And("^User selects the DealerLink (.*)$")
 	public void user_selects_the_DealerLink(String Dealer) throws Throwable {
-		try {
-			Select dropdown = new Select(driver.get().findElement(By.id("mainForm:organisationTable:pageSizeSelection")));
-			dropdown.selectByVisibleText("25");
-		} catch (StaleElementReferenceException e) {
-			for (int attempts = 1; attempts < 100; attempts++) {
-				try {
-					log.info("Stale element found retrying:" + attempts);
-					wait.until(ExpectedConditions.elementToBeClickable(driver.get().findElement(By.id("mainForm:organisationTable:pageSizeSelection"))));
-					break;
-				} catch (StaleElementReferenceException e1) {
-					log.error("Stale element found retrying:" + attempts);
+		Thread.sleep(5000);
+			try {
+				if (Dealer.equalsIgnoreCase("Motorlink")) {
+					base.click("motorlink_link", pageObjects.motorlink_link);
+				} else if (Dealer.equals("AfricaTruck")) {
+					base.click("OBJ_DealerSelection_AfricaTruck", pageObjects.OBJ_DealerSelection_AfricaTruck);
+				} else if (Dealer.equals("AstonCars")) {
+					base.click("OBJ_DealerSelection_AstonCars", pageObjects.OBJ_DealerSelection_AstonCars);
+				} else if (Dealer.equals("TiffanyCars")) {
+					base.click("OBJ_DealerSelection_TiffanyCars", pageObjects.OBJ_DealerSelection_TiffanyCars);
+				} else if (Dealer.equalsIgnoreCase("Kelston")) {
+					base.click("OBJ_Kelston", pageObjects.OBJ_Kelston);
 				}
+				wait.until(ExpectedConditions.elementToBeClickable(By.id("mainForm:selectOrganisationButton")));
+				base.click("OBJ_Select_HyperLink", pageObjects.OBJ_Select_HyperLink);
+			} catch (Exception e) {
+				throw new UserDefinedException("<<< Not able to select the Dealer " + Dealer + " >>> " + e.getMessage());
 			}
 		}
-		//
-		base.select("OBJ_Dealerslist_Table", pageObjects.OBJ_Dealerslist_Dropdown, "25");
 
-		base.WaitForPageLoad(10);
-		try{
-			if(Dealer.equals("Motolink")){
-				base.click("OBJ_DealerSelection_Motolink", pageObjects.OBJ_DealerSelection_Motolink);
-			}
-			else if(Dealer.equals("AfricaTruck")){
+	@And("^Userr selects the DealerLink (.*)$")
+	public void userr_selects_the_DealerLink(String Dealer) throws Throwable {
+
+		Thread.sleep(5000);
+		try {
+			if (Dealer.equalsIgnoreCase("Motorlink")) {
+				base.click("motorlink_link", pageObjects.motorlink_link);
+			} else if (Dealer.equals("AfricaTruck")) {
 				base.click("OBJ_DealerSelection_AfricaTruck", pageObjects.OBJ_DealerSelection_AfricaTruck);
-			}
-			else if(Dealer.equals("AstonCars")){
+			} else if (Dealer.equals("AstonCars")) {
 				base.click("OBJ_DealerSelection_AstonCars", pageObjects.OBJ_DealerSelection_AstonCars);
-			}
-			else if(Dealer.equals("TiffanyCars")){
+			} else if (Dealer.equals("TiffanyCars")) {
 				base.click("OBJ_DealerSelection_TiffanyCars", pageObjects.OBJ_DealerSelection_TiffanyCars);
+			} else if (Dealer.equalsIgnoreCase("Kelston")) {
+				wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"mainForm:discardUnsavedChanges\"]")));
+				base.click("OBJ_DiscardChanges_Link", pageObjects.OBJ_DiscardChanges_Link);
+				wait.until(ExpectedConditions.elementToBeClickable(By.id(pageObjects.OBJ_Kelston)));
+				base.click("OBJ_Kelston", pageObjects.OBJ_Kelston);
 			}
-			else if(Dealer.equals("Kelston")){
-				base.click("OBJ_idColumn4_Kelston", pageObjects.OBJ_idColumn4_Kelston);
-			}
-		base.WaitForPageLoad(5);
-		//base.captureEvidence(CurrentScenario);
-		base.click("OBJ_Select_HyperLink", pageObjects.OBJ_Select_HyperLink);
-		}catch (Exception e){
-			throw new UserDefinedException("<<< Not able to select the Dealer " +Dealer + " >>> " + e.getMessage());	
+			wait.until(ExpectedConditions.elementToBeClickable(By.id("mainForm:selectOrganisationButton")));
+			base.click("OBJ_Select_HyperLink", pageObjects.OBJ_Select_HyperLink);
+		} catch (Exception e) {
+			throw new UserDefinedException("<<< Not able to select the Dealer " + Dealer + " >>> " + e.getMessage());
 		}
 	}
+
 	@When("^selects  IdColumn1 \"([^\"]*)\"$")
 	public void selects_IdColumn1(String arg1) throws Throwable {
 		Thread.sleep(5000);
@@ -117,8 +123,7 @@ public class LoanManagement extends base{
 				else if(arg1.equals("RenaultSA")){
 					base.click("OBJ_RenaultSA", pageObjects.OBJ_RenaultSA);
 				}
-				base.WaitForPageLoad(5);			
-				//base.captureEvidence(CurrentScenario);
+				base.WaitForPageLoad(5);
 				wait.until(ExpectedConditions.elementToBeClickable(By.id("mainForm:selectOrganisationButton")));
 				base.click("OBJ_Select_HyperLink", pageObjects.OBJ_Select_HyperLink);
 				}catch (Exception e){
@@ -147,28 +152,55 @@ public class LoanManagement extends base{
 
 			if(FP.equals("HavalNewP")){
 				base.click("OBJ_HavalNewP", pageObjects.OBJ_HavalNewP);
-				base.click("OBJ_HavalNewPlan", pageObjects.OBJ_HavalNewPlan);
+				//base.click("OBJ_HavalNewPlan", pageObjects.OBJ_HavalNewPlan);
 			}
 			else if(FP.equals("MahindraDemoP")){
-				base.click("OBJ_MahindraDemoP", Pages.pageObjects.OBJ_MahindraDemoP);
-				base.click("OBJ_MahindraDemoPlan", Pages.pageObjects.OBJ_MahindraDemoPlan);
-			}
+				int attempt=0;
+
+					try
+					{
+						base.click("OBJ_DiscardChanges_Link", pageObjects.OBJ_DiscardChanges_Link);
+						wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id=\"mainForm:discardUnsavedChanges\"]")));
+						base.click("OBJ_MahindraDemoP", Pages.pageObjects.OBJ_MahindraDemoP);
+				}
+					catch (Exception e) {
+					e.printStackTrace();
+					e.getMessage();
+					log.error("Error occurred while clicking on MahindraDemoP");
+					}
+				}
+
 			else if(FP.equals("MahindraNewP")){
+				wait.until(ExpectedConditions.elementToBeClickable(By.id("mainForm:selectionTable:4:reference")));
 				base.click("OBJ_MahindraNewPlan", Pages.pageObjects.OBJ_MahindraNewPlan);
 			}
 			else if(FP.equals("HavalDemoP")){
 				base.click("OBJ_HavalDemoP", Pages.pageObjects.OBJ_HavalDemoP);
-				base.click("OBJ_HavalDemoPlan", Pages.pageObjects.OBJ_HavalDemoPlan);
+				//base.click("OBJ_HavalDemoPlan", Pages.pageObjects.OBJ_HavalDemoPlan);
 			}
 			else if(FP.equals("UsedP")){
-				base.click("OBJ_UsedP", Pages.pageObjects.OBJ_UsedP);
-				base.click("OBJ_Used_Plan", Pages.pageObjects.OBJ_Used_Plan);
+				int attempt=0;
+
+				while (driver.get().findElement(By.id("mainForm:selectionTable:31:reference")).isDisplayed() && attempt<5) {
+					try {
+						base.click("OBJ_UsedP", Pages.pageObjects.OBJ_UsedP);
+						break;
+				}
+					catch (Exception e) {
+						e.printStackTrace();
+						e.getMessage();
+						log.error("Error occurred while clicking on MahindraDemoP");
+					}
+					attempt++;
+				}
+
+
+				//base.click("OBJ_Used_Plan", Pages.pageObjects.OBJ_Used_Plan);
 			}
 			else if(FP.equals(" ")){
 				System.out.print("FinancePlan selection skipped");
 			}
-			base.WaitForPageLoad(8);			
-			//base.captureEvidence(CurrentScenario);
+			base.WaitForPageLoad(10);
 			base.click("OBJ_Select_Button", Pages.pageObjects.OBJ_Select_Button);
 		}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the FinancePlan " +FP + " >>> " + e.getMessage());
@@ -229,8 +261,7 @@ public class LoanManagement extends base{
 	@And("^User captures DescriptiveData")
 	public void user_captures_DescriptiveData() throws Throwable {
 		wait.until(ExpectedConditions.elementToBeClickable(driver.get().findElement(By.id("mainForm:data_vin"))));
-		base.input("OBJ_Vin_TEXTBOX", Pages.pageObjects.OBJ_Vin_TEXTBOX, getSaltString());
-		//base.captureEvidence(CurrentScenario);
+		base.input("OBJ_Vin_TEXTBOX", Pages.pageObjects.OBJ_Vin_TEXTBOX, generateVin());
 	}
 
 	@And("^User captures FinancialDetails (.*)$")
@@ -374,6 +405,7 @@ public class LoanManagement extends base{
 	base.click("OBJ_identification_Input", Pages.pageObjects.OBJ_identification_Input);
 		//base.WaitForPageLoad(2);
 		driver.get().findElement(By.xpath("/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[2]/input[1]")).sendKeys(arg, Keys.ENTER);
+		//wait.until(ExpectedConditions.elementToBeClickable(By.id("Pages.pageObjects.OBJ_apakTableClear_Button")));
 		base.click("OBJ_apakTableClear_Button", Pages.pageObjects.OBJ_apakTableClear_Button);
 		//Thread.sleep(30);
 		base.click("OBJ_identificationFilter_Input", Pages.pageObjects.OBJ_identificationFilter_Input);
@@ -484,7 +516,7 @@ public void user_clicks_on_Rescindsubmit() throws Throwable {
 	//base.captureEvidence(CurrentScenario);
 }
 
-@AfterMethod
+@AfterClass
 public void quit() throws Throwable {
 		closeBrowser();
 	}

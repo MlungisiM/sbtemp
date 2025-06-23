@@ -135,7 +135,6 @@ public class StepDefinitions extends base {
 	@Then("^Close the Browser$")
 	public void User_Closes_Browser() throws Exception{
 		Thread.sleep(5L);
-		//base.captureEvidence(CurrentScenario);
 		base.closeBrowser();
 	}
 }

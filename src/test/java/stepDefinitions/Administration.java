@@ -5,6 +5,8 @@ import common.base;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.AfterClass;
 import utility.UserDefinedException;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -12,6 +14,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.And;
 
 import java.time.Duration;
+
+import static common.base.closeBrowser;
 
 public class Administration extends base {
 
@@ -25,13 +29,28 @@ public class Administration extends base {
 	@When("^User clicks on Users$")
 	public void user_clicks_on_Users() throws Throwable {
 		base.click("OBJ_Users_SubMenu", pageObjects.OBJ_Users_SubMenu);
-		//base.captureEvidence(CurrentScenario);
+
 	}
 	
 	@And("^User clicks on CreateUser$")
 	public void user_clicks_on_CreateUser() throws Throwable {
-		base.click("OBJ_CreateUser_Button", pageObjects.OBJ_CreateUser_Button);
-		//base.captureEvidence(CurrentScenario);
+		wait.until(ExpectedConditions.elementToBeClickable(driver.get().findElement(By.id("mainForm:createUser"))));
+		try {
+			int attempts = 0;
+			while (driver.get().findElement(By.id("mainForm:createUser")).isDisplayed() && attempts < 5) {
+				base.click("OBJ_CreateUser_Button", pageObjects.OBJ_CreateUser_Button);
+				break;
+			}
+			attempts++;
+		}
+		catch (Exception e) {
+			e.printStackTrace();
+			e.getMessage();
+			log.error("error occured whilst clicking on create user: "+e.getMessage());
+			System.out.println("error occured whilst clicking on create user: "+e.getMessage());
+		}
+
+
 	}
 	
 	@And("^User captures UserName")
@@ -132,6 +151,7 @@ public class Administration extends base {
 		base.WaitForPageLoad(5);
 		try{
 			if(Organisation.equalsIgnoreCase("ABSA")){
+				wait.until(ExpectedConditions.elementToBeClickable(By.id("mainForm:dealerTable:1:idColumn")));
 				base.click("OBJ_OrgSelection_SBSA", pageObjects.OBJ_OrgSelection_ABSA);
 			}
 			else if(Organisation.equalsIgnoreCase("SBSA")){
@@ -163,54 +183,89 @@ public class Administration extends base {
 		}
 	}
 	
-	@And("^User captures Userdetails \"(.*)\" \"(.*)\" \"(.*)\" \"(.*)\"$")
-	public void User_captures_credentials(String FirstName, String SurName, String Email, String Position) throws Throwable {	
-		base.input("OBJ_FirstName_TEXTBOX", pageObjects.OBJ_FirstName_TEXTBOX, FirstName);
-		base.input("OBJ_SurName_TEXTBOX", pageObjects.OBJ_SurName_TEXTBOX, SurName);
-		base.input("OBJ_Email_TEXTBOX", pageObjects.OBJ_Email_TEXTBOX, Email);
+	@And("^User captures Userdetails \"(.*)\"$")
+	public void User_captures_credentials(String Position) throws Throwable {
+		base.clear("OBJ_FirstName_TEXTBOX", pageObjects.OBJ_FirstName_TEXTBOX);
+		base.input("OBJ_FirstName_TEXTBOX", pageObjects.OBJ_FirstName_TEXTBOX, generateUsername());
+		base.clear("OBJ_SurName_TEXTBOX", pageObjects.OBJ_SurName_TEXTBOX);
+		base.input("OBJ_SurName_TEXTBOX", pageObjects.OBJ_SurName_TEXTBOX, generateUsername());
+		base.clear("OBJ_Email_TEXTBOX", pageObjects.OBJ_Email_TEXTBOX);
+		base.input("OBJ_Email_TEXTBOX", pageObjects.OBJ_Email_TEXTBOX, generateRandomEmail());
+		base.clear("OBJ_Position_TEXTBOX", pageObjects.OBJ_Position_TEXTBOX);
 		base.input("OBJ_Position_TEXTBOX", pageObjects.OBJ_Position_TEXTBOX, Position);
 		base.click("OBJ_Language_Dropdown", pageObjects.OBJ_Language_Dropdown);
 		base.click("OBJ_Language_EngZA", pageObjects.OBJ_Language_EngZA);
-	}	
-	
+	}
+
+	@And("^user changes the first name")
+	public void user_changes_the_first_name() throws Throwable {
+		driver.get().findElement(By.id("mainForm:userInformation_firstName")).clear();
+		base.input("OBJ_FirstName_TEXTBOX", pageObjects.OBJ_FirstName_TEXTBOX, generateUsername());
+		base.click("OBJ_FirstName_TEXTBOX", pageObjects.OBJ_FirstName_TEXTBOX);
+	}
+
 	@Then("^User clicks on Save$")
 	public void user_clicks_Save() throws Throwable {
-		//base.captureEvidence(CurrentScenario);
 		base.click("OBJ_Save_Button", pageObjects.OBJ_Save_Button);
 		base.WaitForPageLoad(5);			
 	}
 	
 	@And("^User searches for SelectUser (.*)$")
-	public void user_searches_SelectUser(String ViewUser) throws Throwable {	
-		base.select("OBJ_Userslist_Dropdown", pageObjects.OBJ_Userslist_Dropdown, "50");
+	public void user_searches_SelectUser(String SelectedUser) throws Throwable {
+		//base.select("OBJ_Userslist_Dropdown", pageObjects.OBJ_Userslist_Dropdown, "50");
 		base.WaitForPageLoad(5);
 		try{
-			if(ViewUser.equals("A145545")){
-				base.click("OBJ_UserSelect_List", pageObjects.OBJ_UserSelect_List);
+			if(SelectedUser.equalsIgnoreCase("Entry_10")){
+				base.click("OBJ_UserSelect_Entry_10", pageObjects.OBJ_UserSelect_Entry_10);
 			}
-			else if(ViewUser.equals("BE_Admin")){
+			else if(SelectedUser.equalsIgnoreCase("a105579")){
+				base.click("OBJ_UserSelect_Entry_10", pageObjects.OBJ_UserSelect_Entry_1);
+			}
+			else if(SelectedUser.equals("Aubrey")){
+				base.select("OBJ_Userslist_Dropdown", pageObjects.OBJ_Userslist_Dropdown, "100");
+				base.click("OBJ_Userslist_AubreyMatlabe", pageObjects.OBJ_Userslist_AubreyMatlabe);
+			}
+			else if(SelectedUser.equals("BE_Admin")){
 				base.click("OBJ_UserSelect_BEAdmin", pageObjects.OBJ_UserSelect_BEAdmin);
 			}
-			else if(ViewUser.equals("A_Test")){
+			else if(SelectedUser.equals("A_Test")){
 				base.click("OBJ_UserSelect_ATest", pageObjects.OBJ_UserSelect_ATest);
 			}
-			else if(ViewUser.equals("CarolNolo")){
+			else if(SelectedUser.equals("CarolNolo")){
 				base.click("OBJ_UserSelect_CarolNolo", pageObjects.OBJ_UserSelect_CarolNolo);
 			}
-			else if(ViewUser.equals("CharneTerblance")){
+			else if(SelectedUser.equals("CharneTerblance")){
 				base.click("OBJ_UserSelect_CharneTerblance", pageObjects.OBJ_UserSelect_CharneTerblance);
 			}
 			//base.captureEvidence(CurrentScenario);
 			}catch (Exception e){
-				throw new UserDefinedException("<<< Not able to select the User " +ViewUser + " >>> " + e.getMessage());	
+				throw new UserDefinedException("<<< Not able to select the User " +SelectedUser+ " >>> " + e.getMessage());
 			}
 	}
 	
-	@And("^User clicks on Enable$")
-	public void user_clicks_Enable() throws Throwable {
+	@And("^User clicks on Enable to enable$")
+	public void user_clicks_Enable_to_enable() throws Throwable {
+		Assert.assertTrue(!driver.get().findElement(By.id("mainForm:enabled")).isSelected());
 		base.click("OBJ_EnableUser_Checkbox", pageObjects.OBJ_EnableUser_Checkbox);
 		base.WaitForPageLoad(5);
-		////base.captureEvidence(CurrentScenario);		
+	}
+	@And("^User clicks on Enable to disable$")
+	public void user_clicks_Enable_to_disable() throws Throwable {
+		Assert.assertTrue(driver.get().findElement(By.id("mainForm:enabled")).isSelected());
+		base.click("OBJ_EnableUser_Checkbox", pageObjects.OBJ_EnableUser_Checkbox);
+		base.WaitForPageLoad(5);
+		Assert.assertTrue(!driver.get().findElement(By.id("mainForm:enabled")).isSelected());
+	}
+	@And("^User verifies that the checkbox is unchecked$")
+	public void User_verifies_that_the_checkbox_is_unchecked() throws Throwable {
+		base.WaitForPageLoad(5);
+		Assert.assertTrue(!driver.get().findElement(By.id("mainForm:usersTable:13:lockedColumn")).isSelected());
+	}
+
+	@Then("^User verifies that the checkbox is checked$")
+	public void User_verifies_that_the_checkbox_is_checked() throws Throwable {
+		base.WaitForPageLoad(5);
+		Assert.assertTrue(driver.get().findElement(By.id("mainForm:usersTable:13:lockedColumn")).isSelected());
 	}
 	
 	@And("^User clicks on ResetPassword$")
@@ -219,23 +274,36 @@ public class Administration extends base {
 		base.WaitForPageLoad(5);
 		////base.captureEvidence(CurrentScenario);		
 	}
+	@Then("^User verifies that new password is saved$")
+	public void User_verifies_that_new_password_is_saved() throws Throwable {
+		base.WaitForPageLoad(5);
+		Assert.assertTrue(driver.get().findElement(By.id("mainForm:MessageText")).isDisplayed());
+	}
 		
-	@Then("^User clicks on Maintain (.*)$")
+	@And("^User clicks on Maintain (.*)$")
 	public void user_clicks_maintain(String Maintain) throws Throwable {
 		try{
-			if(Maintain.equals("Delete")){
+			if(Maintain.equalsIgnoreCase("Delete")){
 				base.click("OBJ_Delete_Button", pageObjects.OBJ_Delete_Button);
 				base.checkAlert_Accept();
 			}
-			else if(Maintain.equals("Edit")){
+			else if(Maintain.equalsIgnoreCase("Edit")){
+				wait.until(ExpectedConditions.elementToBeClickable(By.id("mainForm:editUser")));
 				base.click("OBJ_Edit_Button", pageObjects.OBJ_Edit_Button);
 			}
-			else if(Maintain.equals("View")){
+			else if(Maintain.equalsIgnoreCase("View")){
 				base.click("OBJ_View_Button", pageObjects.OBJ_View_Button);
+				base.WaitForPageLoad(5);
+				Assert.assertTrue(driver.get().findElement(By.xpath("//h3[normalize-space()='Audit History']")).isDisplayed());
 			}
-			//base.captureEvidence(CurrentScenario);
 			}catch (Exception e){
 				throw new UserDefinedException("<<< Not able to click on Maintain Users " +Maintain + " >>> " + e.getMessage());	
 			}
+
+	}
+	@AfterClass
+	public void quit() throws Throwable {
+		closeBrowser();
 	}
 }
+

@@ -31,8 +31,6 @@ Feature: To Rescind the New asset Loan
    And User selects the RescindTransaction
    #And User Captures Override
    And User clicks on Rescindsubmit
-   And User Logout from WFS Application 
-   Then User confirms the Logout     
 
   
     Examples: 

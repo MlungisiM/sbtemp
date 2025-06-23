@@ -118,6 +118,7 @@ public class base {
 			if (driver.get() != null) {
 				driver.get().quit();
 				driver.remove();
+				driver.get().close();
 				log.info("Browser closed successfully");
 			}
 		}
@@ -164,7 +165,7 @@ public class base {
 //	}
 
 	//generate the current date and time
-	public String generateDateTimeString() {
+	public static String generateDateTimeString() {
 		Date dateNow = new Date();
 		SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy_hh-mm-ss");
 		return dateFormat.format(dateNow).toString();
@@ -186,8 +187,21 @@ public class base {
 		}
 	}
 
-	//generate random letters which are less than 17 characters, used to generate a VIN
+	//generate random letters and numbers which are less than 8 characters
 	public String getSaltString() {
+		String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+		StringBuilder salt = new StringBuilder();
+		Random rnd = new Random();
+		while (salt.length() < 8) { // length of the random string.
+			int index = (int) (rnd.nextFloat() * SALTCHARS.length());
+			salt.append(SALTCHARS.charAt(index));
+		}
+		return salt.toString();
+
+	}
+
+	//generate random letters and numbers which are less than 17 characters, used to generate a VIN
+	public String generateVin() {
 		String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
 		StringBuilder salt = new StringBuilder();
 		Random rnd = new Random();
@@ -210,6 +224,16 @@ public class base {
 		return salt.toString();
 
 	}
+
+	public static String generateRandomEmail() {
+
+		Random random = new Random();
+		int randomNumber = random.nextInt(10000); // Generates a random number up to 9999
+
+		String email = "testuser_" + generateDateTimeString() + "_" + randomNumber + "@standardbank.co.za";
+		return email;
+	}
+
 
 	//generates a random phone number which starts with 27 (so it becomes a valid South African phone number)
 	public CharSequence SA_random_phone_number() {
@@ -299,6 +323,16 @@ public  void switchToChildWindow(){
 			elementToClick.click();
 		}catch(Exception e){
 			throw new UserDefinedException("<<< Unable to Click button " + UIName + " >>> " + e.getMessage());		
+		}
+	}
+	public static void clear(String UIName, String objTechName) throws Exception{
+		try{
+			WebDriverWait wait = new WebDriverWait(driver.get(), Duration.ofSeconds(AUT_MAX_WAIT));
+			WebElement elementToClick = driver.get().findElement(ObjectMap.getLocator(objTechName));
+			wait.until(ExpectedConditions.elementToBeClickable(elementToClick));
+			elementToClick.clear();
+		}catch(Exception e){
+			throw new UserDefinedException("<<< Unable to Click button " + UIName + " >>> " + e.getMessage());
 		}
 	}
 	

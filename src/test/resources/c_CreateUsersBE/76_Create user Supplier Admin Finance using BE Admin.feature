@@ -5,7 +5,7 @@ Feature: To create an user SupplierAdmin role using BE Admin profile
     Given User navigates to Administration
 	When User clicks on Users
 	And User clicks on CreateUser
-	And User captures UserName <UserName>
+	And User captures UserName
 	And Select the Department <Department>
 	And User clicks on Next
 	And User selects Organisation <Organisation>
@@ -15,6 +15,6 @@ Feature: To create an user SupplierAdmin role using BE Admin profile
     Then User confirms the Logout
 	
   
-    Examples: 
-      | UserName        | Department    | Organisation| FirstName | SurName | Email             | Position |
-      | Suzuki_SupAdmin | SupplierAdmin | Suzuki      | Admin     | Supplir | BE.Suplr@SBSA.com | BESupler |
+    Examples:
+		|  | Department    | Organisation | FirstName | SurName | Email             | Position |
+		|  | SupplierAdmin | ABSA         | Admin     | Supplir | BE.Suplr@SBSA.com | BESupler |

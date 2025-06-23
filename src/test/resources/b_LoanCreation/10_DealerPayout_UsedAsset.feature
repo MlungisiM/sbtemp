@@ -18,8 +18,7 @@ Feature: To make a Payout to Dealer after successful Loan creation
 	And User captures CashPosting <CashPosting>
 	And User captures GlobalSearch "<GlobalSearch>"
     And User posts the Transaction
-    And User Logout from WFS Application 
-    Then User confirms the Logout
+
   
     Examples: 
       | Schema | UserID| Password | PaymentOrgType | DebitCredit | CashPosting | GlobalSearch     | Organisation |

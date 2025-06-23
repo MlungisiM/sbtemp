@@ -4,7 +4,7 @@ Feature: To Create the Loan for Used Car from Loan Management on WFS
   Scenario Outline: Creation of Loan for Used Car
     Given User navigated to LoanManagementMenu
    When User clicks on CreateLoan
-   And User selects the DealerLink <Dealer>
+   And Userr selects the DealerLink <Dealer>
        	# Motolink, AstonCars, HavalSprings, TiffanyCars   
    And User clicks on No Supplier   	
    And User selects the FinancePlan <FP>
@@ -13,7 +13,7 @@ Feature: To Create the Loan for Used Car from Loan Management on WFS
     #And User captures MMCode
     And User clicks skipButton
     And User captures ItemDetails "<Make>" "<Model>" "<Variant>" 
-    And User captures UsedDescriptiveData "<Vin>" "<RegistrationNumber>" "<ModelYear>""<Kilometres>"
+    And User captures UsedDescriptiveData "<ModelYear>""<Kilometres>"
 	And User captures FinancialDetails <GrossCost>	
 	And User captures OverrideDetails "<AlertStatus>" "<Narrative>" "<ApproverComments>"
 	And User selects Overrridden on AlertStatus
@@ -49,9 +49,9 @@ Feature: To Create the Loan for Used Car from Loan Management on WFS
     #Then User confirms the Logout
 
 
-    Examples:  
-      | Schema | UserID| Password |UserID1    | Password1 | Dealer   | FP    |InvoiceNumber |MMCode   | Vin              | RegistrationNumber| ModelYear|Kilometres |GrossCost  | TitleReference | Narrative | Make     | Model | Variant             |  Narrative | AlertStatus  | ApproverComments |Identification|
-      | SBSA   | Lufuno| P@ssw0rd |BEManagerT|P@ssw0rd  | Kelston | UsedP |J003VERSION813  |26530380 | PEC27AV569LOAN55A| HQS489GP		   |  2020    |100000     |8000	    | Used0003       | Override  | HYUNDAI  | VENUE | VENUE 1.6 EXECUTIVE |  Override  | OVERRIDDEN   | Approved         |PEC27AV569LOAN55A|
+    Examples:
+      | Schema | UserID | Password | UserID1    | Password1 | Dealer   | FP    | InvoiceNumber  | MMCode   |  |  | ModelYear | Kilometres | GrossCost | TitleReference | Narrative | Make    | Model | Variant             | Narrative | AlertStatus | ApproverComments |  |
+      | SBSA   | Lufuno | P@ssw0rd | BEManagerT | P@ssw0rd  | Kelston | UsedP | J003VERSION813 | 26530380 |  |  | 2020      | 100000     | 8000      | Used0003       | Override  | HYUNDAI | VENUE | VENUE 1.6 EXECUTIVE | Override  | OVERRIDDEN  | Approved         |  |
       
 
 

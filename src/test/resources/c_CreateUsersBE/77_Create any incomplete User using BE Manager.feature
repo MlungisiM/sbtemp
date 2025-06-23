@@ -10,7 +10,7 @@ Feature: To create an incomplete user BE Admin role using BE Manager profile
 	And User navigates to Administration
 	And User clicks on Users
 	And User clicks on CreateUser
-	And User captures UserName <UserName>
+	And User captures UserName
 	And Select the Department <Department>
 	And User clicks on Next
 	And User selects Organisation <Organisation>
@@ -19,6 +19,6 @@ Feature: To create an incomplete user BE Admin role using BE Manager profile
     Then User confirms the Logout
 	
   
-    Examples: 
-      | Schema | UserID            | Password | UserName    | Department | Organisation |
-      | SBSA   | Tester_BE_Manager | P@ssw0rd | T1_BE_Admin | BEAdmin    | SBSA         |
+    Examples:
+		| Schema | UserID | Password |  | Department | Organisation |
+		| SBSA   | Lufuno | P@ssw0rd |  | BEAdmin    | ABSA         |

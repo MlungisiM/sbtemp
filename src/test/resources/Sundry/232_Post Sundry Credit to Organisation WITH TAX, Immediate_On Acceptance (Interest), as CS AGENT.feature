@@ -25,11 +25,11 @@ Feature: To Post Interest sundry Credit to Dealer directly on WFS
     And Clicks Add Item
 	Then User clicks on Apply
 	
-Examples: 
-| Schema| UserID       |Password |IdColumn    |InvoiceNumber|DebitCredit1|Cost|Taxable|Timing                 |ItemCategory |
-| SBSA  | TesterCSAgent|P@ssw0rd |MadibengAuto|Interest1    |Credit      |950 |Yes    |Immediate/On Acceptance|Interest     |
-      
-@Assign
+Examples:
+  | Schema | UserID        | Password | IdColumn     | InvoiceNumber | DebitCredit1 | Cost | Taxable | Timing    | ItemCategory |
+  | SBSA   | TesterCSAgent | P@ssw0rd | MadibengAuto | Interest1     | Credit       | 950  | Yes     | Immediate | Interest     |
+
+  @Assign
 Feature: To Assign Post Interest sundry Credit to Dealer directly to approver.
 
   Scenario Outline:Assign Post Interest sundry Credit to Dealer directly to approver.

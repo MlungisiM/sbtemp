@@ -9,12 +9,12 @@ Feature: Maintain Users using Dealer Manager
 	And User logged onto WFS
     And User navigates to Administration
 	And User clicks on Users
-	And User searches for SelectUser <ViewUser> 
+	And User searches for SelectUser <SelectedUser>
     And User clicks on Maintain <Maintain>
-	And User captures Userdetails "<FirstName>" "<SurName>" "<Email>" "<Position>"
+	And User captures Userdetails "<Position>"
 	Then User clicks on Save	
 	
   
-    Examples: 
-      | Schema | UserID     | Password | ViewUser  | Maintain|  FirstName | SurName | Email                   | Position      |
-      | SBSA   | Carol.Nolo | P@ssw0rd | CarolNolo | Edit    |  Carol     | Nolo    | Carol.Nolo@Woodford.com | DealerManager |
+    Examples:
+      | Schema | UserID | Password | SelectedUser | Maintain |  |  |  | Position      |
+      | SBSA   | Lufuno | P@ssw0rd | Aubrey       | Edit     |  |  |  | DealerManager |

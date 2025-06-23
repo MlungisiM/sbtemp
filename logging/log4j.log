@@ -1,8 +1,14 @@
-16:19:34.355 [main] INFO  - Starting Chrome driver
-16:19:37.134 [main] INFO  - Total time it took the system to respond is: 2 seconds
-16:19:37.141 [main] INFO  - Browser opened successfully
-16:19:44.788 [main] INFO  - Screenshot taken
-16:20:04.183 [main] INFO  - Screenshot taken
-16:20:24.659 [main] INFO  - Screenshot taken
-16:20:45.424 [main] INFO  - Screenshot taken
-16:21:04.851 [main] INFO  - Screenshot taken
+17:17:39.664 [main] INFO  - Starting Chrome driver
+17:17:42.420 [main] INFO  - Total time it took the system to respond is: 0 seconds
+17:17:42.426 [main] INFO  - Browser opened successfully
+17:17:51.415 [main] INFO  - Screenshot taken
+17:17:58.986 [main] INFO  - Screenshot taken
+17:18:04.284 [main] INFO  - Alert is accepted
+17:18:05.487 [main] INFO  - Screenshot taken
+17:18:32.290 [main] INFO  - Screenshot taken
+17:18:33.532 [main] INFO  - Starting Chrome driver
+17:18:36.340 [main] INFO  - Total time it took the system to respond is: 2 seconds
+17:18:36.342 [main] INFO  - Browser opened successfully
+17:18:54.853 [main] INFO  - Screenshot taken
+17:19:03.998 [main] INFO  - Screenshot taken
+17:19:20.775 [main] INFO  - Screenshot taken

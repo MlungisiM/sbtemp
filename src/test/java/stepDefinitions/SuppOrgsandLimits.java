@@ -37,7 +37,7 @@ public void user_clicks_IdColumn(String IdColumn) throws Throwable {
 					//driver.get().findElement(By.id("mainForm:organisationTable:5:idColumn")).click();
 				}
 				else if(IdColumn.equals("Kelston")){
-					base.click("OBJ_idColumn4_Kelston", pageObjects.OBJ_idColumn4_Kelston);
+					base.click("OBJ_idColumn4_Kelston", pageObjects.OBJ_Kelston);
 					//driver.get().findElement(By.id("mainForm:organisationTable:4:idColumn")).click();
 				}
 			base.WaitForPageLoad(5);

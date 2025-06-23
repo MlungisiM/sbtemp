@@ -12,7 +12,7 @@ Feature: To Apply SAU on New Asset on WFS
 	And User Clicks Loan VIN Number 
 	And User Clicks Options
 	And User Clicks Apply SAU Options
-	And User selects Overrridden on AlertStatus
+	And User selects Overrridden on AlertStatus <AlertStatus>
 	And User clicks on Apply
 	
 	

@@ -2,9 +2,6 @@ package Pages;
 
 import common.base;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
 public class pageObjects extends base {
 
@@ -30,9 +27,10 @@ public class pageObjects extends base {
 	public static final String OBJ_Submit_BUTTON = "|id|mainForm:submitSecurityQuestion";
 	public static final String OBJ_Back_BUTTON = "|id|mainForm:backButton";
 	public static final String OBJ_Login_BUTTON = "|id|mainForm:login";
+	public static final String OBJ_DiscardChanges_Link = "|xpath|//*[@id=\"mainForm:discardUnsavedChanges\"]";
 	
 	//////////////////////////Administration: /////////////////////////////////////
-	public static final String OBJ_Administration_Menu = "|xpath|//body/form[@id='mainForm']/div[@class='contentContainer']/div[@id='mainForm:apakmegamenu']/div[@class='apakMenu']/ul[@id='topnav']/li[2]/a[1]";
+	public static final String OBJ_Administration_Menu = "|xpath|//*[@id=\"topnav\"]/li[2]/a";
 	public static final String OBJ_dealers_SubMenu = "|id|dealers";
 	//public static final String OBJ_administration= "|xpath|//body/form[@id='mainForm']/div[1]/div[4]/div[1]/ul[1]/li[2]/a[1]";
 	public static final String OBJ_Users_SubMenu = "|id|users";
@@ -72,8 +70,10 @@ public class pageObjects extends base {
 	public static final String OBJ_ResetPassword_Button = "|id|mainForm:resetPassword";
 	public static final String OBJ_Save_Button = "|id|mainForm:updateUser";
 	public static final String OBJ_Userslist_Dropdown = "|id|mainForm:usersTable:pageSizeSelection";
+	public static final String OBJ_Userslist_AubreyMatlabe = "|xpath|//span[normalize-space()='Aubrey.Matlabe']";
 	public static final String OBJ_UserSearch_TEXTBOX = "|id|mainForm:usersTable:globalSearch";	
-	public static final String OBJ_UserSelect_List = "|id|mainForm:usersTable:0:idColumn";
+	public static final String OBJ_UserSelect_Entry_1 = "|id|mainForm:usersTable:0:idColumn";
+	public static final String OBJ_UserSelect_Entry_10 = "|id|mainForm:usersTable:9:idColumn";
 	public static final String OBJ_UserSelect_BEAdmin = "|xpath|//a[@title='BE_Admin']";
 	public static final String OBJ_UserSelect_ATest = "|xpath|//a[@title='A_Test_']";
 	public static final String OBJ_UserSelect_CarolNolo = "|xpath|//a[@title='Carol.Nolo']"; 
@@ -530,7 +530,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
     
     /////////////////////////////Credit Approval//////////////////////////////////////////////
     public static final String OBJ_createButton1 ="|id|mainForm:createButton";
-    public static final String OBJ_idColumn ="|id|mainForm:organisationTable:2:idColumn";//Motolink
+    public static final String motorlink_link ="|id|mainForm:organisationTable:0:idColumn";//Motolink
     public static final String OBJ_idColumn7="|id|mainForm:organisationTable:7:idColumn";//Kelston
     /////////////////////////////Suppliers on Credit Approval//////////////////////////////////////
     public static final String OBJ_idColumn0="|id|mainForm:organisationTable:0:idColumn";//RenaultSA
@@ -542,7 +542,7 @@ public static final String OBJ_DealerSelection_TiffanyCars = "||//a[@title='Tiff
     //public static final String OBJ_columnHeader ="|class|columnHeader apakTableTD";
     public static final String OBJ_DealerSelection_Motolink = "|xpath|//a[@title='Motolink']";
     public static final String OBJ_idColumn0_Motolink ="|id|mainForm:organisationTable:0:idColumn";
-    public static final String OBJ_idColumn4_Kelston ="|id|mainForm:organisationTable:3:idColumn";
+    public static final String OBJ_Kelston ="|id|mainForm:organisationTable:3:idColumn";
     public static final String OBJ_idColumn9_AstonCars ="|id|mainForm:organisationTable:9:idColumn";
     public static final String OBJ_idColumn5_Avura ="|id|mainForm:organisationTable:5:idColumn";
     public static final String OBJ_idColumn1_TiffanyCars ="|id|mainForm:organisationTable:1:idColumn";

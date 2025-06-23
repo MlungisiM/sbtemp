@@ -13,7 +13,7 @@ Feature: To Write Off Capital for New Asset from Payment Processing on WFS
 		# Customer, Dealer, Supplier & Third Party
 	And User captures Organisation <Organisation>
 		# Motolink, AstonCars
-   And User selects PaymentCategory <PaymentCategory2 >
+   And User selects PaymentCategory <PaymentCategory2>
 		# Goodwill, Irrecoverable, Other
    And User clicks enter on effective date
 	And User selects DebitCredit <DebitCredit>

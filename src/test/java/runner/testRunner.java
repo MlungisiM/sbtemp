@@ -8,7 +8,7 @@ import utility.testlistener;
 
 
 @CucumberOptions(
-		features = "src/test/resources/c2_CreateUsersDealer/",
+		features = "src/test/resources/c3_MaintainUsersDealer/",
 		glue = "stepDefinitions",
 		monochrome = true,
 		plugin = {"pretty","html:target/cucumber-reports.html"})

@@ -5,7 +5,7 @@ Feature: To create an user DealerStock role using BE Admin profile
     Given User navigates to Administration
 	When User clicks on Users
 	And User clicks on CreateUser
-	And User captures UserName <UserName>
+	And User captures UserName
 	And Select the Department <Department>
 	And User clicks on Next
 	And User selects Organisation <Organisation>
@@ -13,6 +13,6 @@ Feature: To create an user DealerStock role using BE Admin profile
 	Then User clicks on Save	
 	
   
-    Examples: 
-      | UserName          | Department  | Organisation | FirstName | SurName | Email             | Position |
-      | Aston_DealerStock | DealerStock | AstonCars    | Stock     | Dealer  | DE.Stock@SBSA.com | DEStock  |
+    Examples:
+		|  | Department  | Organisation | FirstName | SurName | Email             | Position |
+		|  | DealerStock | ABSA         | Stock     | Dealer  | DE.Stock@SBSA.com | DEStock  |
