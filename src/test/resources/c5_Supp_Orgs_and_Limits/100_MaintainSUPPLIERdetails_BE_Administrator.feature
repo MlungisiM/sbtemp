@@ -1,55 +1,53 @@
 @TS100
 Feature: Maintain Supplier details using BE Administrator
 
-  Scenario Outline: Maintain Supplier details Using BE Administrator. 
-    Given User navigates to Administration
-    When User clicks on Supplier SubMenu
+  Scenario Outline: Maintain Supplier details Using BE Administrator.
+    Given User captures Login credentials "<UserID>" "<Password>"
+    When User logged onto WFS
+    And User navigates to Administration
+    And User clicks on Supplier SubMenu
     And User clicks Supplier"<Supplier>"
     And User clicks Edit
     And User captures details "<VAT Number>""<Trading As>"
-    Then User clicks Save    
+    Then User clicks dealer save
     
     
-Examples: 
-| Schema | UserID    | Password |Supplier  |VAT Number |Trading As |
-| SBSA   |BEManagerT | P@ssw0rd |TATASATest|3120099993 |SOLFAT Pty Ltd|
+Examples:
+  | Schema | UserID | Password | Supplier   | VAT Number | Trading As     |
+  | SBSA   | Lufuno | P@ssw0rd | TATASATest | 3120099993 | SOLFAT Pty Ltd |
 
+
+    #user journey is the issue, there is no edit
 @Assign
 Scenario Outline:Assign Maintained supplier to approver.
-    Given User Launches WFS Application
-    And User captures Login credentials "<UserID>" "<Password>"
-	And User logged onto WFS
+  Given User captures Login credentials "<UserID>" "<Password>"
+	When User logged onto WFS
     And User navigates to Work Menu
     And User clicks Work Admin Submenu	
-	And User Clicks on Work category table 
+	And User selects work category
 	And User Clicks Edit
-	And User selects Assigned To <TesterCSManager>
+	And User selects assigned to <To>
     And User Clicks Assign
-   #And User Logout from WFS Application 
-   #Then User confirms the Logout
 		
  Examples:
-      | Schema | UserID    | Password|To	         |
-      | SBSA   | BEManagerT| P@ssw0rd|TesterCSManager|
+   | Schema | UserID | Password | To              |
+   | SBSA   | Lufuno | P@ssw0rd | TesterCSManager |
 
-
-@Approve
+#user journey is the issue, there is no edit
+  @Approve
 Scenario Outline: Approve Maintained supplier.
-   Given User Launches WFS Application
-   And User captures Login credentials "<UserID>" "<Password>"
-   And User logged onto WFS
+    Given User captures Login credentials "<UserID>" "<Password>"
+   When User logged onto WFS
    And User navigates to Work Menu
    And User clicks Work Admin Submenu	
-   And User Clicks on Work category table 
+   And User selects work category
    And User Clicks Edit
    And User selects Status "<Status>"
    And User Clicks Change
-   And User Logout from WFS Application 
-   Then User confirms the Logout
 
   Examples:
-| Schema | UserID         |Password|Status|
-| SBSA   | TesterCSManager|P@ssw0rd|Accepted|
+    | Schema | UserID | Password | Status   |
+    | SBSA   | Lufuno  | P@ssw0rd | Accepted |
 
 
     

@@ -11,10 +11,10 @@ Feature: Maintain Users using BE Support
 	And User clicks on Users
 	And User searches for SelectUser <ViewUser> 
     And User clicks on Maintain <Maintain>
-	And User captures Userdetails "<FirstName>" "<SurName>" "<Email>" "<Position>"
+	And User captures Userdetails "<FirstName>" "<SurName>" "<Position>"
 	Then User clicks on Save	
 	
   
-    Examples: 
-      | Schema | UserID     | Password  | ViewUser | Maintain|  FirstName | SurName | Email             | Position |
-      | SBSA   | BE_Support | P@ssw0rd1 | A_Test   | Edit    |  Manager   | BE      | BE.Manag@SBSA.com | BEManagr |
+    Examples:
+      | Schema | UserID   | Password   | ViewUser | Maintain | FirstName | SurName |  | Position                     |
+      | SBSA   | Lufuno | P@ssw0rd | Aubrey   | Edit     | Manager   | BE      |  | Business Enablement EManager |

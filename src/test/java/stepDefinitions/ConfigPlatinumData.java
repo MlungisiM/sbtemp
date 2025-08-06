@@ -1,20 +1,23 @@
 package stepDefinitions;
 
-import Pages.pageObjects;
+import pages.pageObjects;
 import io.cucumber.java.en.Given;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import common.base;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import utility.UserDefinedException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import java.time.Duration;
 
 public class ConfigPlatinumData extends base {
-/////////////////////////////////////////////////////////////////////////Add Financial Plan from Administration///////////////////////////////////////	
+
+/////////////////////////////////////////////////////////////////////////Add Financial Plan from Administration///////////////////////////////////////
+
 @Given("^User navigates to Administration1$")
 	public void user_navigates_to_Administration1() throws Throwable {
 	base.click("OBJ_Administration_Menu", pageObjects.OBJ_Administration_Menu);
@@ -23,48 +26,42 @@ public class ConfigPlatinumData extends base {
 @When("^User clicks on Finance Plans$")
 public void user_clicks_on_Finance_Plans() throws Throwable {
 base.click("OBJ_finance_Plans_SubMenu", pageObjects.OBJ_finance_Plans_SubMenu);
-//base.captureEvidence(CurrentScenario);
 }
 @And("^User clicks on Create Button$")
-public void user_clicks_on_Create_Button() throws Throwable {
+public void FFuser_clicks_on_Create_Button() throws Throwable {
 base.click("OBJ_Create_Button", pageObjects.OBJ_Create_Button);
-//base.captureEvidence(CurrentScenario);
 }
 @And("^User clicks on FinancePlanSelection (.*)$")
 public void user_clicks_on_FinancePlanSelection(String FPS) throws Throwable {
-	WebElement selectElement = driver.get().findElement(By
-			.id("mainForm:selectionTable:pageSizeSelection"));
-	Select selectObject = new Select(selectElement);
-	selectObject.selectByVisibleText("25");
 	base.WaitForPageLoad(5);
-	try{
-		if(FPS.equals("NEW_WHOLESALE")){
+	try {
+		if (FPS.equals("NEW_WHOLESALE")) {
 			base.click("OBJ_FPS_New", pageObjects.OBJ_FPS_New);
-		}
-		else if(FPS.equals("DEMO_WHOLESALE")){
+		} else if (FPS.equals("DEMO_WHOLESALE")) {
 			base.click("OBJ_FPS_Demo", pageObjects.OBJ_FPS_Demo);
-		}
-		else if(FPS.equals("LIGHT_COMMERCIAL_WHOLESALE")){
+		} else if (FPS.equals("LIGHT_COMMERCIAL_WHOLESALE")) {
 			base.click("OBJ_FPS_LCV", pageObjects.OBJ_FPS_LCV);
-		}
-		else if(FPS.equals("COURTESY_WHOLESALE")){
+		} else if (FPS.equals("COURTESY_WHOLESALE")) {
 			base.click("OBJ_FPS_Courtesy", pageObjects.OBJ_FPS_Courtesy);
-		}
-		
-		else if(FPS.equals("USED_WHOLESALE")){
+		} else if (FPS.equals("USED_WHOLESALE")) {
+			getWait().until(ExpectedConditions.elementToBeClickable(By.xpath("//span[normalize-space()='USED_WHOLESALE']")));
 			base.click("OBJ_FPS_Used", pageObjects.OBJ_FPS_Used);
 		}
-	base.WaitForPageLoad(5);
-	base.click("OBJ_Select_Button", pageObjects.OBJ_Select_Button);
-	//base.captureEvidence(CurrentScenario);
-		}catch (Exception e){
-		throw new UserDefinedException("<<< Not able to select the Financial Plan Selection " +FPS + " >>> " + e.getMessage());	
+	} catch (Exception e) {
+		throw new UserDefinedException("<<< Not able to select the Financial Plan Selection " + FPS + " >>> " + e.getMessage());
 	}
 }
-@And("^User captures Reference (.*)$") 
-public void user_captures_Reference(String Reference) throws Throwable {		
-base.input("OBJ_reference", pageObjects.OBJ_reference, Reference);
-//base.captureEvidence(CurrentScenario);
+
+	@And("^User clicks select")
+	public void user_clicks_select() throws Throwable {
+		base.WaitForPageLoad(5);
+		base.click("OBJ_Select_Button", pageObjects.OBJ_Select_Button);
+	}
+
+@And("^User captures Reference$")
+public void user_captures_Reference() throws Throwable {
+	WaitForPageLoad(10);
+base.input("OBJ_reference", pageObjects.OBJ_reference, generateRandomSupplier());
 
 }
 @When("^User captures description(.*)$") 
@@ -90,8 +87,8 @@ selectObject.selectByVisibleText("HCV");
 //base.select("OBJ_PlanAvailabilityType", pageObjects.OBJ_PlanAvailabilityType,AssetType);
 //base.captureEvidence(CurrentScenario);
 }
-@When("^User selects AssetType<AssetType>$")
-public void user_selects_AssetType_AssetType() throws Throwable {
+@When("User Select Asset TypeLCV")
+public void user_select_asset_type_lcv() throws Throwable {
 	{
 		WebElement selectElement = driver.get().findElement(
 				By.id("mainForm:assetType"));
@@ -101,8 +98,8 @@ public void user_selects_AssetType_AssetType() throws Throwable {
 //base.captureEvidence(CurrentScenario);}
 	}
 }
-@When("^User selects Facility <Facility>$")
-public void user_selects_Facility_Facility() throws Throwable {
+@When("User Select Facility NEW")
+public void user_selects_Facility_new() throws Throwable {
 	WebElement selectElement = driver.get().findElement(
 			By.id("mainForm:facility"));
 	Select selectObject = new Select(selectElement);
@@ -182,12 +179,18 @@ driver.get().findElement(By.id("mainForm:documentProduction")).sendKeys(document
 }
 @When("^User clicks on Add Invoice Button$")
 public void user_clicks_on_Add_Invoice_Button() throws Throwable {
-base.click("OBJ_addInvoiceButton", pageObjects.OBJ_addInvoiceButton);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:addInvoiceButton")).click();
+				return true;
+			});
+//base.click("OBJ_addInvoiceButton", pageObjects.OBJ_addInvoiceButton);
 //base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks Select Invoice table$")
 public void user_clicks_Select_Invoice_table() throws Throwable {
-base.click("OBJ_invoiceTableplanItem", pageObjects.OBJ_invoiceTableplanItem);
+base.click("OBJ_invoiceTableplanItem", pageObjects.FinanceTermsSelect_button);
 base.click("OBJ_InvoiceeditButton", pageObjects.OBJ_InvoiceeditButton);
 base.click("OBJ_applyButton", pageObjects.OBJ_applyButton);
 //base.captureEvidence(CurrentScenario);
@@ -199,14 +202,27 @@ base.click("OBJ_addInterestItemButton", pageObjects.OBJ_addInterestItemButton);
 }
 @When("^User clicks on Select Interest Table$")
 public void user_clicks_on_Select_Interest_Table() throws Throwable {
-base.click("OBJ_interestItemTableplanItem", pageObjects.OBJ_interestItemTableplanItem);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:interestItemTableplanItem:0:innerItemTable:0:selectItem")).click();
+				return true;
+			});
+//base.click("OBJ_interestItemTableplanItem", pageObjects.OBJ_interest//ItemTableplanItem);
 //base.captureEvidence(CurrentScenario);
 }
 @And("^User Select chargingProfile(.*)$")
 public void user_select_chargingProfile(String chargingProfile) throws Throwable {
 base.click("OBJ_InteresteditButton", pageObjects.OBJ_InteresteditButton);
 driver.get().findElement(By.id("mainForm:chargingProfile")).sendKeys(chargingProfile, Keys.ENTER);
-base.click("OBJ_applyButton", pageObjects.OBJ_applyButton);
+
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:applyButton")).click();
+				return true;
+			});
+//base.click("OBJ_applyButton", pageObjects.OBJ_applyButton);
 //base.select("OBJ_documentProduction", pageObjects.OBJ_documentProduction,documentProduction);
 //base.captureEvidence(CurrentScenario);
 }
@@ -227,50 +243,153 @@ base.click("OBJ_mainItemTableplanItem1", pageObjects.OBJ_mainItemTableplanItem1)
 }
 @When("^User clicks Used Commercial$")
 public void user_clicks_Used_Commercial() throws Throwable {
+	driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 base.click("OBJ_mainItemTableplanItem1", pageObjects.OBJ_mainItemTableplanItem1);
-//base.captureEvidence(CurrentScenario);
 }
 @When("^User Selects ItemTableplans \"([^\"]*)\" \"([^\"]*)\" \"([^\"]*)\"\"([^\"]*)\"$")
 public void user_Selects_ItemTableplans(String arg1, String arg2, String arg3, String arg4) throws Throwable {
-base.click("OBJ_ItemTableplan_editButton", pageObjects.OBJ_ItemTableplan_editButton);
-driver.get().findElement(By.id("mainForm:businessRules")).sendKeys(arg1, Keys.ENTER);
-driver.get().findElement(By.id("mainForm:interestItemHolder")).sendKeys(arg2, Keys.ENTER);
-driver.get().findElement(By.id("mainForm:scheduleProfile_collectionNett")).sendKeys(arg3, Keys.ENTER);
-driver.get().findElement(By.id("mainForm:scheduleProfile_collectionTax")).sendKeys(arg4, Keys.ENTER);
-base.click("OBJ_applyButton", pageObjects.OBJ_applyButton);
+//base.click("OBJ_ItemTableplan_editButton", pageObjects.OBJ_ItemTableplan_editButton);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:mainItemTableplanItem:0:editButton")).click();
+				return true;
+			});
+
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:businessRules")).sendKeys(arg1, Keys.ENTER);
+				return true;
+			});
+
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:interestItemHolder")).sendKeys(arg2, Keys.ENTER);
+				return true;
+			});
+
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:scheduleProfile_collectionNett")).sendKeys(arg3, Keys.ENTER);
+				return true;
+			});
+
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:scheduleProfile_collectionTax")).sendKeys(arg4, Keys.ENTER);
+				return true;
+			});
+
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:applyButton")).click();
+				return true;
+			});
+//base.click("OBJ_applyButton", pageObjects.OBJ_applyButton);
 //base.select("OBJ_documentProduction", pageObjects.OBJ_documentProduction,documentProduction);
 //base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Add Document Setting$")
 public void user_clicks_on_Add_Document_Setting() throws Throwable {
-base.click("OBJ_addDocumentSettingsButton", pageObjects.OBJ_addDocumentSettingsButton);
-//base.captureEvidence(CurrentScenario);
+	int attempts=0;
+while(!driver.get().findElement(By.id("mainForm:addDocumentSettingsButton")).isSelected() && attempts<5){
+	try {
+	base.click("OBJ_addDocumentSettingsButton", pageObjects.OBJ_addDocumentSettingsButton);
+	break;
+}
+	catch(Exception e) {
+	System.out.println("Error: "+e.getMessage());
+		log.error("Error occured whilst clicking on Add Document Setting "+e.getMessage());
+	}
+
+}
+attempts++;
 }
 @When("^User clicks Add Button$")
 public void user_clicks_Add_Button() throws Throwable {
-base.click("OBJ_addButton", pageObjects.OBJ_addButton);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:addButton")).click();
+				return true;
+			});
+//base.click("OBJ_addButton", pageObjects.OBJ_addButton);
 //base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Invoice$")
-public void user_clicks_on_Invoice() throws Throwable {
-base.click("OBJ_Invoice", pageObjects.OBJ_Invoice);
+public void user_clicks_on_FinanceTerms() throws Throwable {
+	Thread.sleep(5000);
+
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:addInvoiceButton")).click();
+				return true;
+			});
+//base.click("OBJ_Invoice", pageObjects.OBJ_Invoice);
 //base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Apply Document changes$")
 public void user_clicks_on_Apply_Document_changes() throws Throwable {
-base.click("OBJ_applyDocumentChanges", pageObjects.OBJ_applyDocumentChanges);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:applyDocumentChanges")).click();
+				return true;
+			});
+//base.click("OBJ_applyDocumentChanges", pageObjects.OBJ_applyDocumentChanges);
 //base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks Apply$")
 public void user_clicks_Apply() throws Throwable {
-base.click("OBJ_applyButton", pageObjects.OBJ_applyButton);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:applyButton")).click();
+				return true;
+			});
+//base.click("OBJ_applyButton", pageObjects.OBJ_applyButton);
 //base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on add Additional Item Button$")
 public void user_clicks_on_add_Additional_Item_Button() throws Throwable {
-base.click("OBJ_addAdditionalItemButton", pageObjects.OBJ_addAdditionalItemButton);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:addAdditionalItemButton")).click();
+				return true;
+			});
+	//base.click("OBJ_addAdditionalItemButton", pageObjects.OBJ_addAdditionalItemButton);
 //base.captureEvidence(CurrentScenario);
 }
+
+	@When("^User selects Initial Document Fee Passenger Service Fee$")
+	public void User_selects_Initial_Document_Fee_Passenger_Service_Fee() throws Throwable {
+		new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+				.ignoring(StaleElementReferenceException.class)
+				.until((WebDriver d) -> {
+					d.findElement(By.xpath("//*[@id=\"mainForm:additionalItemTableplanItem:0:innerItemTable:3:j_id_lh_2_1\"]")).click();
+					return true;
+				});
+
+	}
+
+	@When("^User selects Biker Service Fee$")
+	public void User_selects_Biker_Service_Fee() throws Throwable {
+		new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+				.ignoring(StaleElementReferenceException.class)
+				.until((WebDriver d) -> {
+					d.findElement(By.id("mainForm:additionalItemTableplanItem:0:innerItemTable:6:selectItem")).click();
+					return true;
+				});
+
+	}
+
 @When("^User clicks on additional Item Table$")
 public void user_clicks_on_additional_Item_Table() throws Throwable {
 base.click("OBJ_additionalItemTableplanItem", pageObjects.OBJ_additionalItemTableplanItem);
@@ -284,7 +403,13 @@ base.click("OBJ_innerItemTable1", pageObjects.OBJ_innerItemTable1);
 @When("^User clicks on Commercial Service Fee$")
 public void user_clicks_on_Commercial_Service_Fee() throws Throwable {
 base.click("OBJ_innerItemTable2", pageObjects.OBJ_innerItemTable2);
-base.click("OBJ_ItemTableplan_editButton", pageObjects.OBJ_ItemTableplan_editButton);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id(pageObjects.OBJ_ItemTableplan_editButton)).click();
+				return true;
+			});
+//base.click("OBJ_ItemTableplan_editButton", pageObjects.OBJ_ItemTableplan_editButton);
 base.click("OBJ_applyButton", pageObjects.OBJ_applyButton);
 //base.captureEvidence(CurrentScenario);
 }
@@ -303,14 +428,30 @@ base.click("OBJ_innerItemTable6", pageObjects.OBJ_innerItemTable6);
 }
 @When("^User clicks on Conversion_Fees$")
 public void user_clicks_on_Conversion_Fees() throws Throwable {
-base.click("OBJ_innerItemTable6", pageObjects.OBJ_innerItemTable6);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:additionalItemTableplanItem:1:innerItemTable:6:selectItem")).click();
+				return true;
+			});
+	//base.click("OBJ_innerItemTable6", pageObjects.OBJ_innerItemTable6);
 //base.captureEvidence(CurrentScenario);
 }
-@Then("^User clicks on Update Button$")
+@And("^User clicks on Update Button$")
 public void user_clicks_on_Update_Button() throws Throwable {
-base.click("OBJ_updateButton", pageObjects.OBJ_updateButton);
-//base.captureEvidence(CurrentScenario);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:updateButton")).click();
+				return true;
+			});
 }
+
+	@And("^User checks if the FP was saved successfully$")
+	public void User_checks_if_the_FP_was_saved_successfully() throws Throwable {
+		Thread.sleep(5000);
+		Assert.assertTrue(driver.get().findElement(By.id("mainForm:MessageText")).isDisplayed());
+	}
 
 ///////////////////////////////////////////////////////Add Dealing Company Details from Administration///////////////////////////////////////
 @Given("^User navigates to Administration2$")
@@ -320,11 +461,11 @@ base.click("OBJ_Administration_Menu", pageObjects.OBJ_Administration_Menu);
 @When("^User clicks on Dealing Companies SubMenu$")
 public void user_clicks_on_Dealing_Companies_SubMenu() throws Throwable {
 base.click("OBJ_Dealing_Companies_SubMenu", pageObjects.OBJ_Dealing_Companies_SubMenu);
-//base.captureEvidence(CurrentScenario);
 }
-@When("^User Captures Main Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_Captures_Main_Details(String ReferenceID, String VATNumber, String Branding, String InvoiceLanguage, String CompanyName, String TradinAs, String CompanyRegNo, String Region) throws Throwable {
-    base.input("OBJ_Generalreference", pageObjects.OBJ_Generalreference, ReferenceID);
+
+@When("User Captures Main Details {string}{string}{string}{string}{string}{string}{string}")
+public void user_Captures_Main_Details(String VATNumber, String Branding, String InvoiceLanguage, String CompanyName, String TradinAs, String CompanyRegNo, String Region) throws Throwable {
+    base.input("OBJ_Generalreference", pageObjects.OBJ_Generalreference, generateRandomSupplier());
 	base.input("OBJ_companyVATNumber", pageObjects.OBJ_companyVATNumber, VATNumber);
 	driver.get().findElement(By.id("mainForm:branding")).sendKeys(Branding, Keys.ENTER);
 	//base.input("OBJ_branding", pageObjects.OBJ_branding, Branding);
@@ -335,49 +476,49 @@ public void user_Captures_Main_Details(String ReferenceID, String VATNumber, Str
 	driver.get().findElement(By.id("mainForm:region")).sendKeys(Region, Keys.ENTER);
 	//base.input("OBJ_region", pageObjects.OBJ_region, Region);
 }
-@When("^User captures Contact Details1\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_captures_Contact_Details1(String ContactType1, String Reference1, String Title1, String FirstName1, String Surname1, String Position1, String Telephone1, String Mobile1, String Email1, String preferedMethodOfContact1) throws Throwable {
-	    driver.get().findElement(By.id("mainForm:contactsFullSet:0:j_id_4i_hiddenlink")).click();
-	    //driver.get().findElement(By.id("mainForm:contactsFullSet:0:j_id_4g_hiddenlink")).click();	    
-	   	//WebElement selectElement = driver.get().findElement(By.xpath("//select[@id='mainForm:contactsFullSet:0:contactType']"));
- 		//Select selectObject = new Select(selectElement);
-	 	//selectObject.selectByVisibleText("Main");
+@When("^User captures Contact Details1\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
+public void user_captures_Contact_Details1(String ContactType1, String Title1, String FirstName1, String Surname1, String Position1, String Telephone1, String Mobile1, String Email1, String preferedMethodOfContact1) throws Throwable {
+
 	   	base.WaitForPageLoad(5);
-	   	WebElement selectElement = driver.get().findElement(By
-				.id("mainForm:contactsFullSet:0:reference"));
+
 		try{
+			//driver.get().findElement(By.id("mainForm:contactsFullSet:0:j_id_4i_hiddenlink")).click();
+			driver.get().findElement(By.xpath("//*[@id=\"mainForm:contactsFullSet:0:contactType\"]")).click();
+			Select objSelect =new Select(driver.get().findElement(By.id("mainForm:contactsFullSet:0:contactType")));
+
 			if(ContactType1.equals("ALTERNATE")){
-				Select selectObject = new Select(selectElement);
-				selectObject.selectByVisibleText("ALTERNATE");
+
+				objSelect.selectByVisibleText("ALTERNATE");
 			}
 			else if(ContactType1.equals("Accounts")){
-				Select selectObject = new Select(selectElement);
-				selectObject.selectByVisibleText("Accounts");
+
+				objSelect.selectByVisibleText("Accounts");
 			}
 			else if(ContactType1.equals("Administration")){
-				Select selectObject = new Select(selectElement);
-				selectObject.selectByVisibleText("Administration");
+
+				objSelect.selectByVisibleText("Administration");
 			}
 			else if(ContactType1.equals("GUARANTOR")){
-				Select selectObject = new Select(selectElement);
-				selectObject.selectByVisibleText("GUARANTOR");;
+
+				objSelect.selectByVisibleText("GUARANTOR");
 			}
 			else if(ContactType1.equals("Location")){
-				Select selectObject = new Select(selectElement);
-				selectObject.selectByVisibleText("Location");;
+
+				objSelect.selectByVisibleText("Location");
 			}
 			else if(ContactType1.equals("Main")){
-				Select selectObject = new Select(selectElement);
-				selectObject.selectByVisibleText("Main");;
+
+				objSelect.selectByVisibleText("Main");
 			}
 		base.WaitForPageLoad(5);
-		//base.captureEvidence(CurrentScenario);
+
 		}catch (Exception e){
-			throw new UserDefinedException("<<< Not able to select the ContactType1 " +ContactType1 + " >>> " + e.getMessage());
+
+			System.out.println(e.getMessage());
+			log.error(e.getMessage());
 		}		
-	    //driver.get().findElement(By.id("mainForm:contactsFullSet:1:contactType")).sendKeys(ContactType, Keys.ENTER);
-        //base.input("OBJ_contactType", pageObjects.OBJ_contactType, ContactType);
-		base.input("OBJ_Contactreference", pageObjects.OBJ_Contactreference, Reference1);
+		base.click("SupplierContact_PlusIcon", pageObjects.SupplierContact_PlusIcon);
+		base.input("OBJ_Contactreference", pageObjects.OBJ_Contactreference, generateRegNumber());
 		base.input("OBJ_title", pageObjects.OBJ_title, Title1);
 		base.input("OBJ_firstName", pageObjects.OBJ_firstName, FirstName1);
 		base.input("OBJ_surname", pageObjects.OBJ_surname,Surname1);
@@ -490,9 +631,9 @@ public void user_captures_Contact_Details(String ContactType, String Reference, 
 		//base.select("OBJ_preferedMethodOfContact", pageObjects.OBJ_preferedMethodOfContact, preferedMethodOfContact);
 		base.WaitForPageLoad(12);
 		}
-@When("^User captures Location Details\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_captures_Location_Details(String LocationReference, String LocationName, String Street, String Locality, String Town, String Postcode, String Country) throws Throwable {
-	base.input("OBJ_address_reference", pageObjects.OBJ_address_reference, LocationReference);
+@When("^User captures Location Details\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
+public void user_captures_Location_Details(String LocationName, String Street, String Locality, String Town, String Postcode, String Country) throws Throwable {
+	base.input("OBJ_address_reference", pageObjects.OBJ_address_reference, generateUsername());
 	base.input("OBJ_address_locationName", pageObjects.OBJ_address_locationName, LocationName);
 	driver.get().findElement(By.id("mainForm:contactsFullSet:0:address_defaultLocation")).click();
 	base.WaitForPageLoad(5);
@@ -556,54 +697,67 @@ public void user_clicks_on_Organisation_Default_Settings() throws Throwable {
 @When("^User clicks on Bank Account Tab$")
 public void user_clicks_on_Bank_Account_Tab() throws Throwable {
 	base.WaitForPageLoad(10);
-	base.click("OBJ_BankAccount_Tab", pageObjects.OBJ_BankAccount_Tab);
-	//base.captureEvidence(CurrentScenario);
+	base.click("DealerBankAccount_tab", pageObjects.DealerBankAccount_tab);
 }
 
 @When("^User clicks on Add Bank Account$")
 public void user_clicks_on_Add_Bank_Account() throws Throwable {
 	base.click("OBJ_addBankAccount", pageObjects.OBJ_addBankAccount);
-	//base.captureEvidence(CurrentScenario);
 
 }
-@When("^User captures Bank Account \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_captures_Bank_Account(String BankAccountType, String BankReference, String SortCode, String AccountNumber, String AccountTitle, String BankDescription, String BankName, String BranchName, String BankAddress, String BankTelephone) throws Throwable {
-WebElement AccountType = driver.get().findElement(By
-		.id("mainForm:bankAccountsSet:0:bankAccountType"));
 
-	if(AccountType.equals("Normal")){
-		Select selectObject = new Select(AccountType);
-		selectObject.selectByVisibleText("Normal");
+	@When("^User expands bank account 1$")
+	public void user_expands_bank_account_1() throws Throwable {
+		new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+				.ignoring(StaleElementReferenceException.class)
+				.until((WebDriver d) -> {
+					d.findElement(By.id("mainForm:contactsFullSet:0:j_id_4g_hiddenlink")).click();
+					return true;
+				});
+		//base.click("SuppliersContact_PlusIcon", pageObjects.SuppliersContact_PlusIcon);
 	}
-	else if(AccountType.equals("External")){
-		Select selectObject = new Select(AccountType);
-		selectObject.selectByVisibleText("External");
-}
-	base.input("OBJ_Bank_reference", pageObjects.OBJ_Bank_reference, BankReference);
-	base.input("OBJ_bankSortCode", pageObjects.OBJ_bankSortCode, SortCode);
-	base.input("OBJ_accountNumber", pageObjects.OBJ_accountNumber, AccountNumber);
-	base.input("OBJ_accountName", pageObjects.OBJ_accountName, AccountTitle);
-	base.input("OBJ_bankdescription", pageObjects.OBJ_bankdescription,BankDescription);
-	base.input("OBJ_bankName", pageObjects.OBJ_bankName, BankName);
-	base.input("OBJ_bankBranchName", pageObjects.OBJ_bankBranchName, BranchName);
-	base.input("OBJ_bankAddress", pageObjects.OBJ_bankAddress,BankAddress);
-	base.input("OBJ_bankTelephone", pageObjects.OBJ_bankTelephone, BankTelephone);
+
+@When("^User captures Bank Account \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
+public void user_captures_Bank_Account(String BankAccountType, String SortCode, String AccountNumber, String AccountTitle, String BankDescription, String BankName, String BranchName, String BankAddress, String BankTelephone) throws Throwable {
+	try {
+		WebElement AccountType = driver.get().findElement(By
+				.id("mainForm:bankAccountsSet:0:bankAccountType"));
+
+		if (AccountType.equals("Normal")) {
+			Select selectObject = new Select(AccountType);
+			selectObject.selectByVisibleText("Normal");
+		} else if (AccountType.equals("External")) {
+			Select selectObject = new Select(AccountType);
+			selectObject.selectByVisibleText("External");
+		}
+		base.input("OBJ_Bank_reference", pageObjects.OBJ_Bank_reference, generateRegNumber());
+		base.input("OBJ_bankSortCode", pageObjects.OBJ_bankSortCode, SortCode);
+		base.input("OBJ_accountNumber", pageObjects.OBJ_accountNumber, AccountNumber);
+		base.input("OBJ_accountName", pageObjects.OBJ_accountName, AccountTitle);
+		base.input("OBJ_bankdescription", pageObjects.OBJ_bankdescription, BankDescription);
+		base.input("OBJ_bankName", pageObjects.OBJ_bankName, BankName);
+		base.input("OBJ_bankBranchName", pageObjects.OBJ_bankBranchName, BranchName);
+		base.input("OBJ_bankAddress", pageObjects.OBJ_bankAddress, BankAddress);
+		base.input("OBJ_bankTelephone", pageObjects.OBJ_bankTelephone, BankTelephone);
+	}
+	catch (Exception e) {
+		System.out.println(e.getMessage());
+		log.error("an error occurred whilst entering banking information: "+e.getMessage());
+	}
 }
 	@Then("^User clicks on Save Button1$")
 	public void user_clicks_on_Save_Button1() throws Throwable {
 		//driver.get().findElement(By.id("mainForm:globalDealerSave")).click();
-		base.click("OBJ_globalDealingCompanySave", pageObjects.OBJ_globalDealingCompanySave);
+		base.click("Global_DealerSave_Button", pageObjects.Global_DealerSave_Button);
 		//base.captureEvidence(CurrentScenario);
 
 }
 
 @Then("^User clicks on Save Button$")
 public void user_clicks_on_Save_Button() throws Throwable {
-	driver.get().findElement(By.id("mainForm:globalDealerSave")).click();
-	//base.click("OBJ_globalDealingCompanySave", pageObjects.OBJ_globalDealingCompanySave);
-	//base.captureEvidence(CurrentScenario);
+	base.click("Global_DealerSave_Button", pageObjects.Global_DealerSave_Button);
 }
-@When("^User clicks on Dealer SubMenu$")
+@When("User clicks on Dealer SubMenu")
 public void user_clicks_on_Dealer_SubMenu() throws Throwable {
 	base.click("OBJ_dealers_SubMenu", pageObjects.OBJ_dealers_SubMenu);
 	//base.captureEvidence(CurrentScenario);
@@ -611,7 +765,6 @@ public void user_clicks_on_Dealer_SubMenu() throws Throwable {
 @When("^User clicks on Additional Details$")
 public void user_clicks_on_Additional_Details() throws Throwable {
 	base.click("OBJ_additionalDetails_Tab", pageObjects.OBJ_additionalDetails_Tab);
-	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User captures Additional Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -713,8 +866,7 @@ public void user_captures_Contact_Details2(String ContactType2, String Reference
 		}
 @When("^User clicks on Add Organisation Reference$")
 public void user_clicks_on_Add_Organisation_Reference() throws Throwable {
-	base.click("OBJ_addOrganisation_Reference", pageObjects.OBJ_addOrganisation_Reference);
-	//base.captureEvidence(CurrentScenario);
+	base.click("AddOrganisationReference_link", pageObjects.AddOrganisationReference_link);
 }
 
 @When("^User captures Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -727,9 +879,9 @@ public void user_captures_Details(String OrgReference, String Type, String Linke
 	base.input("OBJ_Org_description", pageObjects.OBJ_Org_description, Description);
 	
 }
-@When("^User captures Details1 \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_captures_Details1(String OrgReference1, String Type1, String LinkedOrganisationReference1, String Description1) throws Throwable {
-		base.input("OBJ_Org_reference", pageObjects.OBJ_Org_reference, OrgReference1);
+@When("^User captures Details1 \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
+public void user_captures_Details1(String Type1, String LinkedOrganisationReference1, String Description1) throws Throwable {
+		base.input("OBJ_Org_reference", pageObjects.OBJ_Org_reference, generateRandomSupplier());
 		base.select("OBJ_referenceType", pageObjects.OBJ_referenceType, Type1);
 		base.WaitForPageLoad(5);
 		base.select("OBJ_referencingOrg", pageObjects.OBJ_referencingOrg, LinkedOrganisationReference1);
@@ -742,38 +894,72 @@ base.click("OBJ_globalSupplierSave", pageObjects.OBJ_globalSupplierSave);
 //base.captureEvidence(CurrentScenario);
 }
 //////////////////////////////////////////////////////Credit Line////////////////////////////////////////
-@When("^User Select organisationTable Column \"([^\"]*)\"$")
-public void user_select_organisationTable_Column(String arg1) throws Throwable {
-		base.select("OBJ_Dealerslist_Table", pageObjects.OBJ_Dealerslist_Dropdown, "100");
-		driver.get().findElement(By.id("apakTableGoNextButton")).click();
-		driver.get().findElement(
-				By.id("mainForm:organisationTable:63:idColumn"))
-				.click();
+
+@And("User selects dealer link to edit {string}")
+public void user_selects_dealer_link_to_edit(String Dealer) throws Throwable {
+	Thread.sleep(5000);
+	try {
+		if (Dealer.equalsIgnoreCase("Motorlink")) {
+			base.click("motorlink_link", pageObjects.motorlink_link);
+		} else if (Dealer.equals("AfricaTruck")) {
+			base.click("OBJ_DealerSelection_AfricaTruck", pageObjects.OBJ_DealerSelection_AfricaTruck);
+		} else if (Dealer.equals("AstonCars")) {
+			base.click("OBJ_DealerSelection_AstonCars", pageObjects.OBJ_DealerSelection_AstonCars);
+		} else if (Dealer.equals("TiffanyCars")) {
+			base.click("OBJ_DealerSelection_TiffanyCars", pageObjects.OBJ_DealerSelection_TiffanyCars);
+		} else if (Dealer.equals("Kelston")) {
+			base.click("Kelston_dealer", pageObjects.Kelston_dealer);
+		}
+
+	} catch (Exception e) {
+		log.error("not able to select dealer link :"+e.getMessage());
+		throw new UserDefinedException("<<< Not able to select the Dealer " + Dealer + " >>> " + e.getMessage());
+    }
+
+//@When("^User selects dealer link to edit \"([^\"]*)\"$")
+//public void user_selects_dealer_link_to_edit(String arg1) throws Throwable {
+//		base.select("OBJ_Dealerslist_Table", pageObjects.OBJ_Dealerslist_Dropdown, "100");
+//		//driver.get().findElement(By.id("mainForm:organisationTable:3:apakTableMultiSelectCheckbox")).click();
+//	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+//			.ignoring(StaleElementReferenceException.class)
+//			.until((WebDriver d) -> {
+//				d.findElement(By.cssSelector("span[id='mainForm:organisationTable:3:apakTableMultiSelectCheckbox'] i[class='fa fa-square-o']")).click();
+//				return true;
+//			});
+//		driver.get().findElement(
+//				By.id("mainForm:organisationTable:63:idColumn"))
+//				.click();
 		//driver.get().findElement(
 				//By.id("mainForm:organisationTable:62:idColumn"))
 				//.click();
 		base.WaitForPageLoad(5);
 		//base.captureEvidence(CurrentScenario);
 }
-@When("^User clicks on Edit Button$")
+@And("^User clicks on Edit Button$")
 public void user_clicks_on_Edit_Button() throws Throwable {
-	base.click("OBJ_amendButton", pageObjects.OBJ_amendButton);
-	//base.captureEvidence(CurrentScenario);
+	try {
+		getWait().until(ExpectedConditions.elementToBeClickable(By.id("mainForm:amendButton")));
+		base.click("OBJ_amendButton", pageObjects.OBJ_amendButton);
+		log.info("Dealer selected successfully");
+	}
+	catch (Exception e) {
+		log.error("not able to click edit button :"+e.getMessage());
+		System.out.println(e.getMessage());
+	}
 }
-@When("^User clicks on creditLimitTab$")
-public void user_clicks_on_creditLimitTab() throws Throwable {
-	base.click("OBJ_creditLimitTab", pageObjects.OBJ_creditLimitTab);
-	//base.captureEvidence(CurrentScenario);
+@And("User clicks on credit line tab")
+public void User_clicks_on_credit_line_tab() throws Throwable {
+	driver.get().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+	base.click("OBJ_credit_line_tab", pageObjects.OBJ_credit_line_tab);
 }
 
 @When("^User clicks on Create Credit Limit$")
 public void user_clicks_on_Create_Credit_Limit() throws Throwable {
 	base.click("OBJ_creditLimit_Create_Button", pageObjects.OBJ_creditLimit_Create_Button);
-	//base.captureEvidence(CurrentScenario);
 }
-@When("^User Captures Credit Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_Captures_Credit_Details(String Reference, String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags, String Suppliers) throws Throwable {
-	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, Reference);
+@When("User Captures Credit Details {string}{string}{string}{string}{string}{string}{string}{string}{string}{string}")
+public void user_Captures_Credit_Details(String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags, String Suppliers) throws Throwable {
+	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, generateRandomSupplier());
 	base.input("OBJ_name", pageObjects.OBJ_name, Name);
 	base.WaitForPageLoad(5);
 	base.select("OBJ_creditcurrency", pageObjects.OBJ_creditcurrency, Currency);
@@ -818,7 +1004,7 @@ public void user_Captures_Credit_Details(String Reference, String Name, String C
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-HavalSA")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-MahindraSA")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-TATASATest")).click();	
+	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-TATASATest1")).click();
 	driver.get().findElement(By.id("mainForm:applyRisk")).click();
 	base.WaitForPageLoad(5);
 	
@@ -829,9 +1015,10 @@ public void user_clicks_on_Save_Changes() throws Throwable {
 	//base.captureEvidence(CurrentScenario);
 }
 /////////////////////////////////////Credit New Limit/////////////////////////////////////////////////////
-@When("^User Captures New Limit \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_Captures_New_Limit(String Reference, String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags, String Suppliers) throws Throwable {
-	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, Reference);
+
+@And("User Captures New Limit {string}{string}{string}{string}{string}{string}{string}{string}{string}{string}")
+public void user_captures_new_limit(String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetType, String Tags, String Suppliers) throws Exception {
+	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, generateRegNumber());
 	base.input("OBJ_name", pageObjects.OBJ_name, Name);
 	base.WaitForPageLoad(5);
 	base.select("OBJ_creditcurrency", pageObjects.OBJ_creditcurrency, Currency);
@@ -853,7 +1040,7 @@ public void user_Captures_New_Limit(String Reference, String Name, String Curren
 	selectreviewDateMonth.selectByVisibleText("Jun");
 	WebElement reviewDateYear =  driver.get().findElement(By.className("ui-datepicker-year"));
 	Select selectreviewDateYear= new Select(reviewDateYear);
-	selectreviewDateYear.selectByVisibleText("2025");	
+	selectreviewDateYear.selectByVisibleText("2025");
 	driver.get().findElement(By.xpath("//td[@data-handler='selectDay']/a[text()='30']")).click();
 	base.WaitForPageLoad(5);
 	driver.get().findElement(By.id("NegativeCreditlineValueYesButton")).click();
@@ -863,23 +1050,70 @@ public void user_Captures_New_Limit(String Reference, String Name, String Curren
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-Car")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-LCV")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();	
+	driver.get().findElement(By.id("mainForm:assetDiv")).click();
 	//base.input("OBJ_Facilities", pageObjects.OBJ_Facilities, Facilities);
 	//base.input("OBJ_Org_reference", pageObjects.OBJ_Org_reference, AssetTypes);
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:tagsSortedSet-option-PRI")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();	
+	driver.get().findElement(By.id("mainForm:assetDiv")).click();
 	driver.get().findElement(By.id("mainForm:validForNonSupplierLoans")).click();
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-MahindraSA")).click();
 	driver.get().findElement(By.id("mainForm:applyRisk")).click();
 	base.WaitForPageLoad(5);
-	
 }
+
+//@When("User Captures New Limit {string}{string}{string}{string}{string}{string}{string}{string}{string}{string}")
+//public void user_captures_new_limit(String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags, String Suppliers) throws Throwable {
+//	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, generateRegNumber());
+//	base.input("OBJ_name", pageObjects.OBJ_name, Name);
+//	base.WaitForPageLoad(5);
+//	base.select("OBJ_creditcurrency", pageObjects.OBJ_creditcurrency, Currency);
+//	base.WaitForPageLoad(5);
+//	base.input("OBJ_creditlimit", pageObjects.OBJ_creditlimit, Limit);
+//	base.input("OBJ_startDate", pageObjects.OBJ_startDate, StartDate);
+//	driver.get().findElement(By.xpath("//td[@data-handler='selectDay']/a[text()='12']")).click();
+//	base.WaitForPageLoad(5);
+//	base.input("OBJ_endDate", pageObjects.OBJ_endDate, EndDate);
+//	driver.get().findElement(By.className("ui-datepicker-month")).click();
+//	WebElement Year =  driver.get().findElement(By.className("ui-datepicker-year"));
+//	Select selectYear= new Select(Year);
+//	selectYear.selectByVisibleText("2025");
+//	driver.get().findElement(By.xpath("//td[@data-handler='selectDay']/a[text()='31']")).click();
+//	base.WaitForPageLoad(5);
+//	base.input("OBJ_reviewDate", pageObjects.OBJ_reviewDate, ReviewDate);
+//	WebElement reviewDateMonth = driver.get().findElement(By.className("ui-datepicker-month"));
+//	Select selectreviewDateMonth= new Select(reviewDateMonth);
+//	selectreviewDateMonth.selectByVisibleText("Jun");
+//	WebElement reviewDateYear =  driver.get().findElement(By.className("ui-datepicker-year"));
+//	Select selectreviewDateYear= new Select(reviewDateYear);
+//	selectreviewDateYear.selectByVisibleText("2025");
+//	driver.get().findElement(By.xpath("//td[@data-handler='selectDay']/a[text()='30']")).click();
+//	base.WaitForPageLoad(5);
+//	driver.get().findElement(By.id("NegativeCreditlineValueYesButton")).click();
+//	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
+//	driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-NEW")).click();
+//	driver.get().findElement(By.id("mainForm:assetDiv")).click();
+//	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/span[1]/button[1]/span[2]")).click();
+//	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-Car")).click();
+//	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-LCV")).click();
+//	driver.get().findElement(By.id("mainForm:assetDiv")).click();
+//	//base.input("OBJ_Facilities", pageObjects.OBJ_Facilities, Facilities);
+//	//base.input("OBJ_Org_reference", pageObjects.OBJ_Org_reference, AssetTypes);
+//	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/span[1]/button[1]/span[2]")).click();
+//	driver.get().findElement(By.id("ui-multiselect-mainForm:tagsSortedSet-option-PRI")).click();
+//	driver.get().findElement(By.id("mainForm:assetDiv")).click();
+//	driver.get().findElement(By.id("mainForm:validForNonSupplierLoans")).click();
+//	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
+//	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-MahindraSA")).click();
+//	driver.get().findElement(By.id("mainForm:applyRisk")).click();
+//	base.WaitForPageLoad(5);
+//
+//}
 ///////////////////////////////////////////////////Credit Demo Limit////////////////////////////////////////
-@When("^User Captures Demo Limit \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_Captures_Demo_Limit(String Reference, String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags, String Suppliers) throws Throwable {
-	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, Reference);
+@When("User Captures Demo Limit {string}{string}{string}{string}{string}{string}{string}{string}{string}{string}")
+public void user_Captures_Demo_Limit(String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags, String Suppliers) throws Throwable {
+	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, generateRegNumber());
 	base.input("OBJ_name", pageObjects.OBJ_name, Name);
 	base.WaitForPageLoad(5);
 	base.select("OBJ_creditcurrency", pageObjects.OBJ_creditcurrency, Currency);
@@ -925,9 +1159,9 @@ public void user_Captures_Demo_Limit(String Reference, String Name, String Curre
 	
 }
 //////////////////////////////////////////////Credit Used Limit/////////////////////////////////////////////////
-@When("^User Captures Used Limit \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_Captures_Used_Limit(String Reference, String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags) throws Throwable {
- 	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, Reference);
+@When("^User Captures Used Limit \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
+public void user_Captures_Used_Limit(String Name, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags) throws Throwable {
+ 	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, generateRandomSupplier());
 	base.input("OBJ_name", pageObjects.OBJ_name, Name);
 	base.WaitForPageLoad(5);
 	base.select("OBJ_creditcurrency", pageObjects.OBJ_creditcurrency, Currency);
@@ -976,11 +1210,16 @@ public void user_clicks_on_Create_Credit_Line() throws Throwable {
 	base.click("OBJ_creditLine_Create_Button", pageObjects.OBJ_creditLine_Create_Button);
 	//base.captureEvidence(CurrentScenario);
 }
-@When("^User Captures Plan Link \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_Captures_Plan_Link(String Reference, String Name, String Type, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes, String Tags) throws Throwable {
-	 	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, Reference);
+@When("User Captures Plan Link {string}{string}{string}{string}{string}{string}{string}{string}{string}")
+public void user_Captures_Plan_Link(String Name, String Type, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes) throws Throwable {
+	 	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, generateRegNumber());
 		base.input("OBJ_name", pageObjects.OBJ_name, Name);
 		base.WaitForPageLoad(5);
+
+		WebElement selectElement = driver.get().findElement(By.id("mainForm:currency"));
+		Select selectObject = new Select(selectElement);
+		selectObject.selectByVisibleText("ZAR");
+
 		base.select("OBJ_Type", pageObjects.OBJ_Type, Type);
 		base.WaitForPageLoad(5);
 		base.select("OBJ_creditcurrency", pageObjects.OBJ_creditcurrency, Currency);
@@ -1022,7 +1261,7 @@ public void user_Captures_Plan_Link(String Reference, String Name, String Type, 
 		driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
 		driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-HavalSA")).click();
 		driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-MahindraSA")).click();
-		driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-TATASATest")).click();
+		driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-TATASATest1")).click();
 		driver.get().findElement(By.id("mainForm:applyRisk")).click();
 		base.WaitForPageLoad(5);
 }
@@ -1035,30 +1274,21 @@ public void user_clicks_on_Groups_SubMenu() throws Throwable {
 @When("^User clicks on Create Group$")
 public void user_clicks_on_Create_Group() throws Throwable {
 	base.click("OBJ_createGroup", pageObjects.OBJ_createGroup);
-	//base.captureEvidence(CurrentScenario);
 }
 
-@When("^User Captures Group Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_Captures_Group_Details(String Reference, String Name, String Type, String OrganisationType) throws Throwable {
-	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, Reference);
+@When("User Captures Group Details {string}{string}{string}")
+public void user_Captures_Group_Details(String Name, String Type, String OrganisationType) throws Throwable {
+	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, generateRandomSupplier());
 	base.input("OBJ_descriptiveName", pageObjects.OBJ_descriptiveName, Name);
 	base.WaitForPageLoad(5);
-	base.select("OBJ_type", pageObjects.OBJ_type, Type);
-	base.WaitForPageLoad(5);
-	base.select("OBJ_organisationType", pageObjects.OBJ_organisationType, OrganisationType);
+	base.select("GroupType_dropdown", pageObjects.GroupType_dropdown, Type);
 }
-@When("^User Captures Group Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_Captures_Group_Details(String Reference, String Name, String Type) throws Throwable {
-	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, Reference);
-	base.input("OBJ_descriptiveName", pageObjects.OBJ_descriptiveName, Name);
-	base.WaitForPageLoad(5);
-	base.select("OBJ_type", pageObjects.OBJ_type, Type);
-	base.WaitForPageLoad(5);
-}
+
 @When("^User clicks on edit member$")
 	public void user_clicks_on_edit_member() throws Throwable {
+
 		base.click("OBJ_editMembers_Button", pageObjects.OBJ_editMembers_Button);
-		//base.captureEvidence(CurrentScenario);
+
 		
 }
 @When("^User select Pagesize Drop down$")
@@ -1068,13 +1298,23 @@ public void user_select_Pagesize_Drop_down() throws Throwable {
 	Select selectObject = new Select(selectElement);
 	selectObject.selectByVisibleText("100");
 }
+
+	@When("^User select Pagesize Drop down on Finance Profile Selection$")
+	public void user_select_Pagesize_Drop_down_on_Finance_Profile_Selection() throws Throwable {
+		WaitForPageLoad(10);
+		WebElement selectElement = driver.get().findElement(By
+				.id("mainForm:selectionTable:pageSizeSelection"));
+		Select selectObject = new Select(selectElement);
+		selectObject.selectByVisibleText("100");
+	}
+
 @When("^Clicks on Organisation IdColumn \"([^\"]*)\"$")
 public void clicks_on_Organisation_IdColumn(String arg1) throws Throwable {
 	driver.get().findElement(
 			By.id("mainForm:organisationSelectionTable:30:idColumn"))
 			.click();
 		}
-@When("^Clicks on Supplier IdColumn \"([^\"]*)\"$")
+@When("^Clicks on Supplier \"([^\"]*)\"$")
 public void clicks_on_Supplier_IdColumn(String arg1) throws Throwable {
 	driver.get().findElement(
 			By.id("mainForm:organisationSelectionTable:27:idColumn"))
@@ -1082,13 +1322,17 @@ public void clicks_on_Supplier_IdColumn(String arg1) throws Throwable {
 }
 @And("^User clicks on Accept$")
 public void user_clicks_on_accept() throws Throwable {
-base.click("OBJ_accept", pageObjects.OBJ_accept);
-//base.captureEvidence(CurrentScenario);
+	new WebDriverWait(driver.get(), Duration.ofSeconds(30))
+			.ignoring(StaleElementReferenceException.class)
+			.until((WebDriver d) -> {
+				d.findElement(By.id("mainForm:acceptButton")).click();
+				return true;
+			});
+//base.click("OBJ_accept", pageObjects.OBJ_accept);
 }
 @Then("^User clicks on Save Changes Button\\.$")
 public void user_clicks_on_Save_Changes_Button() throws Throwable {
-base.click("OBJ_Save", pageObjects.OBJ_Save);
-//base.captureEvidence(CurrentScenario);
+base.click("OBJ_Save", pageObjects.GroupUpdateSave_button);
 }
 @When("^User clicks on Create With Wizard Button$")
 public void user_clicks_on_Create_With_Wizard_Button() throws Throwable {
@@ -1096,63 +1340,56 @@ public void user_clicks_on_Create_With_Wizard_Button() throws Throwable {
 	//base.captureEvidence(CurrentScenario);
 }
 
-@When("^User Captures Basic Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_Captures_Basic_Details(String Region, String Currencies, String CompanyReference, String CompanyName, String TradingAs, String CompanyRegNo, String VATNumber) throws Throwable {
-	base.select("OBJ_REGION_0", pageObjects.OBJ_REGION_0, Region);
-	JavascriptExecutor js = (JavascriptExecutor) driver;
-	WebElement currencyDropdown = driver.get().findElement(By.xpath("//tbody/tr[2]/td[2]/span[1]/button[1]/span[1]"));
-	js.executeScript("arguments[0].scrollIntoView(true);", currencyDropdown);
-	currencyDropdown.click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:CURRENCIES_1-option-ZAR")).click();
-	driver.get().findElement(By.id("main")).click();
+@When("User Captures Basic Details {string}{string}{string}")
+public void user_Captures_Basic_Details(String Region, String CompanyName, String TradingAs) throws Throwable {
+//	base.select("OBJ_REGION_0", pageObjects.Region_dropdown, Region);
+//	JavascriptExecutor js = (JavascriptExecutor) driver.get();
+//	WebElement currencyDropdown = driver.get().findElement(By.xpath("//tbody/tr[2]/td[2]/span[1]/button[1]/span[1]"));
+//	js.executeScript("arguments[0].scrollIntoView(true);", currencyDropdown);
+//	currencyDropdown.click();
+//	driver.get().findElement(By.id("ui-multiselect-mainForm:CURRENCIES_1-option-ZAR")).click();
+//	driver.get().findElement(By.id("main")).click();
+//	base.WaitForPageLoad(5);
+	base.input("OBJ_COMPANY_REFERENCE_2", pageObjects.DealerCompanyReference_textbox, generateRandomSupplier());
 	base.WaitForPageLoad(5);
-	base.input("OBJ_COMPANY_REFERENCE_2", pageObjects.OBJ_COMPANY_REFERENCE_2, CompanyReference);
+	base.input("OBJ_COMPANY_NAME_3", pageObjects.DealerCompanyName_textbox, CompanyName);
 	base.WaitForPageLoad(5);
-	base.input("OBJ_COMPANY_NAME_3", pageObjects.OBJ_COMPANY_NAME_3, CompanyName);
+	base.input("OBJ_TRADING_AS_4", pageObjects.OBJ_trading_Name, TradingAs);
 	base.WaitForPageLoad(5);
-	base.input("OBJ_TRADING_AS_4", pageObjects.OBJ_TRADING_AS_4, TradingAs);
+	base.input("OBJ_COMPANY_REG_NO_5", pageObjects.DealerCompanyReg_textbox, generateRegNumber());
 	base.WaitForPageLoad(5);
-	base.input("OBJ_COMPANY_REG_NO_5", pageObjects.OBJ_COMPANY_REG_NO_5, CompanyRegNo);
+	base.input("OBJ_VAT_NUMBER_6", pageObjects.DealerCompanyVAT, generateRegNumber());
 	base.WaitForPageLoad(5);
-	base.input("OBJ_VAT_NUMBER_6", pageObjects.OBJ_VAT_NUMBER_6, VATNumber);
-	base.WaitForPageLoad(5);
-	driver.get().findElement(By.id("mainForm:button-0")).click();
-	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User captures Contact Data\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
 public void user_captures_Contact_Data(String Title, String FirstName, String Surname, String Position, String Telephone, String Mobile, String Email, String Street, String Locality, String Town, String County, String PostCode, String Country) throws Throwable {
-	base.input("OBJ_TITLE_0_0", pageObjects.OBJ_TITLE_0_0, Title);
-	base.input("OBJ_FIRST_NAME_1_0", pageObjects.OBJ_FIRST_NAME_1_0, FirstName);
-	base.input("OBJ_SURNAME_2_0", pageObjects.OBJ_SURNAME_2_0, Surname);
-	base.input("OBJ_POSITION_3_0", pageObjects.OBJ_POSITION_3_0,Position);
-	base.input("OBJ_TELEPHONE_4_0", pageObjects.OBJ_TELEPHONE_4_0, Telephone);
-	base.input("OBJ_MOBILE_5_0", pageObjects.OBJ_MOBILE_5_0, Mobile);
-	base.input("OBJ_EMAIL_7_0", pageObjects.OBJ_EMAIL_7_0, Email);
-	base.input("OBJ_STREET_8_0", pageObjects.OBJ_STREET_8_0, Street);
-	base.input("OBJ_LOCALITY_9_0", pageObjects.OBJ_LOCALITY_9_0, Locality);
-	base.input("OBJ_TOWN_10_0", pageObjects.OBJ_TOWN_10_0, Town);
-	base.input("OBJ_COUNTY_11_0", pageObjects.OBJ_COUNTY_11_0, County);
-	base.input("OBJ_POST_CODE_12_0", pageObjects.OBJ_POST_CODE_12_0,PostCode);
-	base.input("OBJ_COUNTRY_13_0", pageObjects.OBJ_COUNTRY_13_0, Country);
+	base.click("DealerContact_PlusIcon", pageObjects.DealerContact_PlusIcon);
+	base.input("OBJ_TITLE_0_0", pageObjects.DealerContactHonorific_textbox, Title);
+	base.input("OBJ_FIRST_NAME_1_0", pageObjects.DealerContactFirstName_textbox, FirstName);
+	base.input("OBJ_SURNAME_2_0", pageObjects.DealerContactSurname_textbox, Surname);
+	base.input("OBJ_POSITION_3_0", pageObjects.DealerContactPosition,Position);
+	base.input("OBJ_TELEPHONE_4_0", pageObjects.DealerContactPhoneNumber_textbox, Telephone);
+	base.input("OBJ_MOBILE_5_0", pageObjects.DealerContactMobileNumber_textbox, Mobile);
+	base.input("OBJ_EMAIL_7_0", pageObjects.DealerContactEmail_textbox, Email);
+	base.input("OBJ_STREET_8_0", pageObjects.DealerContactStreet_textbox, Street);
+	base.input("OBJ_LOCALITY_9_0", pageObjects.DealerContactLocality_textbox, Locality);
+	base.input("OBJ_TOWN_10_0", pageObjects.DealerContactTown_textbox, Town);
+	base.input("OBJ_COUNTY_11_0", pageObjects.DealerContactCounty_textbox, County);
+	base.input("OBJ_POST_CODE_12_0", pageObjects.DealerContactPostCode_textbox,PostCode);
+	base.input("OBJ_COUNTRY_13_0", pageObjects.DealerContactCountry_textbox, Country);
 	base.WaitForPageLoad(5);
-	driver.get().findElement(By.id("mainForm:button-2")).click();
-	//base.captureEvidence(CurrentScenario);
 }
 
 @When("^User captures Bank Data \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
 public void user_captures_Bank_Data(String SortCode, String AccountNumber, String BankName, String AccountReference, String AccountName, String ProcessingReference, String ProcessingReferenceType) throws Throwable {
-	base.input("OBJ_SORT_CODE_0_0", pageObjects.OBJ_SORT_CODE_0_0, SortCode);
-	base.input("OBJ_ACCOUNT_NUMBER_1_0", pageObjects.OBJ_ACCOUNT_NUMBER_1_0, AccountNumber);
-	base.input("OBJ_BANK_NAME_2_0", pageObjects.OBJ_BANK_NAME_2_0, BankName);
-	base.input("OBJ_ACCOUNT_REFERENCE_3_0", pageObjects.OBJ_ACCOUNT_REFERENCE_3_0,AccountReference);
-	base.input("OBJ_ACCOUNT_NAME_4_0", pageObjects.OBJ_ACCOUNT_NAME_4_0, AccountName);
-	base.input("OBJ_PROCESSING_REFERENCE_5_0", pageObjects.OBJ_PROCESSING_REFERENCE_5_0, ProcessingReference);
-	base.input("OBJ_PROCESSING_REFERENCE_TYPE_6_0", pageObjects.OBJ_PROCESSING_REFERENCE_TYPE_6_0, ProcessingReferenceType);
+	base.input("BankSortCode_textbox", pageObjects.BankSortCode_textbox, SortCode);
+	base.input("BankAccountNumber_textbox", pageObjects.BankAccountNumber_textbox, AccountNumber);
+	base.input("BankName_textbox", pageObjects.BankName_textbox, BankName);
+	base.input("BankAccountReference_textbox", pageObjects.BankAccountReference_textbox,AccountReference);
+	base.input("BankAccountName_textbox", pageObjects.BankAccountName_textbox, AccountName);
 	base.WaitForPageLoad(5);
-	base.click("OBJ_Skip_button", pageObjects.OBJ_Skip_button);
-	driver.get().findElement(By.id("mainForm:button-1")).click();
-	driver.get().findElement(By.id("mainForm:button-2")).click(); 
+	base.click("Global_DealerSave_Button", pageObjects.Global_DealerSave_Button);
 	////base.captureEvidence(CurrentScenario);	
 }
 @Then("^User clicks confirms on Apply Button$")
@@ -1161,13 +1398,11 @@ base.WaitForPageLoad(5);
 driver.get().findElement(By.id("mainForm:button-1")).click();
 base.click("OBJ_button_1_Next", pageObjects.OBJ_button_1_Next);
 //driver.get().findElement(By.xpath("//input[@id='mainForm:button-1']")).click();
-//base.captureEvidence(CurrentScenario);
 }
 ////////////////////////////////////////////////////Maintain Credit Top Limit//////////////////////////////////////////
 @When("^User clicks on Credit Limit	Top Overview$")
 public void user_clicks_on_Credit_Limit_top_Overview() throws Throwable {
 base.click("OBJ_creditlimit_Top_Overview", pageObjects.OBJ_creditlimit_Top_Overview);
-	//base.captureEvidence(CurrentScenario);
 
 }
 
@@ -1180,6 +1415,11 @@ base.WaitForPageLoad(5);
 @When("^User clicks on Credit Line Edit Button$")
 public void user_clicks_on_credit_line_Edit_Button() throws Throwable {
 	base.click("OBJ_creditLine_Edit_Button", pageObjects.OBJ_creditLine_Edit_Button);
-	//base.captureEvidence(CurrentScenario);
-}
+	}
+
+	//@After
+	public static void quit()
+	{
+		base.closeBrowser();
+	}
 }

@@ -16,9 +16,9 @@ Feature: To make a Payout to Supplier after successful Loan creation
 	And User selects DebitCredit <DebitCredit>
 		# Debit, Credit
 	And User captures CashPosting <CashPosting>
-	And User captures GlobalSearch "<GlobalSearch>"
+	And User captures Demo Asset GlobalSearch
     Then User posts the Transaction
   
-    Examples: 
-      | Schema | UserID| Password | PaymentOrgType | DebitCredit | CashPosting | GlobalSearch     | Organisation |
-      | SBSA   | Lufuno| P@ssw0rd | Supplier       | Credit      | 11000       | QACDE4V659LOAN64A| MahindraSA      |
+    Examples:
+      | Schema | UserID | Password | PaymentOrgType | DebitCredit | CashPosting |  | Organisation |
+      | SBSA   | Lufuno | P@ssw0rd | Supplier       | Credit      | 11000       |  | MahindraSA   |

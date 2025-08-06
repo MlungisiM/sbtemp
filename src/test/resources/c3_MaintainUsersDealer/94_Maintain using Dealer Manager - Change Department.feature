@@ -11,5 +11,5 @@ Feature: Maintain Users using Dealer Manager
 	
   
     Examples:
-      | SelectedUser | Maintain | Department    |
-      | Aubrey       | Edit     | DealerManager |
+      | SelectedUser | Maintain | Department     |
+      | Aubrey       | Edit     | Dealer Manager |

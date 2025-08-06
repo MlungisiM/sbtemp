@@ -18,7 +18,7 @@ Feature: On board Supplier Create and Co-authorize
    	And User clicks on Add Organisation Reference
    	And User captures Details "<OrgReference>""<Type>""<LinkedOrganisationReference>""<Description>"
    	And User clicks on Add Organisation Reference
-   	And User captures Details1 "<OrgReference1>""<Type1>""<LinkedOrganisationReference1>""<Description1>"
+   	And User captures Details1 "<Type1>""<LinkedOrganisationReference1>""<Description1>"
    	#And User captures General Settings "<TaxRateJurisdiction>""<BaseRateJurisdiction>"
    	And User clicks on Bank Account Tab
    	And User clicks on Add Bank Account
@@ -26,45 +26,42 @@ Feature: On board Supplier Create and Co-authorize
 	Then User clicks on Global Supplier Save  Button
 	
   
-Examples: 
-|Schema|UserID |Password|Reference ID|VAT Number|Branding|Invoice Language|Company Name|Trading As|Company Reg No|Region|ContactType2|Reference2|Title2|First Name2|Surname2|Position2|Telephone2|Mobile2|Email2|preferedMethodOfContact2|LocationReference|LocationName|Street|Locality|Town|Postcode|Country|OrgReference|Type|LinkedOrganisationReference|Description|OrgReference1|Type1|LinkedOrganisationReference1|Description1|BankAccountType|BankReference|SortCode|AccountNumber|AccountTitle|BankDescription|BankName|BranchName|BankAddress|BankTelephone|  
-|SBSA  |Lufuno|P@ssw0rd|OnboardSupplierA002 |42001590918B|-|English|OnboardSupplierA02|OnboardSupplierA02|1994/003426/07B1|ZA|Main|ONBOARDMainA03|Mr|Patrick	|Maboe|Manager|0114431222|0822190301|Patl@gmail.com|Email|OnboardLocationA002 |Riverside Place|100 Main Road|Sandton|Johannesburg|2090|SA|A222200002|Organisation|SBSA|SBG BPID|A333300001B|Organisation|SBSA|VAF Supplier CodeA03|Normal|OnboardAPrime03|051001|499999998|Supplier01B Prime1|SBSA WholesaleFTest|StandardBankT|Eastgate|Shop5 EastgateMall|0860777222|   
+Examples:
+  | Schema | UserID | Password | Reference ID        | VAT Number   | Branding | Invoice Language | Company Name       | Trading As         | Company Reg No   | Region | ContactType2 | Reference2     | Title2 | First Name2 | Surname2 | Position2 | Telephone2 | Mobile2    | Email2         | preferedMethodOfContact2 | LocationReference   | LocationName    | Street        | Locality | Town         | Postcode | Country | OrgReference | Type         | LinkedOrganisationReference | Description |  | Type1        | LinkedOrganisationReference1 | Description1         | BankAccountType | BankReference   | SortCode | AccountNumber | AccountTitle       | BankDescription     | BankName      | BranchName | BankAddress        | BankTelephone |
+  | SBSA   | Lufuno | P@ssw0rd | OnboardSupplierA002 | 42001590918B | -        | English          | OnboardSupplierA02 | OnboardSupplierA02 | 1994/003426/07B1 | ZA     | Main         | ONBOARDMainA03 | Mr     | Patrick     | Maboe    | Manager   | 0114431222 | 0822190301 | Patl@gmail.com | Email                    | OnboardLocationA002 | Riverside Place | 100 Main Road | Sandton  | Johannesburg | 2090     | SA      | A222200002   | Organisation | SBSA                        | SBG BPID    |  | Organisation | SBSA                         | VAF Supplier CodeA03 | Normal          | OnboardAPrime03 | 051001   | 499999998     | Supplier01B Prime1 | SBSA WholesaleFTest | StandardBankT | Eastgate   | Shop5 EastgateMall | 0860777222    |
 
-@Assign
-Scenario Outline:Assign created supplier to approver.
-       Given User Launches WFS Application
-        And User captures Login credentials "<UserID>" "<Password>"
-	And User logged onto WFS
-        And User navigates to Work Menu
+
+    #user journey is the issue, there is no edit
+  @Assign
+  Scenario Outline:Assign created supplier to approver.
+       Given User captures Login credentials "<UserID>" "<Password>"
+	   And User logged onto WFS
+       And User navigates to Work Menu
        And User clicks Work Admin Submenu	
-	And User Clicks on Work category table 
-	And User Clicks Edit
-	And User selects Assigned To <TesterCSManager>
-    And User Clicks Assign
-   #And User Logout from WFS Application 
-   #Then User confirms the Logout
+	   And User selects work category
+	   And User Clicks Edit
+	   And User selects assigned to <To>
+       And User Clicks Assign
 	
-	
-	
- Examples: 
-      | Schema | UserID    | Password|To	         |
-      | SBSA   | BEManagerT| P@ssw0rd|TesterCSManager|
+ Examples:
+   | Schema | UserID | Password | To                |
+   | SBSA   | Lufuno | P@ssw0rd | Tester_CS_Manager |
 
-@Approve
+
+    #user journey is the issue, there is no edit
+  @Approve
 Scenario Outline:Approve created supplier.
-   Given User Launches WFS Application
-   And User captures Login credentials "<UserID>" "<Password>"
+   Given User captures Login credentials "<UserID>" "<Password>"
    And User logged onto WFS
    And User navigates to Work Menu
    And User clicks Work Admin Submenu	
-   And User Clicks on Work category table 
+   And User selects work category
    And User Clicks Edit
-   And User selects Status "<Accepted>"
+   And User selects Status "<Status>"
    And User Clicks Change
-   And User Logout from WFS Application 
-   Then User confirms the Logout
-   
-| Schema | UserID         |Password|Status|
-| SBSA   | TesterCSManager|P@ssw0rd|Accepted|
+
+  Examples:
+    | Schema | UserID | Password | Status   |
+    | SBSA   | Lufuno      | P@ssw0rd | Accepted |
 
 

@@ -9,4 +9,4 @@ Feature: Maintain Users using BE Support
       
     Examples: 
       | ViewUser | Maintain |
-      | A_Test   | Delete   |
+      | Entry_10   | Delete   |

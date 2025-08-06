@@ -11,10 +11,10 @@ Feature: Maintain Users using Dealer Manager
 	And User clicks on Users
 	And User searches for SelectUser <SelectedUser>
     And User clicks on Maintain <Maintain>
-	And User captures Userdetails "<Position>"
-	Then User clicks on Save	
+	And User captures Userdetails "<Position>" "<FirstName>" "<SurName>"
+	Then User clicks on Save
 	
   
     Examples:
-      | Schema | UserID | Password | SelectedUser | Maintain |  |  |  | Position      |
-      | SBSA   | Lufuno | P@ssw0rd | Aubrey       | Edit     |  |  |  | DealerManager |
+      | Schema | UserID | Password | SelectedUser | Maintain | FirstName | SurName |  | Position       |
+      | SBSA   | Lufuno | P@ssw0rd | Aubrey       | Edit     | Tony      | Stark   |  | Dealer Manager |

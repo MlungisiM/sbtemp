@@ -5,13 +5,11 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.sql.DriverManager;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.*;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
@@ -41,7 +39,6 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import com.google.common.base.Function;
-import org.testng.ITestResult;
 import utility.GlobalVariable;
 import utility.ObjectMap;
 import utility.UserDefinedException;
@@ -49,12 +46,13 @@ import static utility.GlobalVariable.AUT_MAX_WAIT;
 
 public class base {
 
+
 	protected static ThreadLocal <WebDriver>driver = new ThreadLocal<>();
-	//WebDriver webdriver;
 	public static Actions actions;
 	public String parentWindow = null;
 	public static Logger log = LogManager.getLogger(base.class);
 	public static Properties prop = null;
+
 
 	public static WebDriver getDriver() {
 		return driver.get();
@@ -64,7 +62,9 @@ public class base {
 		driver.set(webdriver);
 	}
 
-
+	public static WebDriverWait getWait() {
+		return new WebDriverWait(driver.get(), Duration.ofSeconds(AUT_MAX_WAIT));
+	}
 
 
 	public static void LaunchBrowser() throws Exception {
@@ -112,13 +112,12 @@ public class base {
 
 	}
 
+
 	//Tear down method - return driver into its initial state
 	public static void closeBrowser() {
 		try {
 			if (driver.get() != null) {
 				driver.get().quit();
-				driver.remove();
-				driver.get().close();
 				log.info("Browser closed successfully");
 			}
 		}
@@ -149,20 +148,6 @@ public class base {
 		return prop;
 	}
 
-	//take screenshot
-//	public static void captureEvidence(String screenshotName) throws Exception{
-//		TakesScreenshot screenshot = (TakesScreenshot) driver.get();
-//		File file = screenshot.getScreenshotAs(OutputType.FILE);
-//		try {
-//			FileUtils.copyFile(file, new File("./reports/" + screenshotName + ".png"));
-//			System.out.println("Screenshot captured successfully");
-//			log.info("Screenshot captured successfully");
-//		} catch (IOException e) {
-//			e.printStackTrace();
-//			e.getMessage();
-//			log.error("Screenshot NOT captured");
-//		}
-//	}
 
 	//generate the current date and time
 	public static String generateDateTimeString() {
@@ -185,6 +170,19 @@ public class base {
 			System.out.println("Could not take the screenshot");
 			log.info("Could not take the screenshot");
 		}
+	}
+
+	//generate random supplier
+	public String generateRandomSupplier() {
+		String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		StringBuilder salt = new StringBuilder();
+		Random rnd = new Random();
+		while (salt.length() < 8) { // length of the random string.
+			int index = (int) (rnd.nextFloat() * SALTCHARS.length());
+			salt.append(SALTCHARS.charAt(index));
+		}
+		return salt.toString();
+
 	}
 
 	//generate random letters and numbers which are less than 8 characters
@@ -447,17 +445,7 @@ public  void switchToChildWindow(){
 		if(JqueryExecuted==false || JavaScriptExecuted==false){
 			throw new UserDefinedException("WebPage is taking time to process. Max Wait time for element display " + MaxWaitTime);
 		}		
-	}	
-	
-
-//	public static void closeBrowser() throws UserDefinedException {
-//		try{
-//			driver.get().quit();
-//		 }catch(Exception e){
-//			 throw new UserDefinedException("<<< Unable to Close Browser  >>> " + e.getMessage());
-//         	}
-//		}
-//
+	}
 
 
 	public static void captureEvidence(Scenario result) throws Exception{

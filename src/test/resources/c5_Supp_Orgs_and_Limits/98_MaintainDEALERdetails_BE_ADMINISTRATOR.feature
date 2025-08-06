@@ -1,53 +1,52 @@
 @TS98
 Feature: Maintain Dealer details using BE Administrator
 
-  Scenario Outline: Maintain Dealer details Using BE Administrator. 
-    Given User navigates to Administration
-    When User clicks on Dealer SubMenu
+  Scenario Outline: Maintain Dealer details Using BE Administrator.
+    Given User Launches WFS Application
+    When Select the DealingCompany <Schema>
+    	#List of Schemas are SBSA, SBNA, SBSZ, SBSAIA, SBKE, SBBW
+    And User captures Login credentials "<UserID>" "<Password>"
+    Then User logged onto WFS
+    And User navigates to Administration
+    And User clicks on Dealer SubMenu
     And User clicks IdColumn"<IdColumn>"
     And User clicks Edit
     And User captures details "<VAT Number>""<Trading As>"
-    Then User clicks Save      
-    
-   
-Examples: 
-| Schema | UserID    | Password |IdColumn    |VAT Number |Trading As |
-| SBSA   |BEManagerT | P@ssw0rd |LUFOCARSTEST|4100999996B |LTTA02 Pty Ltd|
-
-@Assign
+    And User clicks dealer save
+    Then User verifies that the changes are saved
+    Examples:
+      | Schema | UserID | Password | IdColumn | VAT Number  | Trading As     |  |
+      | SBSA   | Lufuno | P@ssw0rd | Kelston  | 4100999996B | LTTA02 Pty Ltd |  |
+#user journey is the issue, assign is not displayed
+  @Assign
 Scenario Outline:Assign maintained dealer to approver.
-     Given User Launches WFS Application
-        And User captures Login credentials "<UserID>" "<Password>"
-	And User logged onto WFS
-        And User navigates to Work Menu
-       And User clicks Work Admin Submenu	
-	And User Clicks on Work category table 
-	And User Clicks Edit
-	And User selects Assigned To <TesterCSManager>
+    Given User Launches WFS Application
+    When Select the DealingCompany <Schema>
+    	#List of Schemas are SBSA, SBNA, SBSZ, SBSAIA, SBKE, SBBW
+    And User captures Login credentials "<UserID>" "<Password>"
+    Then User logged onto WFS
+    And User navigates to Work Menu
+    And User clicks Work Admin Submenu
+    And User selects work category
+    And User selects assigned to <To>
     And User Clicks Assign
-   #And User Logout from WFS Application 
-   #Then User confirms the Logout	
-	
-	
- Examples: 
-      | Schema | UserID    | Password|To	         |
-      | SBSA   | BEManagerT| P@ssw0rd|TesterCSManager|
-@Approve
+    Examples:
+      | Schema | UserID | Password | To                |  |
+      | SBSA   | Lufuno | P@ssw0rd | Tester_CS_Manager |  |
+#user journey is the issue, edit is not displayed
+  @Approve
 Scenario Outline:Approve maintained dealer.
-   Given User Launches WFS Application
-   And User captures Login credentials "<UserID>" "<Password>"
-   And User logged onto WFS
-   And User navigates to Work Menu
-   And User clicks Work Admin Submenu	
-   And User Clicks on Work category table 
-   And User Clicks Edit
-   And User selects Status "<Accepted>"
-   And User Clicks Change
-   And User Logout from WFS Application 
-   Then User confirms the Logout
-   
-| Schema | UserID         |Password|Status|
-| SBSA   | TesterCSManager|P@ssw0rd|Accepted|
+
+        Given User navigates to Work Menu
+        And User clicks Work Admin Submenu
+        And User selects work category
+        And User Clicks Edit
+        And User selects Status "<Status>"
+        And User Clicks Change
+
+Examples:
+  |  |  |  | Status   |
+  |  |  |  | Accepted |
 
 
     

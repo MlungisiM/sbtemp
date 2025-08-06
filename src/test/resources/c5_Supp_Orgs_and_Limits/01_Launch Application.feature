@@ -9,6 +9,6 @@ Feature: To Login to VAF - WFS Application
 	Then User logged onto WFS
 
   
-    Examples: 
-      | Schema | UserID     | Password |
-      | SBSA   | BEManagerT | P@ssw0rd | 
+    Examples:
+      | Schema | UserID | Password |
+      | SBSA   | Lufuno | P@ssw0rd |

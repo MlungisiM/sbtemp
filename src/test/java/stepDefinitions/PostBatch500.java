@@ -1,6 +1,6 @@
 package stepDefinitions;
 
-import Pages.pageObjects;
+import pages.pageObjects;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.By;

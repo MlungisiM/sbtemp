@@ -10,12 +10,13 @@ Feature: Create COURTESY Passenger Plan on WFS
     And User navigates to Administration1
     When User clicks on Finance Plans
 	And User clicks on Create Button
+   And User select Pagesize Drop down on Finance Profile Selection
 	And User clicks on FinancePlanSelection <FPS>
     #NEW_WHOLESALE,DEMO_WHOLESALE,LIGHT_COMMERCIAL_WHOLESALE,COURTESY_WHOLESALE
-	#And User clicks on Select
-	And User captures Reference <Reference>
+   And User clicks select
+	And User captures Reference
     And User captures description <description> 
-    And User Select Supplier Group <Supplier Group>
+    And User Select Supplier Group <SupplierGroup>
     And User Select Facility <Facility>
     #NEW,DEMO,LIGHT_COMMERCIAL,COURTESY,USED
     #And User Select Currency <Currency>
@@ -32,14 +33,15 @@ Feature: Create COURTESY Passenger Plan on WFS
     And User Selects ItemTableplans "<Business Rules>" "<Interest Item>" "<Collection Nett>""<Collection Tax>"
     And User clicks on Add Document Setting
     And User clicks Add Button
-    And User clicks on Invoice
+    #And User clicks on Invoice
     And User clicks on Apply Document changes
     And User clicks Apply
     And User clicks on add Additional Item Button
     And User clicks on additional Item Table
-   	Then User clicks on Update Button	
+   	Then User clicks on Update Button
+   Then User verifies that the changes are saved
 	
   
-    Examples: 
-|Schema|UserID|Password|FPS           |Reference|description     |SupplierGroup|Facility|Currency|term Type|Business Process Permissions        |document Production               |chargingProfile                                            |Business Rules|Interest Item|Collection Nett|Collection Tax|
-|SBSA  |Lufuno|P@ssw0rd|COURTESY_WHOLESALE|COURTESY-PTest1|COURTESYPassengerTest1|TATA_GROUP   |COURTESY    |ZAR     |Schedule |Revision 1:New & Demo Asset Permissions|Revision 2:New & Demo Asset Documents|Revision 4: Supplier Non Interest - Dealer 30 IFP 365|New & Demo Asset Business Rules|Revision 1: Standard Interest|365 Days - No Curtailments - Nett|365 Days - No Curtailments - VAT| 
+    Examples:
+     | Schema | UserID | Password | FPS                | Reference       | description            | SupplierGroup | Facility |  | term Type | Business Process Permissions            | document Production                   | chargingProfile                                       | Business Rules                  | Interest Item                 | Collection Nett                   | Collection Tax                   |
+     | SBSA   | Lufuno | P@ssw0rd | COURTESY_WHOLESALE | COURTESY-PTest1 | COURTESYPassengerTest1 | TATA_GROUP    | COURTESY |  | Schedule  | Revision 1:New & Demo Asset Permissions | Revision 2:New & Demo Asset Documents | Revision 4: Supplier Non Interest - Dealer 30 IFP 365 | New & Demo Asset Business Rules | Revision 1: Standard Interest | 365 Days - No Curtailments - Nett | 365 Days - No Curtailments - VAT |

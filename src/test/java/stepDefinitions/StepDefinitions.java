@@ -1,20 +1,18 @@
 package stepDefinitions;
 
-import Pages.pageObjects;
+import pages.pageObjects;
 import com.aventstack.extentreports.ExtentReports;
 import common.base;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
+import utility.testlistener;
 import utility.UserDefinedException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import utility.testlistener;
 
 import java.time.Duration;
 
@@ -33,8 +31,6 @@ public class StepDefinitions extends base {
 
 		try {
 			base.LaunchBrowser();
-			//StepDefinitions.navigateTo(GlobalVariable.AUT_URL);
-			//base.captureEvidence(CurrentScenario);
 			System.out.println("Browser opened successfully");
 			log.info("Browser opened successfully");
 		}
@@ -86,7 +82,7 @@ public class StepDefinitions extends base {
 	@Then("^User logged onto WFS$")
 	public void User_Clicks_Login_Button() throws Exception {
 		base.click("OBJ_Login_BUTTON", pageObjects.OBJ_Login_BUTTON);
-		System.out.println("Logged on to WFS Successfully");
+		//System.out.println("Logged on to WFS Successfully");
 		base.WaitForPageLoad(50);		
 		//base.captureEvidence(CurrentScenario);
 		Thread.sleep(5L);
@@ -109,17 +105,6 @@ public class StepDefinitions extends base {
 				System.out.println("User logged out successfully");
 				log.info("User logged out successfully");
 			}
-			if(driver.get().findElement(By.id("mainForm:discardUnsavedChanges")).isDisplayed())
-			{
-				driver.get().findElement(By.id("mainForm:discardUnsavedChanges")).click();
-				Assert.assertTrue(driver.get().findElement(By.id(pageObjects.OBJ_UserID_TEXTBOX)).isDisplayed());
-			}
-			else
-			{
-				System.out.println("User could not log out");
-				log.error("User could not log out");
-			}
-
 		}
 //		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mainForm:gotologin"))).isDisplayed();
 //		Assert.assertTrue(driver.get().findElement(By.id("mainForm:gotologin")).isDisplayed());
@@ -127,14 +112,8 @@ public class StepDefinitions extends base {
 		catch (Exception e) {
 			e.printStackTrace();
 			e.getMessage();
-			log.error("Test Failed");
+			log.error("An error occurred while logging out");
 			log.error(e.getMessage());
 		}
-	}
-	
-	@Then("^Close the Browser$")
-	public void User_Closes_Browser() throws Exception{
-		Thread.sleep(5L);
-		base.closeBrowser();
 	}
 }

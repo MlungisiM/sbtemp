@@ -9,10 +9,10 @@ Feature: To create an user DealerAdmin role using BE Admin profile
 	And Select the Department <Department>
 	And User clicks on Next
 	And User selects Organisation <Organisation>
-	And User captures Userdetails "<FirstName>" "<SurName>" "<Email>" "<Position>"
+	And User captures Userdetails "<FirstName>" "<SurName>" "<Position>"
 	Then User clicks on Save	
 	
   
     Examples:
-		|  | Department  | Organisation | FirstName | SurName | Email             | Position |
-		|  | DealerAdmin | ABSA         | Admin     | Dealer  | De.Admin@SBSA.com | DEAdmin  |
+		|  | Department  | Organisation | FirstName | SurName |  | Position |
+		|  | DealerAdmin | ABSA         | Admin     | Dealer  |  | DEAdmin  |

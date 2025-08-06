@@ -2,7 +2,7 @@ package stepDefinitions;
 
 import java.util.List;
 
-import Pages.pageObjects;
+import pages.pageObjects;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 

@@ -10,15 +10,16 @@ Feature: Create Dealer Group on WFS
     And User navigates to Administration
     When User clicks on Groups SubMenu
 	And User clicks on Create Group
-	And User Captures Group Details "<Reference>""<Name>""<Type>""<Organisation Type>"
+	And User Captures Group Details "<Name>""<Type>""<OrganisationType>"
 	And User clicks on edit member
 	And User select Pagesize Drop down
-	And Clicks on Organisation IdColumn "<LUFOCARSTEST>"
+	And User selects the dealer link "<Dealer>"
 	And User clicks on Accept
    	Then User clicks on Save Changes Button.
+	  Then User verifies that the changes are saved
 	
   
-Examples: 
-|Schema|UserID |Password |Reference                |Name            |Type      |Organisation Type|IdColumn    |PageSizeSelection|  
-|SBSA  |Lufuno |P@ssw0rd |Lufo Motor GroupTest1     |Lufo Motor Group|Nomination|Dealer           |LUFOCARSTEST|100              |   
+Examples:
+	| Schema | UserID | Password |  | Name            | Type       | OrganisationType | Dealer |  |
+	| SBSA   | Lufuno | P@ssw0rd |  | Mlu Motor Group | Nomination | Dealer           | BMW    |  |
    

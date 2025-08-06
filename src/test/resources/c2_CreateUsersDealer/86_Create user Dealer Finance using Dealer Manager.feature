@@ -9,10 +9,10 @@ Feature: Create Users using Dealer Manager
 	And Select the Department <Department>
 	And User clicks on Next
 	And User selects Organisation <Organisation>
-	And User captures Userdetails "<FirstName>" "<SurName>" "<Email>" "<Position>"
+	And User captures Userdetails "<FirstName>" "<SurName>" "<Position>"
 	Then User clicks on Save	
 	
   
     Examples:
-		|  | Department    | Organisation | FirstName | SurName | Email             | Position |
-		|  | DealerFinance | ABSA         | Finance   | Dealer  | DE.Finan@SBSA.com | DEFinan  |
+		|  | Department    | Organisation | FirstName | SurName |  | Position |
+		|  | DealerFinance | ABSA         | Finance   | Dealer  |  | DEFinan  |

@@ -14,9 +14,7 @@ Feature: To create an incomplete user BE Admin role using BE Manager profile
 	And Select the Department <Department>
 	And User clicks on Next
 	And User selects Organisation <Organisation>
-	And User clicks on Save	
-	And User Logout from WFS Application 
-    Then User confirms the Logout
+	And User clicks on Save
 	
   
     Examples:

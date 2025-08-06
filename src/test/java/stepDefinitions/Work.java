@@ -1,6 +1,7 @@
 package stepDefinitions;
 
-import Pages.pageObjects;
+import pages.pageObjects;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -8,7 +9,7 @@ import org.openqa.selenium.support.ui.Select;
 import common.base;
 
 public class Work extends base {
-	
+
 	// ////////////////////////////////////////////////Assign sundry from
 	// Work///////////////////////////////////////////////////
 	@Given("^User navigates to Work Menu$")
@@ -25,20 +26,18 @@ public class Work extends base {
 		base.WaitForPageLoad(5);
 	}
 
-	@Given("^User Clicks on Work category table$")
-	public void user_Clicks_on_Work_category_table() throws Throwable {
-		base.click("OBJ_workcategory_reference",
-				pageObjects.OBJ_workcategory_reference);
-		//base.captureEvidence(CurrentScenario);
+	@And("User selects work category")
+	public void user_selects_work_category() throws Throwable {
+		WebElement selectElement = driver.get().findElement(By.id("mainForm:filterWorkCategory"));
+		Select selectObject = new Select(selectElement);
+		selectObject.selectByVisibleText("SupplierEditWorkflow");
+		//base.click("WorkCategory_DropDown", pageObjects.WorkCategory_DropDown);
 		base.WaitForPageLoad(5);
 	}
 
 	@Given("^User Clicks Edit$")
 	public void user_Clicks_Edit() throws Throwable {
-		base
-				.click("OBJ_edit_button", pageObjects.OBJ_edit_button);
-		//base.captureEvidence(CurrentScenario);
-		base.WaitForPageLoad(5);
+		base.click("OBJ_edit_button", pageObjects.OBJ_edit_button);
 	}
 		/*@Given("^User selects Assigned To(.*)$")
 	public void user_selects_Assigned_To(String AssignedTo) throws Throwable {
@@ -53,11 +52,8 @@ public class Work extends base {
 			selectObject.selectByVisibleText("BEManagerT" );
 			base.WaitForPageLoad(5);
 			//base.captureEvidence(CurrentScenario);*/
-			
-				
 
-		
-		
+
 	/*String checkval="AssignedTo";
 				   WebElement selectElement = null;
 				if(checkval =="BEManagerT"){
@@ -74,16 +70,16 @@ public class Work extends base {
 	public void user_selects_Assigned_To_BEManagerT() throws Throwable {
 		WebElement selectElement = driver.get().findElement(By.id("mainForm:assignedTo"));
 		Select selectObject = new Select(selectElement);
-		selectObject.selectByVisibleText("BEManagerT" );
+		selectObject.selectByVisibleText("BEManagerT");
 	}
-		
-	@Given("^User selects Assigned To <TesterCSManager>$")
-	public void user_selects_Assigned_To_TesterCSManager() throws Throwable {
-		WebElement selectElement = driver.get().findElement(By.id("mainForm:assignedTo"));
-		Select selectObject = new Select(selectElement);
-		selectObject.selectByVisibleText("TesterCSManager" );}
-		
-		
+
+//	@Given("^User selects assigned to <To>$")
+//	public void user_selects_Assigned_To() throws Throwable {
+//		WebElement selectElement = driver.get().findElement(By.id("mainForm:assignedTo"));
+//		Select selectObject = new Select(selectElement);
+//		selectObject.selectByVisibleText("TesterCSManager" );}
+
+
 	@Given("^User Clicks Assign$")
 	public void user_Clicks_Assign() throws Throwable {
 		base.click("OBJ_Assign", pageObjects.OBJ_Assign);
@@ -102,5 +98,12 @@ public class Work extends base {
 		base.click("OBJ_Change_button",
 				pageObjects.OBJ_Change_button);
 		//base.captureEvidence(CurrentScenario);
+	}
+
+	@And("User selects assigned to {}")
+	public void userSelectsAssignedTo(String to) throws Exception {
+		WebElement selectElement = driver.get().findElement(By.id("mainForm:filterAssignedTo"));
+		Select selectObject = new Select(selectElement);
+		selectObject.selectByVisibleText(to);
 	}
 }

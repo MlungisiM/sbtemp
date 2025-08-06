@@ -6,7 +6,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import common.base;
-import Pages.pageObjects;
+import pages.pageObjects;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 
@@ -76,6 +76,11 @@ public class Attachments extends base{
 	
 	@Then("^User Clicks save$")
 	public void user_Clicks_save() throws Throwable {
+		driver.get().findElement(By.id("mainForm:agreementViewloanNotesnotes:0:loanNotessaveButton")).click();
+	}
+
+	@Then("User clicks group save")
+	public void User_clicks_group_save() throws Throwable {
 		driver.get().findElement(By.id("mainForm:agreementViewloanNotesnotes:0:loanNotessaveButton")).click();
 	}
 }

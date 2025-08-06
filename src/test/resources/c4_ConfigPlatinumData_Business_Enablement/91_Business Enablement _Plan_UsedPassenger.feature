@@ -10,12 +10,13 @@ Feature: Create USED Passenger Plan on WFS
     And User navigates to Administration1
     When User clicks on Finance Plans
 	And User clicks on Create Button
+    And User select Pagesize Drop down on Finance Profile Selection
 	And User clicks on FinancePlanSelection <FPS>
     #NEW_WHOLESALE,DEMO_WHOLESALE,LIGHT_COMMERCIAL_WHOLESALE,COURTESY_WHOLESALE,USED_WHOLESALE
-	#And User clicks on Select
-	And User captures Reference <Reference>
+    And User clicks select
+	And User captures Reference
     And User captures description <description> 
-    And User Select Supplier Group <Supplier Group>
+    And User Select Supplier Group <SupplierGroup>
     And User Select Facility<Facility>
     #NEW,DEMO,LIGHT_COMMERCIAL,COURTESY,USED
     #And User Select Currency <Currency>
@@ -36,12 +37,13 @@ Feature: Create USED Passenger Plan on WFS
     #And User clicks on Apply Document changes
     #And User clicks Apply
     And User clicks on add Additional Item Button
-    And User clicks on innerItemTable3
+    And User selects Initial Document Fee Passenger Service Fee
     And User clicks on add Additional Item Button
-    And User clicks on innerItemTable6
-   	Then User clicks on Update Button	
+    And User selects Biker Service Fee
+   	And User clicks on Update Button
+   Then User verifies that the changes are saved
 	
   
-    Examples: 
-|Schema|UserID|Password|FPS           |Reference|description       |SupplierGroup|Facility|Currency|term Type|Business Process Permissions        |document Production               |chargingProfile                                            |Business Rules|Interest Item|Collection Nett|Collection Tax|
-|SBSA  |Lufuno|P@ssw0rd|USED_WHOLESALE|USED-PTest2|UsedPassengerTest2|TATA_GROUP   |USED     |ZAR     |Schedule |Revision 1: Used Asset Permissions|Revision 2: Used Asset Documents|Revision 3: Dealer Interest|Used Passenger and Light Commercial Business Rules|Revision 1: Standard Interest|365 Days - No Curtailments - Nett|365 Days - No Curtailments - VAT| 
+    Examples:
+     | Schema | UserID | Password | FPS            | Reference   | description        | SupplierGroup | Facility | Currency | term Type | Business Process Permissions       | document Production              | chargingProfile             | Business Rules                                     | Interest Item                 | Collection Nett                   | Collection Tax                   |
+     | SBSA   | Lufuno | P@ssw0rd | USED_WHOLESALE | USED-PTest2 | UsedPassengerTest2 | TATA_GROUP    | USED     | ZAR      | Schedule  | Revision 1: Used Asset Permissions | Revision 2: Used Asset Documents | Revision 3: Dealer Interest | Used Passenger and Light Commercial Business Rules | Revision 1: Standard Interest | 365 Days - No Curtailments - Nett | 365 Days - No Curtailments - VAT|

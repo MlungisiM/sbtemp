@@ -2,10 +2,7 @@
 Feature: To Settle-up the New asset Loan 
 
   Scenario Outline: Settle the New asset Loan
-    Given User Launches WFS Application
-    When Select the DealingCompany <Schema>
-    	#List of Schemas are SBSA, SBNA, SBSZ, SBSAIA, SBKE, SBBW	
-    And User captures Login credentials "<UserID>" "<Password>"
+    Given User captures Login credentials "<UserID>" "<Password>"
     And User logged onto WFS
     And User navigated to LoanManagementMenu
     And User clicks on StockList

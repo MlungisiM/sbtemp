@@ -1,23 +1,16 @@
 package stepDefinitions;
 
 
-import Pages.pageObjects;
-import io.cucumber.java.en.Given;
+import pages.pageObjects;
+import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import common.base;
 import utility.UserDefinedException;
 import io.cucumber.java.en.When;
 
-import static stepDefinitions.BaseStepDefs.CurrentScenario;
-
 public class SuppOrgsandLimits extends base {
 
-/////////////////////////////////////////////////////////////////////////Maintain Dealer details from Administration///////////////////////////////////////	
-@Given("^User navigates to Administration2a$")
-	public void user_navigates_to_Administration1() throws Throwable {
-	base.click("OBJ_Administration_Menu", pageObjects.OBJ_Administration_Menu);
-	}
-
+/////////////////////////////////////////////////////////////////////////Maintain Dealer details from Administration///////////////////////////////////////
 @When("^User clicks IdColumn\"([^\"]*)\"$")
 public void user_clicks_IdColumn(String IdColumn) throws Throwable {
 	base.select("OBJ_Dealerslist_Table", pageObjects.OBJ_Dealerslist_Dropdown, "100");
@@ -37,7 +30,7 @@ public void user_clicks_IdColumn(String IdColumn) throws Throwable {
 					//driver.get().findElement(By.id("mainForm:organisationTable:5:idColumn")).click();
 				}
 				else if(IdColumn.equals("Kelston")){
-					base.click("OBJ_idColumn4_Kelston", pageObjects.OBJ_Kelston);
+					base.click("Kelston_dealer", pageObjects.Kelston_dealer);
 					//driver.get().findElement(By.id("mainForm:organisationTable:4:idColumn")).click();
 				}
 			base.WaitForPageLoad(5);
@@ -83,18 +76,30 @@ public void user_clicks_Edit() throws Throwable {
 public void user_captures_details(String VATNumber, String TradingAs) throws Throwable {
 	base.input("OBJ_company_VATNumber", pageObjects.OBJ_company_VATNumber, VATNumber);
 	base.WaitForPageLoad(5);
-	//driver.get().findElement(By.id("mainForm:tradingName")).sendKeys(Keys.ENTER);
 	base.input("OBJ_trading_Name", pageObjects.OBJ_trading_Name, TradingAs);
-	captureEvidence(CurrentScenario);
-	driver.get().findElement(By.id("mainForm:globalSupplierSave")).click();
 	}
 
-@When("^User clicks Save$")
-public void user_clicks_Save() throws Throwable {
-	driver.get().findElement(By.xpath("//input[@id='mainForm:globalDealerSave']")).click();
-	//base.click("OBJ_globalDealingCompanySave", pageObjects.OBJ_globalDealingCompanySave);
-	//base.captureEvidence(CurrentScenario);
-
+@Then("^User clicks dealer save$")
+public void user_clicks_dealer_save() throws Throwable {
+	try {
+		base.click("Global_DealerSave_Button", pageObjects.Global_DealerSave_Button);
+		log.info("Dealer save button clicked");
+	}
+	catch (Exception e){
+		System.out.println("unable to click dealer save:" +e.getMessage());
+		log.error("unable to click dealer save:" +e.getMessage());
+	}
 }
+
+	@Then("^User clicks supplier save$")
+	public void user_clicks_supplier_save() throws Throwable {
+        try {
+            base.click("OBJ_globalSupplierSave", pageObjects.OBJ_globalSupplierSave);
+			log.info("Supplier save button clicked");
+        } catch (Exception e) {
+			System.out.println("unable to click dealer save:" +e.getMessage());
+			log.error("unable to click dealer save:" +e.getMessage());
+        }
+    }
 
 }

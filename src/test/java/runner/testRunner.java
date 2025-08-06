@@ -8,12 +8,12 @@ import utility.testlistener;
 
 
 @CucumberOptions(
-		features = "src/test/resources/c3_MaintainUsersDealer/",
+		features = "src/test/resources/b0_LoanCreation/",
 		glue = "stepDefinitions",
 		monochrome = true,
 		plugin = {"pretty","html:target/cucumber-reports.html"})
 
-@Listeners({testlistener.class})
+@Listeners(testlistener.class)
 public class testRunner extends AbstractTestNGCucumberTests{
 	@Override
 	@DataProvider(parallel = false)
@@ -23,7 +23,7 @@ public class testRunner extends AbstractTestNGCucumberTests{
 }
 	/*
 	Path for Login & Logout Regression pack - src/test/resources/a_Loginandout/
-	Path for Loan Creation Regression pack - src/test/resources/b_LoanCreation/
+	Path for Loan Creation Regression pack - src/test/resources/b0_LoanCreation/
 	Path for Loan Settlement Regression pack - src/test/resources/b1_SettleLoan/
 	Path for Reverse Settled Loan Regression pack - src/test/resources/b2_ReverseSettle/
 	Path for Deconsign & Rescind Loan Regression pack - src/test/resources/b3_DeconsignRescindLoan/

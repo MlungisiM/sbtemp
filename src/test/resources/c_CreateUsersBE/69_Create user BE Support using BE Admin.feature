@@ -1,5 +1,5 @@
 @TS69
-Feature: To create an user BE Support role using BE Admin profile
+Feature: To create a user BE Support role using BE Admin profile
 
   Scenario Outline: Creation of an user BE Support
 	Given User navigates to Administration
@@ -9,10 +9,10 @@ Feature: To create an user BE Support role using BE Admin profile
 	And Select the Department <Department>
 	And User clicks on Next
 	And User selects Organisation <Organisation>
-	And User captures Userdetails "<FirstName>" "<SurName>" "<Email>" "<Position>"
+	And User captures Userdetails "<FirstName>" "<SurName>" "<Position>"
 	Then User clicks on Save	
 	
   
     Examples:
-		|  | Department | Organisation | FirstName | SurName | Email             | Position |
-		|  | BESupport  | ABSA         | Support   | BE      | BE.Suprt@SBSA.com | BESuport |
+		|  | Department | Organisation | FirstName | SurName |  | Position |
+		|  | BESupport  | ABSA         | Support   | BE      |  | BESuport |

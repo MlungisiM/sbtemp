@@ -5,7 +5,7 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 
 import common.base;
-import Pages.pageObjects;
+import pages.pageObjects;
 import utility.UserDefinedException;
 
 
@@ -78,9 +78,8 @@ public void selects_IdColumn2(String arg1) throws Throwable {
 						By.id("mainForm:organisationTable:0:idColumn"))
 						.click();
 			}
-			base.WaitForPageLoad(5);			
-			//base.captureEvidence(CurrentScenario);
-			base.click("OBJ_Select_HyperLink", pageObjects.OBJ_Select_HyperLink);
+			base.WaitForPageLoad(5);
+			base.click("SelectOrganisation_button", pageObjects.SelectOrganisation_button);
 			}catch (Exception e){
 			throw new UserDefinedException("<<< Not able to select the Supplier " +arg1 + " >>> " + e.getMessage());	
 		}

@@ -10,5 +10,5 @@ Feature: To Login to VAF - WFS Application
 
   
     Examples: 
-      | Schema | UserID    | Password |
-      | SBSA   | Lufuno    | P@ssw0rd | 
+      | Schema | UserID     | Password |
+      | SBSA   | BEManagerT | P@ssw0rd | 

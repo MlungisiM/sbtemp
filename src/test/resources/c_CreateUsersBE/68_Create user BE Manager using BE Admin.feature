@@ -1,5 +1,5 @@
 @TS68
-Feature: To create an user BE Manager role using BE Admin profile
+Feature: To create a user BE Manager role using BE Admin profile
 
   Scenario Outline: Creation of an user BE Manager
     Given User navigates to Administration
@@ -9,10 +9,10 @@ Feature: To create an user BE Manager role using BE Admin profile
 	And Select the Department <Department>
 	And User clicks on Next
 	And User selects Organisation <Organisation>
-	#And User captures Userdetails "<FirstName>" "<SurName>" "<Email>" "<Position>"
+	And User captures Userdetails "<FirstName>" "<SurName>" "<Position>"
 	Then User clicks on Save	
 	
   
     Examples:
-		|  | Department | Organisation | FirstName | SurName | Email             | Position |
-		|  | BEManager  | ABSA         | Manager   | BE      | BE.Manag@SBSA.com | BEManagr |
+		|  | Department | Organisation | FirstName | SurName |  | Position  |
+		|  | BEManager  | ABSA         | Manager   | BE      |  | BEManager |

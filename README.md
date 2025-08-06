@@ -39,7 +39,7 @@ web-config and webdriver manager stored within framework to easily access and us
 ```bash
 Framework consists of following modules / packages:
 •	Common (driver initialization classes), 
-•	Pages (web applications page factory), 
+•	pages (web applications page factory), 
 •	resources(web-config.properties file)
 •	tests (for web tests)
 

@@ -2,24 +2,20 @@ package stepDefinitions;
 
 
 import java.time.Duration;
-import java.util.concurrent.TimeUnit;
-import java.util.function.Function;
-import java.util.function.Predicate;
 
-import Pages.pageObjects;
+import pages.pageObjects;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
 import common.base;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
-import utility.UserDefinedException;
+import utility.ScenarioContext;
 import utility.testlistener;
+import utility.UserDefinedException;
 
 @Listeners(testlistener.class)
 public class PaymentProcessing extends base {
@@ -77,7 +73,7 @@ public class PaymentProcessing extends base {
 			} else if (Organisation.equals("Motolink")) {
 				base.click("OBJ_idColumn0_Motolink", pageObjects.OBJ_idColumn0_Motolink);
 			} else if (Organisation.equals("Kelston")) {
-				base.click("OBJ_Kelston", pageObjects.OBJ_Kelston);
+				base.click("Kelston_dealer", pageObjects.Kelston_dealer);
 			} else if (Organisation.equals("Avura")) {
 				base.click("OBJ_idColumn5_Avura", pageObjects.OBJ_idColumn5_Avura);
 			} else if (Organisation.equals("TiffanyCars")) {
@@ -109,28 +105,70 @@ public class PaymentProcessing extends base {
 		base.WaitForPageLoad(10);
 	}
 
-	@And("^User captures GlobalSearch \"([^\"]*)\"$")
-	public void user_captures_GlobalSearch(String GlobalSearch) throws Throwable {
+	@And("User captures New Asset GlobalSearch")
+	public void user_captures_new_asset__GlobalSearch() throws Throwable {
+		String savedVin = (String) ScenarioContext.get("NEWVIN");
+
+		if (savedVin == null) {
+			throw new RuntimeException("New Asset VIN was not found in ScenarioContext");
+		}
 
 		try {
 
 			driver.get().findElement(By.xpath("//*[@id=\"mainForm:internalAccountTransactionTable_globalSearch_Input\"]/tbody/tr/td[1]")).click();
-			driver.get().findElement(By.id("mainForm:internalAccountTransactionTable:globalSearch")).sendKeys(GlobalSearch);
+			driver.get().findElement(By.id("mainForm:internalAccountTransactionTable:globalSearch")).sendKeys(savedVin, Keys.ENTER);
 
 		} catch (Exception e) {
 			e.printStackTrace();
 			e.getMessage();
-			log.error("<<< Not able to select the GlobalSearch " + GlobalSearch + " >>> " + e.getMessage());
+			log.error("Not able to select the GlobalSearch :" + savedVin + " >>> " + e.getMessage());
+		}
+	}
+		@And("User captures Demo Asset GlobalSearch")
+		public void user_captures_demo_asset_GlobalSearch() throws Throwable {
+			String savedVin = (String) ScenarioContext.get("DEMOVIN");
+
+			if (savedVin == null) {
+				throw new RuntimeException("Demo VIN was not found in ScenarioContext");
+			}
+
+			try {
+
+				driver.get().findElement(By.xpath("//*[@id=\"mainForm:internalAccountTransactionTable_globalSearch_Input\"]/tbody/tr/td[1]")).click();
+				driver.get().findElement(By.id("mainForm:internalAccountTransactionTable:globalSearch")).sendKeys(savedVin, Keys.ENTER);
+
+			} catch (Exception e) {
+				e.printStackTrace();
+				e.getMessage();
+				log.error("Not able to select the GlobalSearch " + savedVin + " >>> " + e.getMessage());
+			}
 		}
 
+			@And("User captures Used Asset GlobalSearch")
+			public void user_captures_used_asset_GlobalSearch() throws Throwable {
+				String savedVin = (String) ScenarioContext.get("USEDVIN");
 
-	}
+				if (savedVin == null) {
+					throw new RuntimeException("Used Asset VIN was not found in ScenarioContext");
+				}
+
+				try {
+
+					driver.get().findElement(By.xpath("//*[@id=\"mainForm:internalAccountTransactionTable_globalSearch_Input\"]/tbody/tr/td[1]")).click();
+					driver.get().findElement(By.id("mainForm:internalAccountTransactionTable:globalSearch")).sendKeys(savedVin, Keys.ENTER);
+
+				} catch (Exception e) {
+					e.printStackTrace();
+					e.getMessage();
+					log.error("Not able to select the GlobalSearch " + savedVin + " >>> " + e.getMessage());
+				}
+			}
+
 
 	@Then("^User posts the Transaction$")
 	public void user_posts_the_Transaction() throws Throwable {
 		try {
 			base.click("OBJ_AddRecvPymt_BUTTON", pageObjects.OBJ_AddRecvPymt_BUTTON);
-
 
 			int attempts = 0;
 			while (attempts < 3) {
@@ -141,10 +179,6 @@ public class PaymentProcessing extends base {
 					attempts++;
 				}
 			}
-
-			//wait.until(ExpectedConditions.elementToBeClickable(By.id(pageObjects.OBJ_PostRecvPymt_BUTTON)));
-			//base.click("OBJ_PostRecvPymt_BUTTON", pageObjects.OBJ_PostRecvPymt_BUTTON);
-			Thread.sleep(2);
 			base.checkAlert_Accept();
 			base.WaitForPageLoad(16);
 		} catch (Exception e) {
@@ -255,10 +289,7 @@ public class PaymentProcessing extends base {
 //		attempts++;
 //	Thread.sleep(5);
 }
-	@AfterMethod
-	public void quit() throws Throwable {
-		closeBrowser();
-	}
+
 }
 
 

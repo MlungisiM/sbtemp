@@ -10,9 +10,10 @@ import common.base;
 import io.cucumber.java.Scenario;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
+import org.testng.ITestListener;
 import org.testng.ITestResult;
 
-public class testlistener extends base implements ITestListener{
+public class testlistener extends base implements ITestListener {
 
     public static ExtentReports extent = new ExtentReports();
     private static ExtentSparkReporter reporter = new ExtentSparkReporter("./reports/WFS_Automation_Execution_Results.html");

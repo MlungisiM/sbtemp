@@ -10,10 +10,11 @@ Feature: Create LCV Passenger Plan on WFS
     And User navigates to Administration1
     When User clicks on Finance Plans
 	And User clicks on Create Button
+   And User select Pagesize Drop down on Finance Profile Selection
 	And User clicks on FinancePlanSelection <FPS>
     #NEW_WHOLESALE,DEMO_WHOLESALE,LIGHT_COMMERCIAL_WHOLESALE,COURTESY_WHOLESALE
-	#And User clicks on Select
-	And User captures Reference <Reference>
+    And User clicks select
+	And User captures Reference
     And User captures description <description> 
     #And User Select Supplier Group <Supplier Group>
     And User Select Asset Type<Asset Type>
@@ -38,8 +39,8 @@ Feature: Create LCV Passenger Plan on WFS
     #And User clicks Apply
     And User clicks on add Additional Item Button
     And User clicks on innerItemTable1
-   	Then User clicks on Update Button	
-	
+   	Then User clicks on Update Button
+   Then User verifies that the changes are saved
   
     Examples: 
 |Schema|UserID|Password|FPS           |Reference|description       |SupplierGroup|Asset Type|Facility|Currency|term Type|Business Process Permissions        |document Production               |chargingProfile                                            |Business Rules|Interest Item|Collection Nett|Collection Tax|

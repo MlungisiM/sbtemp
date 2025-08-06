@@ -17,10 +17,12 @@ Feature: On board Dealer Create and Co-authorize
    	And User captures Bank Account "<BankAccountType>""<BankReference>""<SortCode>""<AccountNumber>""<AccountTitle>""<BankDescription>""<BankName>""<BranchName>""<BankAddress>""<BankTelephone>"
 	Then User clicks on Save Button	    
   
-Examples: 
-|Schema|UserID |Password|Reference ID|VAT Number|Branding   |Invoice Language|Company Name|Trading As|Company Reg No|Region|ContactType1|Reference1|Title1|First Name1|Surname1|Position1|Telephone1|Mobile1|Email1|preferedMethodOfContact1|LocationReference|LocationName|Street|Locality|Town|Postcode|Country|CustomerSegment|DealerClassification|DealerType|AuthorisedMainDealerContact|BusinessUnit|BankAccountType|BankReference|SortCode|AccountNumber|AccountTitle|BankDescription|BankName|BranchName|BankAddress|BankTelephone|  
-|SBSA  |BEManagerT|P@ssw0rd|OnboardDealerB05a|429999999B1|-|English  |OnboardDealerAB1a|OnboardDealerAB4a|2023/000555/01BS|ZA|Main|SBSAWFMainAB4a|Mrs|Paula	|Harris|Dealer Manager|0118822460|0728381490|lufunoP@onboardt.com|Email|OnboardLocationAB4a |Barron Place|90 Main Road|Sandton|Johannesburg|2090|SA|PBB|Non-Franchise|Group|lufuno@onboardt.com|Automotive|Normal|OnboardTPrime02A|051001|029999999|Onboard0AD Prime1|SBSA WholesaleFTest|StandardBankA21|Eastgate|Shop5 EastgateMall|0860777222|   
+Examples:
+  |  |  |  | Reference ID      | VAT Number  | Branding | Invoice Language | Company Name      | Trading As        | Company Reg No   | Region | ContactType1 | Reference1     | Title1 | First Name1 | Surname1 | Position1      | Telephone1 | Mobile1    | Email1               | preferedMethodOfContact1 | LocationReference   | LocationName | Street       | Locality | Town         | Postcode | Country | CustomerSegment | DealerClassification | DealerType | AuthorisedMainDealerContact | BusinessUnit | BankAccountType | BankReference    | SortCode | AccountNumber | AccountTitle      | BankDescription     | BankName        | BranchName | BankAddress        | BankTelephone |
+  |  |  |  | OnboardDealerB05a | 429999999B1 | -        | English          | OnboardDealerAB1a | OnboardDealerAB4a | 2023/000555/01BS | ZA     | Main         | SBSAWFMainAB4a | Mrs    | Paula       | Harris   | Dealer Manager | 0118822460 | 0728381490 | lufunoP@onboardt.com | Email                    | OnboardLocationAB4a | Barron Place | 90 Main Road | Sandton  | Johannesburg | 2090     | SA      | PBB             | Non-Franchise        | Group      | lufuno@onboardt.com         | Automotive   | Normal          | OnboardTPrime02A | 051001   | 029999999     | Onboard0AD Prime1 | SBSA WholesaleFTest | StandardBankA21 | Eastgate   | Shop5 EastgateMall | 0860777222    |
 
+
+#user journey is the issue, there is no edit
 @Assign
 Scenario Outline:Assign created dealer to approver.
        Given User Launches WFS Application
@@ -28,31 +30,30 @@ Scenario Outline:Assign created dealer to approver.
 	   And User logged onto WFS
        And User navigates to Work Menu
        And User clicks Work Admin Submenu	
-	   And User Clicks on Work category table 
+	   And User selects work category
 	   And User Clicks Edit
-	   And User selects Assigned To <TesterCSManager>
+	   And User selects assigned to <To>
        And User Clicks Assign
-      #And User Logout from WFS Application 
-      #Then User confirms the Logout	
-		
- Examples: 
-      | Schema | UserID    | Password|To	         |
-      | SBSA   | BEManagerT| P@ssw0rd|TesterCSManager|
 
-@Approve
+		
+ Examples:
+   |  | UserID | Password | To              |
+   |  | Lufuno | P@ssw0rd | TesterCSManager |
+
+
+  #User journey is the issue, there is no edit
+  @Approve
 Scenario Outline:Approve created dealer.
-   Given User Launches WFS Application
-   And User captures Login credentials "<UserID>" "<Password>"
-   And User logged onto WFS
-   And User navigates to Work Menu
+   Given User navigates to Work Menu
    And User clicks Work Admin Submenu	
-   And User Clicks on Work category table 
+   And User selects work category
    And User Clicks Edit
-   And User selects Status "<Accepted>"
+   And User selects Status "<Status>"
    And User Clicks Change
    And User Logout from WFS Application 
    Then User confirms the Logout
-   
-| Schema | UserID         |Password|Status|
-| SBSA   | TesterCSManager|P@ssw0rd|Accepted|
+
+    Examples:
+      | Status |
+
 

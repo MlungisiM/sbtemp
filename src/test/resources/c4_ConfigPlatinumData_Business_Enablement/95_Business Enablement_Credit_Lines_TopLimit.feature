@@ -9,15 +9,15 @@ Feature: Create Dealer Top Credit Limit on WFS
 	Then User logged onto WFS
     And User navigates to Administration
     When User clicks on Dealer SubMenu
-    And User Select organisationTable Column "<LUFOCARSTEST>"
+    And User selects the dealer link "<Dealer>"
    	And User clicks on Edit Button
-   	And User clicks on creditLimitTab
+   	And User clicks on credit line tab
 	And User clicks on Create Credit Limit	
-	And User Captures Credit Details "<Reference>""<Name>""<Currency>""<Limit>""<StartDate>""<EndDate>""<ReviewDate>""<Facilities>""<AssetTypes>""<Tags>""<Suppliers>"
-	Then User clicks on Save Changes 
-	
+	And User Captures Credit Details "<Name>""<Currency>""<Limit>""<StartDate>""<EndDate>""<ReviewDate>""<Facilities>""<AssetTypes>""<Tags>""<Suppliers>"
+	Then User clicks on Save Changes
+    Then User verifies that the changes are saved
   
-Examples: 
-|Schema|UserID |Password|IdColumn   |Reference    |Name              |Currency|Limit   |Start Date|End Date   |Review Date|Facilities   |Asset Types|Tags|Suppliers                    |  
-|SBSA  |Lufuno|P@ssw0rd|LUFOCARSTEST|01LufoCarsTop1|LUFOCARS Top Limit|ZAR     |1000000|12/07/24  |31/07/25   |30/06/25   |Demo New Used|Car HCV LCV|PRI |HavalSA MahindraSA TATASATest|   
+Examples:
+  | Schema | UserID | Password | Dealer  |  | Name               | Currency | Limit   | StartDate | EndDate  | ReviewDate | Facilities    | AssetTypes | Tags | Suppliers                     |
+  | SBSA   | Lufuno | P@ssw0rd | Kelston |  | LUFOCARS Top Limit | ZAR      | 1000000 | 12/07/24  | 31/07/25 | 30/06/25   | Demo New Used | HCV        | PRI  | HavalSA MahindraSA TATASATest |
    

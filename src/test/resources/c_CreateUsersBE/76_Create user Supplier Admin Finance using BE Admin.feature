@@ -9,12 +9,12 @@ Feature: To create an user SupplierAdmin role using BE Admin profile
 	And Select the Department <Department>
 	And User clicks on Next
 	And User selects Organisation <Organisation>
-	And User captures Userdetails "<FirstName>" "<SurName>" "<Email>" "<Position>"
+	And User captures Userdetails "<FirstName>" "<SurName>" "<Position>"
 	And User clicks on Save	
 	And User Logout from WFS Application 
     Then User confirms the Logout
 	
   
     Examples:
-		|  | Department    | Organisation | FirstName | SurName | Email             | Position |
-		|  | SupplierAdmin | ABSA         | Admin     | Supplir | BE.Suplr@SBSA.com | BESupler |
+		|  | Department    | Organisation | FirstName | SurName  |  | Position   |
+		|  | SupplierAdmin | ABSA         | Admin     | Supplier |  | BESupplier |

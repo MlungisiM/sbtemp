@@ -10,10 +10,11 @@ Feature: Create Demo Passenger Plan on WFS
     And User navigates to Administration1
     When User clicks on Finance Plans
 	And User clicks on Create Button
+   And User select Pagesize Drop down on Finance Profile Selection
 	And User clicks on FinancePlanSelection <FPS>
     #NEW_WHOLESALE,DEMO_WHOLESALE,LIGHT_COMMERCIAL_WHOLESALE,COURTESY_WHOLESALE
-	#And User clicks on Select
-	And User captures Reference <Reference>
+   And User clicks select
+	And User captures Reference
     And User captures description <description> 
     And User Select Supplier Group <Supplier Group>
     And User Select Facility<Facility>
@@ -32,12 +33,13 @@ Feature: Create Demo Passenger Plan on WFS
     And User Selects ItemTableplans "<Business Rules>" "<Interest Item>" "<Collection Nett>""<Collection Tax>"
     And User clicks on Add Document Setting
     And User clicks Add Button
-    And User clicks on Invoice
+    #And User clicks on Invoice
     And User clicks on Apply Document changes
     And User clicks Apply
     And User clicks on add Additional Item Button
     And User clicks on additional Item Table
-   	Then User clicks on Update Button	
+   	Then User clicks on Update Button
+   Then User verifies that the changes are saved
 	
   
     Examples: 
