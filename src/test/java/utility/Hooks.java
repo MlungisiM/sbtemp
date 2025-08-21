@@ -17,10 +17,6 @@ public class Hooks extends base{
 
     @After
     public static void afterScenarioCleanup() {
-        try {
             base.closeBrowser();  // ✅ fixed: call parent class method
-        } catch (Exception e) {
-            e.getMessage();
-        }
     }
 }

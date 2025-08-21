@@ -1,30 +1,71 @@
-11:42:23.362 [TestNG-tests-1] INFO  - Starting Chrome driver
-11:42:26.137 [TestNG-tests-1] INFO  - Total time it took the system to respond is: 2 seconds
-11:42:26.141 [TestNG-tests-1] INFO  - Browser opened successfully
-11:42:33.848 [TestNG-tests-1] INFO  - User navigated to LoanManagementMenu
-11:43:14.080 [TestNG-tests-1] INFO  - Screenshot taken
-11:43:15.667 [TestNG-tests-1] INFO  - Starting Chrome driver
-11:43:18.426 [TestNG-tests-1] INFO  - Total time it took the system to respond is: 2 seconds
-11:43:18.428 [TestNG-tests-1] INFO  - Browser opened successfully
-11:43:50.957 [TestNG-tests-1] INFO  - Alert is accepted
-11:43:54.159 [TestNG-tests-1] INFO  - Screenshot taken
-11:43:55.484 [TestNG-tests-1] INFO  - Starting Chrome driver
-11:43:58.241 [TestNG-tests-1] INFO  - Total time it took the system to respond is: 2 seconds
-11:43:58.242 [TestNG-tests-1] INFO  - Browser opened successfully
-11:44:06.378 [TestNG-tests-1] INFO  - User navigated to LoanManagementMenu
-11:44:45.683 [TestNG-tests-1] INFO  - Screenshot taken
-11:44:47.056 [TestNG-tests-1] INFO  - Starting Chrome driver
-11:44:49.719 [TestNG-tests-1] INFO  - Total time it took the system to respond is: 2 seconds
-11:44:49.720 [TestNG-tests-1] INFO  - Browser opened successfully
-11:45:22.792 [TestNG-tests-1] INFO  - Alert is accepted
-11:45:25.974 [TestNG-tests-1] INFO  - Screenshot taken
-11:45:26.811 [TestNG-tests-1] INFO  - Starting Chrome driver
-11:45:29.653 [TestNG-tests-1] INFO  - Total time it took the system to respond is: 0 seconds
-11:45:29.655 [TestNG-tests-1] INFO  - Browser opened successfully
-11:45:36.218 [TestNG-tests-1] INFO  - User navigated to LoanManagementMenu
-11:46:19.754 [TestNG-tests-1] INFO  - Screenshot taken
-11:46:21.245 [TestNG-tests-1] INFO  - Starting Chrome driver
-11:46:25.046 [TestNG-tests-1] INFO  - Total time it took the system to respond is: 1 seconds
-11:46:25.047 [TestNG-tests-1] INFO  - Browser opened successfully
-11:46:57.228 [TestNG-tests-1] INFO  - Alert is accepted
-11:47:00.408 [TestNG-tests-1] INFO  - Screenshot taken
+18:09:04.078 [main] INFO  - Chrome driver started
+18:09:28.322 [main] INFO  - Total time to load URL: 24 seconds
+18:09:28.322 [main] INFO  - Browser opened successfully
+18:10:20.791 [main] INFO  - User verifies that the changes are saved
+18:10:20.925 [main] INFO  - Screenshot taken
+18:10:23.484 [main] INFO  - Chrome driver started
+18:10:26.026 [main] INFO  - Total time to load URL: 2 seconds
+18:10:26.026 [main] INFO  - Browser opened successfully
+18:11:20.043 [main] INFO  - User verifies that the changes are saved
+18:11:20.205 [main] INFO  - Screenshot taken
+18:11:22.108 [main] INFO  - Chrome driver started
+18:11:24.720 [main] INFO  - Total time to load URL: 2 seconds
+18:11:24.720 [main] INFO  - Browser opened successfully
+18:12:16.144 [main] INFO  - User verifies that the changes are saved
+18:12:16.307 [main] INFO  - Screenshot taken
+18:12:18.130 [main] INFO  - Chrome driver started
+18:12:20.787 [main] INFO  - Total time to load URL: 2 seconds
+18:12:20.787 [main] INFO  - Browser opened successfully
+18:13:14.898 [main] INFO  - User verifies that the changes are saved
+18:13:15.122 [main] INFO  - Screenshot taken
+18:13:16.397 [main] INFO  - Chrome driver started
+18:13:19.171 [main] INFO  - Total time to load URL: 2 seconds
+18:13:19.171 [main] INFO  - Browser opened successfully
+18:14:12.645 [main] INFO  - User verifies that the changes are saved
+18:14:12.820 [main] INFO  - Screenshot taken
+18:14:14.228 [main] INFO  - Chrome driver started
+18:14:16.699 [main] INFO  - Total time to load URL: 2 seconds
+18:14:16.699 [main] INFO  - Browser opened successfully
+18:15:10.414 [main] INFO  - User verifies that the changes are saved
+18:15:10.649 [main] INFO  - Screenshot taken
+18:15:13.795 [main] INFO  - Chrome driver started
+18:15:16.577 [main] INFO  - Total time to load URL: 2 seconds
+18:15:16.577 [main] INFO  - Browser opened successfully
+18:15:40.114 [main] INFO  - Customer Segment selected
+18:15:40.260 [main] INFO  - Dealer Classification selected
+18:15:40.395 [main] INFO  - Dealer Type selected
+18:15:40.552 [main] INFO  - Authorised Main Dealer Contact entered
+18:15:40.686 [main] INFO  - Business Unit selected
+18:15:52.643 [main] INFO  - User verifies that the changes are saved
+18:15:52.761 [main] INFO  - Screenshot taken
+18:15:53.973 [main] INFO  - Chrome driver started
+18:15:56.471 [main] INFO  - Total time to load URL: 2 seconds
+18:15:56.471 [main] INFO  - Browser opened successfully
+18:16:18.328 [main] INFO  - Customer Segment selected
+18:16:18.566 [main] INFO  - Dealer Classification selected
+18:16:18.834 [main] INFO  - Dealer Type selected
+18:16:19.101 [main] INFO  - Authorised Main Dealer Contact entered
+18:16:19.302 [main] INFO  - Business Unit selected
+18:16:29.510 [main] INFO  - User verifies that the changes are saved
+18:16:29.642 [main] INFO  - Screenshot taken
+18:16:31.822 [main] INFO  - Chrome driver started
+18:16:34.478 [main] INFO  - Total time to load URL: 2 seconds
+18:16:34.478 [main] INFO  - Browser opened successfully
+18:17:19.883 [main] INFO  - User verifies that the changes are saved
+18:17:20.039 [main] INFO  - Screenshot taken
+18:17:22.113 [main] INFO  - Chrome driver started
+18:17:24.857 [main] INFO  - Total time to load URL: 2 seconds
+18:17:24.857 [main] INFO  - Browser opened successfully
+18:17:39.183 [main] INFO  - Dealer selected successfully
+18:18:07.352 [main] INFO  - User verifies that the changes are saved
+18:18:07.507 [main] INFO  - Screenshot taken
+18:18:09.374 [main] INFO  - Chrome driver started
+18:18:11.945 [main] INFO  - Total time to load URL: 2 seconds
+18:18:11.945 [main] INFO  - Browser opened successfully
+18:18:27.290 [main] INFO  - Dealer selected successfully
+18:18:56.366 [main] INFO  - User verifies that the changes are saved
+18:18:56.504 [main] INFO  - Screenshot taken
+18:18:58.558 [main] INFO  - Chrome driver started
+18:19:01.195 [main] INFO  - Total time to load URL: 2 seconds
+18:19:01.195 [main] INFO  - Browser opened successfully
+18:19:15.664 [main] INFO  - Dealer selected successfully

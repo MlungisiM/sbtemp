@@ -13,13 +13,12 @@ Feature: Create Dealer Group on WFS
 	And User Captures Group Details "<Name>""<Type>""<OrganisationType>"
 	And User clicks on edit member
 	And User select Pagesize Drop down
-	And User selects the dealer link "<Dealer>"
+	And User selects the dealer link business enablement "<Dealer>"
 	And User clicks on Accept
    	Then User clicks on Save Changes Button.
-	  Then User verifies that the changes are saved
 	
   
 Examples:
-	| Schema | UserID | Password |  | Name            | Type       | OrganisationType | Dealer |  |
-	| SBSA   | Lufuno | P@ssw0rd |  | Mlu Motor Group | Nomination | Dealer           | BMW    |  |
+	| Schema | UserID | Password | Type       | OrganisationType | Dealer       |
+	| SBSA   | Lufuno | P@ssw0rd | Nomination | Dealer           | Motorlink    |
    

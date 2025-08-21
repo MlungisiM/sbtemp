@@ -16,10 +16,9 @@ Feature: Create Supplier Group on WFS
 	And Clicks on Supplier "<Supplier>"
 	And User clicks on Accept
    	Then User clicks on Save Changes Button.
-	  #Then User verifies that the changes are saved
 	
   
 Examples:
-	| Schema | UserID | Password |  | Name                | Type                | Supplier   | OrganisationType  |  |  |  |
-	| SBSA   | Lufuno | P@ssw0rd |  | Plan Supplier Group | Plan Supplier Group | TATASATest | Mlungisi Supplier |  |  |  |
+	| Schema | UserID | Password | Name                | Type                | Supplier   | OrganisationType  |
+	| SBSA   | Lufuno | P@ssw0rd | Plan Supplier Group | Plan Supplier Group | TATASATest | Mlungisi Supplier |
    

@@ -10,7 +10,6 @@ import common.base;
 import io.cucumber.java.Scenario;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
-import org.testng.ITestListener;
 import org.testng.ITestResult;
 
 public class testlistener extends base implements ITestListener {

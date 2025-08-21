@@ -45,7 +45,7 @@ public class CoAuthorisation extends base{
 	}
 		@And("^User selects the StockItem2$")
 		public void User_selects_StockItem2() throws Throwable {		
-			base.click("OBJ_TransactionSelect_CHECKBOX1", pageObjects.OBJ_TransactionSelect_CHECKBOX1);
+			base.click("AvailableTransaction_checbox1", pageObjects.AvailableTransaction_checbox1);
 			Thread.sleep(2);
 			
 		}

@@ -9,7 +9,7 @@ Feature: To Rescind the New asset Loan
    And User logged onto WFS
    And User navigated to LoanManagementMenu
    And User clicks on StockList
-   And User searches Identification <Identification>
+   And User searches new asset Identification
    And User selects the StockItem
    And User clicks on RescindAgreement
    And User selects alert status
@@ -35,6 +35,6 @@ Feature: To Rescind the New asset Loan
    Then User confirms the Logout     
 
   
-    Examples: 
-      | Identification   | Schema|UserID|Password|UserID1   | Password1|GlobalSearch     |
-      | AECNV249LOAN42224| SBSA  |Lufuno|P@ssw0rd|BEManagerT| P@ssw0rd |AECNV249LOAN42224|
+    Examples:
+      |  | Schema | UserID | Password | UserID1    | Password1 | GlobalSearch      |
+      |  | SBSA   | Lufuno | P@ssw0rd | BEManagerT | P@ssw0rd  | AECNV249LOAN42224 |

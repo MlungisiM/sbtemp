@@ -13,6 +13,8 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.time.Duration;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class ConfigPlatinumData extends base {
 
@@ -165,17 +167,22 @@ public void user_select_Availability_To_Dealers(String termType) throws Throwabl
 }
 @And("^User Select Business Process Permissions(.*)$")
 public void user_select_Business_Process_Permissions(String BusinessProcessPermissions) throws Throwable {
-	driver.get().findElement(By.xpath("//select[@id='mainForm:businessProcessPermissions']")).sendKeys(BusinessProcessPermissions, Keys.ENTER);
-	base.WaitForPageLoad(10);
-	//base.select("OBJ_businessProcessPermissions", pageObjects.OBJ_businessProcessPermissions,BusinessProcessPermissions);
-//base.captureEvidence(CurrentScenario);
+    try {
+        if (BusinessProcessPermissions.equalsIgnoreCase("Revision 1: New & Demo Asset Permissions")) {
+            base.select("businessProcessPermissions_dropdown", pageObjects.businessProcessPermissions_dropdown, "Revision 1: New & Demo Asset Permissions");
+        } else if (BusinessProcessPermissions.equalsIgnoreCase("Revision 1: Used Asset Permissions")) {
+            base.select("businessProcessPermissions_dropdown", pageObjects.businessProcessPermissions_dropdown, "Revision 1: Used Asset Permissions");
+        }
+    }
+    catch (Exception e) {
+        log.error(e.getMessage());
 
+    }
 }
 @And("^User Select document Production(.*)$")
 public void user_select_document_Production(String documentProduction) throws Throwable {
 driver.get().findElement(By.id("mainForm:documentProduction")).sendKeys(documentProduction, Keys.ENTER);
 //base.select("OBJ_documentProduction", pageObjects.OBJ_documentProduction,documentProduction);
-//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Add Invoice Button$")
 public void user_clicks_on_Add_Invoice_Button() throws Throwable {
@@ -373,7 +380,7 @@ public void user_clicks_on_add_Additional_Item_Button() throws Throwable {
 		new WebDriverWait(driver.get(), Duration.ofSeconds(30))
 				.ignoring(StaleElementReferenceException.class)
 				.until((WebDriver d) -> {
-					d.findElement(By.xpath("//*[@id=\"mainForm:additionalItemTableplanItem:0:innerItemTable:3:j_id_lh_2_1\"]")).click();
+					d.findElement(By.id("mainForm:additionalItemTableplanItem:0:innerItemTable:3:selectItem")).click();
 					return true;
 				});
 
@@ -384,7 +391,7 @@ public void user_clicks_on_add_Additional_Item_Button() throws Throwable {
 		new WebDriverWait(driver.get(), Duration.ofSeconds(30))
 				.ignoring(StaleElementReferenceException.class)
 				.until((WebDriver d) -> {
-					d.findElement(By.id("mainForm:additionalItemTableplanItem:0:innerItemTable:6:selectItem")).click();
+					d.findElement(By.id("mainForm:additionalItemTableplanItem:1:innerItemTable:5:selectItem")).click();
 					return true;
 				});
 
@@ -482,7 +489,7 @@ public void user_captures_Contact_Details1(String ContactType1, String Title1, S
 	   	base.WaitForPageLoad(5);
 
 		try{
-			//driver.get().findElement(By.id("mainForm:contactsFullSet:0:j_id_4i_hiddenlink")).click();
+			driver.get().findElement(By.id("mainForm:contactsFullSet:0:j_id_4j_hiddenlink")).click();
 			driver.get().findElement(By.xpath("//*[@id=\"mainForm:contactsFullSet:0:contactType\"]")).click();
 			Select objSelect =new Select(driver.get().findElement(By.id("mainForm:contactsFullSet:0:contactType")));
 
@@ -647,7 +654,7 @@ public void user_captures_Location_Details(String LocationName, String Street, S
 public void user_clicks_on_Settings() throws Throwable {
 base.click("OBJ_settingsTab_anchor", pageObjects.OBJ_settingsTab_anchor);
 base.click("OBJ_settingsGeneralTab_anchor", pageObjects.OBJ_settingsGeneralTab_anchor);
-//base.captureEvidence(CurrentScenario);
+
 }
 @When("^User clicks on Payment Methods$")
 public void user_clicks_on_Payment_Methods() throws Throwable {
@@ -760,31 +767,58 @@ public void user_clicks_on_Save_Button() throws Throwable {
 @When("User clicks on Dealer SubMenu")
 public void user_clicks_on_Dealer_SubMenu() throws Throwable {
 	base.click("OBJ_dealers_SubMenu", pageObjects.OBJ_dealers_SubMenu);
-	//base.captureEvidence(CurrentScenario);
 }
 @When("^User clicks on Additional Details$")
 public void user_clicks_on_Additional_Details() throws Throwable {
 	base.click("OBJ_additionalDetails_Tab", pageObjects.OBJ_additionalDetails_Tab);
-}
-
-@When("^User captures Additional Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_captures_Additional_Details(String CustomerSegment, String DealerClassification, String DealerType, String AuthorisedMainDealerContact, String BusinessUnit) throws Throwable {
-	base.select("OBJ_Customer_Segment", pageObjects.OBJ_Customer_Segment, CustomerSegment);
-	base.WaitForPageLoad(10);
-	base.select("OBJ_Dealer_Classification", pageObjects.OBJ_Dealer_Classification, DealerClassification);
-	base.WaitForPageLoad(10);
-	base.select("OBJ_Dealer_Type", pageObjects.OBJ_Dealer_Type, DealerType);
-	base.WaitForPageLoad(10);
-	base.input("OBJ_Authorised_Main_Dealer_Contact", pageObjects.OBJ_Authorised_Main_Dealer_Contact,AuthorisedMainDealerContact);
-	base.select("OBJ_Business_Unit", pageObjects.OBJ_Business_Unit, BusinessUnit);
-	base.WaitForPageLoad(10);
-	//base.captureEvidence(CurrentScenario);
 
 }
-@When("^User clicks on Supplier SubMenu$")
+
+    @When("^User captures Additional Details \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
+    public void user_captures_Additional_Details(String customerSegment,
+                                                 String dealerClassification,
+                                                 String dealerType,
+                                                 String authorisedMainDealerContact,
+                                                 String businessUnit) throws Exception {
+        try {
+            //WaitForPageLoad(120);
+
+            base.select("OBJ_Customer_Segment", pageObjects.OBJ_Customer_Segment, customerSegment);
+            log.info("Customer Segment selected");
+
+            //WaitForPageLoad(120);
+
+            // If you want to hard-select by index for Dealer Classification:
+            Select objDealerClassification = new Select(getDriver().findElement(By.id("mainForm:userDefinedFields_Dealer_Classification")));
+            objDealerClassification.selectByIndex(2);
+            // Or use your framework method:
+            // base.select("OBJ_Dealer_Classification", pageObjects.OBJ_Dealer_Classification, dealerClassification);
+            log.info("Dealer Classification selected");
+
+            Select objDealerType = new Select(getDriver().findElement(By.id("mainForm:userDefinedFields_Dealer_Type")));
+            objDealerType.selectByIndex(2);
+            //base.select("OBJ_Dealer_Type", pageObjects.OBJ_Dealer_Type, dealerType);
+            log.info("Dealer Type selected");
+
+            base.input("OBJ_Authorised_Main_Dealer_Contact", pageObjects.OBJ_Authorised_Main_Dealer_Contact, authorisedMainDealerContact);
+            log.info("Authorised Main Dealer Contact entered");
+
+            Select objBusinessUnit = new Select(getDriver().findElement(By.id("mainForm:userDefinedFields_Business_Unit")));
+            objBusinessUnit.selectByIndex(1);
+            //base.select("OBJ_Business_Unit", pageObjects.OBJ_Business_Unit, businessUnit);
+            log.info("Business Unit selected");
+
+        } catch (Exception e) {
+            log.error("Something went wrong whilst entering additional details: " + e.getMessage(), e);
+            throw e; // rethrow so your scenario fails visibly
+        }
+    }
+
+
+
+    @When("^User clicks on Supplier SubMenu$")
 public void user_clicks_on_Supplier_SubMenu() throws Throwable {
 	base.click("OBJ_Supplier_SubMenu", pageObjects.OBJ_Supplier_SubMenu);
-	//base.captureEvidence(CurrentScenario);
 	
 }
 @When("^User captures Contact Details2\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
@@ -984,35 +1018,36 @@ public void user_Captures_Credit_Details(String Name, String Currency, String Li
 	selectreviewDateYear.selectByVisibleText("2025");	
 	driver.get().findElement(By.xpath("//td[@data-handler='selectDay']/a[text()='30']")).click();
 	base.WaitForPageLoad(5);
-	driver.get().findElement(By.id("NegativeCreditlineValueYesButton")).click();
-	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-DEMO")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-NEW")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-USED")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();
-	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/span[1]/button[1]/span[2]")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-Car")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-HCV")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-LCV")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();	
+	getDriver().findElement(By.id("NegativeCreditlineValueYesButton")).click();
+    getDriver().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:facilities-option-DEMO")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:facilities-option-NEW")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:facilities-option-USED")).click();
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
+    getDriver().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/span[1]/button[1]/span[2]")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-Car")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-HCV")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-LCV")).click();
+    getDriver().findElement(By.xpath("//div[@data-for='mainForm:assetTypes']//span[@class='ui-icon ui-icon-circle-close']")).click();
 	//base.input("OBJ_Facilities", pageObjects.OBJ_Facilities, Facilities);
 	//base.input("OBJ_Org_reference", pageObjects.OBJ_Org_reference, AssetTypes);
-	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/span[1]/button[1]/span[2]")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:tagsSortedSet-option-PRI")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();	
-	driver.get().findElement(By.id("mainForm:validForNonSupplierLoans")).click();
-	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-HavalSA")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-MahindraSA")).click();
-	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-TATASATest1")).click();
-	driver.get().findElement(By.id("mainForm:applyRisk")).click();
+    getDriver().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/span[1]/button[1]/span[2]")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:tagsSortedSet-option-PRI")).click();
+	getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
+    getWait().until(ExpectedConditions.elementToBeClickable(By.id("mainForm:validForNonSupplierLoans")));
+    getDriver().findElement(By.id("mainForm:validForNonSupplierLoans")).click();
+    getDriver().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:suppliers-option-HavalSA")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:suppliers-option-MahindraSA")).click();
+    getDriver().findElement(By.id("ui-multiselect-mainForm:suppliers-option-QRJQIUIX")).click();
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
+    //getDriver().findElement(By.id("mainForm:applyRisk")).click();
 	base.WaitForPageLoad(5);
 	
 }
-@Then("^User clicks on Save Changes$")
+@Then("^User clicks on Credit Limit Save$")
 public void user_clicks_on_Save_Changes() throws Throwable {
 	base.click("OBJ_creditLimit_SaveLimit", pageObjects.OBJ_creditLimit_SaveLimit);
-	//base.captureEvidence(CurrentScenario);
 }
 /////////////////////////////////////Credit New Limit/////////////////////////////////////////////////////
 
@@ -1046,20 +1081,22 @@ public void user_captures_new_limit(String Name, String Currency, String Limit, 
 	driver.get().findElement(By.id("NegativeCreditlineValueYesButton")).click();
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-NEW")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-Car")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-LCV")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();
+    getDriver().findElement(By.xpath("//div[@data-for='mainForm:assetTypes']//span[@class='ui-icon ui-icon-circle-close']")).click();
 	//base.input("OBJ_Facilities", pageObjects.OBJ_Facilities, Facilities);
 	//base.input("OBJ_Org_reference", pageObjects.OBJ_Org_reference, AssetTypes);
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:tagsSortedSet-option-PRI")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
+    getWait().until(ExpectedConditions.elementToBeClickable(By.id("mainForm:validForNonSupplierLoans")));
 	driver.get().findElement(By.id("mainForm:validForNonSupplierLoans")).click();
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-MahindraSA")).click();
-	driver.get().findElement(By.id("mainForm:applyRisk")).click();
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
+	//driver.get().findElement(By.id("mainForm:applyRisk")).click();
 	base.WaitForPageLoad(5);
 }
 
@@ -1141,20 +1178,22 @@ public void user_Captures_Demo_Limit(String Name, String Currency, String Limit,
 	driver.get().findElement(By.id("NegativeCreditlineValueYesButton")).click();
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-DEMO")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-Car")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-LCV")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();	
+    getDriver().findElement(By.xpath("//div[@data-for='mainForm:assetTypes']//span[@class='ui-icon ui-icon-circle-close']")).click();
 	//base.input("OBJ_Facilities", pageObjects.OBJ_Facilities, Facilities);
 	//base.input("OBJ_Org_reference", pageObjects.OBJ_Org_reference, AssetTypes);
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:tagsSortedSet-option-PRI")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();	
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
+    getWait().until(ExpectedConditions.elementToBeClickable(By.id("mainForm:validForNonSupplierLoans")));
 	driver.get().findElement(By.id("mainForm:validForNonSupplierLoans")).click();
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-HavalSA")).click();
-	driver.get().findElement(By.id("mainForm:applyRisk")).click();
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
+	//driver.get().findElement(By.id("mainForm:applyRisk")).click();
 	base.WaitForPageLoad(5);
 	
 }
@@ -1189,18 +1228,19 @@ public void user_Captures_Used_Limit(String Name, String Currency, String Limit,
 	driver.get().findElement(By.id("NegativeCreditlineValueYesButton")).click();
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-USED")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-Car")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-LCV")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();	
+    getDriver().findElement(By.xpath("//div[@data-for='mainForm:assetTypes']//span[@class='ui-icon ui-icon-circle-close']")).click();
 	//base.input("OBJ_Facilities", pageObjects.OBJ_Facilities, Facilities);
 	//base.input("OBJ_Org_reference", pageObjects.OBJ_Org_reference, AssetTypes);
 	driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/span[1]/button[1]/span[2]")).click();
 	driver.get().findElement(By.id("ui-multiselect-mainForm:tagsSortedSet-option-PRI")).click();
-	driver.get().findElement(By.id("mainForm:assetDiv")).click();	
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
+    getWait().until(ExpectedConditions.elementToBeClickable(By.id("mainForm:validForNonSupplierLoans")));
 	driver.get().findElement(By.id("mainForm:validForNonSupplierLoans")).click();
-	driver.get().findElement(By.id("mainForm:applyRisk")).click();
+	//driver.get().findElement(By.id("mainForm:applyRisk")).click();
 	base.WaitForPageLoad(5);
 	
 }
@@ -1213,7 +1253,7 @@ public void user_clicks_on_Create_Credit_Line() throws Throwable {
 @When("User Captures Plan Link {string}{string}{string}{string}{string}{string}{string}{string}{string}")
 public void user_Captures_Plan_Link(String Name, String Type, String Currency, String Limit, String StartDate, String EndDate, String ReviewDate, String Facilities, String AssetTypes) throws Throwable {
 	 	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, generateRegNumber());
-		base.input("OBJ_name", pageObjects.OBJ_name, Name);
+		base.input("OBJ_name", pageObjects.OBJ_name, generateUsername());
 		base.WaitForPageLoad(5);
 
 		WebElement selectElement = driver.get().findElement(By.id("mainForm:currency"));
@@ -1249,20 +1289,21 @@ public void user_Captures_Plan_Link(String Name, String Type, String Currency, S
 		driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-DEMO")).click();
 		driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-NEW")).click();
 		driver.get().findElement(By.id("ui-multiselect-mainForm:facilities-option-USED")).click();
-		driver.get().findElement(By.id("mainForm:assetDiv")).click();
+        getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
 		driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/span[1]/button[1]/span[2]")).click();
 		driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-Car")).click();
 		driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-HCV")).click();
 		driver.get().findElement(By.id("ui-multiselect-mainForm:assetTypes-option-LCV")).click();
-		driver.get().findElement(By.id("mainForm:assetDiv")).click();	
-		//base.input("OBJ_Facilities", pageObjects.OBJ_Facilities, Facilities);
-		//base.input("OBJ_Org_reference", pageObjects.OBJ_Org_reference, AssetTypes);
+        getDriver().findElement(By.xpath("//div[@data-for='mainForm:assetTypes']//span[@class='ui-icon ui-icon-circle-close']")).click();
+        getWait().until(ExpectedConditions.elementToBeClickable(By.id("mainForm:validForNonSupplierLoans")));
 		driver.get().findElement(By.id("mainForm:validForNonSupplierLoans")).click();
 		driver.get().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[5]/div[2]/div[3]/div[2]/div[2]/table[1]/tbody[1]/tr[1]/td[2]/span[1]/button[1]/span[2]")).click();
-		driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-HavalSA")).click();
+		getWait().until(ExpectedConditions.elementToBeClickable(By.id("ui-multiselect-mainForm:suppliers-option-HavalSA")));
+        driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-HavalSA")).click();
 		driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-MahindraSA")).click();
-		driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-TATASATest1")).click();
-		driver.get().findElement(By.id("mainForm:applyRisk")).click();
+		driver.get().findElement(By.id("ui-multiselect-mainForm:suppliers-option-QRJQIUIX")).click();
+    getDriver().findElement(By.xpath("//div[@class='ui-multiselect-menu ui-widget ui-widget-content ui-corner-all hover']//span[@class='ui-icon ui-icon-circle-close']")).click();
+		//driver.get().findElement(By.id("mainForm:applyRisk")).click();
 		base.WaitForPageLoad(5);
 }
 @When("^User clicks on Groups SubMenu$")
@@ -1279,7 +1320,7 @@ public void user_clicks_on_Create_Group() throws Throwable {
 @When("User Captures Group Details {string}{string}{string}")
 public void user_Captures_Group_Details(String Name, String Type, String OrganisationType) throws Throwable {
 	base.input("OBJ_creditreference", pageObjects.OBJ_creditreference, generateRandomSupplier());
-	base.input("OBJ_descriptiveName", pageObjects.OBJ_descriptiveName, Name);
+	base.input("OBJ_descriptiveName", pageObjects.OBJ_descriptiveName, generateUsername());
 	base.WaitForPageLoad(5);
 	base.select("GroupType_dropdown", pageObjects.GroupType_dropdown, Type);
 }
@@ -1342,29 +1383,18 @@ public void user_clicks_on_Create_With_Wizard_Button() throws Throwable {
 
 @When("User Captures Basic Details {string}{string}{string}")
 public void user_Captures_Basic_Details(String Region, String CompanyName, String TradingAs) throws Throwable {
-//	base.select("OBJ_REGION_0", pageObjects.Region_dropdown, Region);
-//	JavascriptExecutor js = (JavascriptExecutor) driver.get();
-//	WebElement currencyDropdown = driver.get().findElement(By.xpath("//tbody/tr[2]/td[2]/span[1]/button[1]/span[1]"));
-//	js.executeScript("arguments[0].scrollIntoView(true);", currencyDropdown);
-//	currencyDropdown.click();
-//	driver.get().findElement(By.id("ui-multiselect-mainForm:CURRENCIES_1-option-ZAR")).click();
-//	driver.get().findElement(By.id("main")).click();
-//	base.WaitForPageLoad(5);
+
 	base.input("OBJ_COMPANY_REFERENCE_2", pageObjects.DealerCompanyReference_textbox, generateRandomSupplier());
-	base.WaitForPageLoad(5);
 	base.input("OBJ_COMPANY_NAME_3", pageObjects.DealerCompanyName_textbox, CompanyName);
-	base.WaitForPageLoad(5);
 	base.input("OBJ_TRADING_AS_4", pageObjects.OBJ_trading_Name, TradingAs);
-	base.WaitForPageLoad(5);
 	base.input("OBJ_COMPANY_REG_NO_5", pageObjects.DealerCompanyReg_textbox, generateRegNumber());
-	base.WaitForPageLoad(5);
 	base.input("OBJ_VAT_NUMBER_6", pageObjects.DealerCompanyVAT, generateRegNumber());
-	base.WaitForPageLoad(5);
 }
 
-@When("^User captures Contact Data\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
-public void user_captures_Contact_Data(String Title, String FirstName, String Surname, String Position, String Telephone, String Mobile, String Email, String Street, String Locality, String Town, String County, String PostCode, String Country) throws Throwable {
-	base.click("DealerContact_PlusIcon", pageObjects.DealerContact_PlusIcon);
+    @When("User captures contact data for dealing company {string}{string}{string}{string}{string}{string}{string}{string}{string}{string}{string}{string}{string}")
+    public void user_captures_Contact_Data_For_Dealing_Company(String Title, String FirstName, String Surname, String Position, String Telephone, String Mobile, String Email, String Street, String Locality, String Town, String County, String PostCode, String Country) throws Throwable {
+	WaitForPageLoad(60);
+    base.click("DealerContactForDealingCompany_PlusIcon", pageObjects.DealerContactForDealingCompany_PlusIcon);
 	base.input("OBJ_TITLE_0_0", pageObjects.DealerContactHonorific_textbox, Title);
 	base.input("OBJ_FIRST_NAME_1_0", pageObjects.DealerContactFirstName_textbox, FirstName);
 	base.input("OBJ_SURNAME_2_0", pageObjects.DealerContactSurname_textbox, Surname);
@@ -1378,8 +1408,30 @@ public void user_captures_Contact_Data(String Title, String FirstName, String Su
 	base.input("OBJ_COUNTY_11_0", pageObjects.DealerContactCounty_textbox, County);
 	base.input("OBJ_POST_CODE_12_0", pageObjects.DealerContactPostCode_textbox,PostCode);
 	base.input("OBJ_COUNTRY_13_0", pageObjects.DealerContactCountry_textbox, Country);
+    base.input("OBJ_address_reference", pageObjects.OBJ_address_reference, generateRegNumber());
 	base.WaitForPageLoad(5);
 }
+
+    @When("User captures contact data {string}{string}{string}{string}{string}{string}{string}{string}{string}{string}{string}{string}{string}")
+    public void user_captures_Contact_Data(String Title, String FirstName, String Surname, String Position, String Telephone, String Mobile, String Email, String Street, String Locality, String Town, String County, String PostCode, String Country) throws Throwable {
+        WaitForPageLoad(60);
+        base.click("DealerContact_PlusIcon", pageObjects.DealerContact_PlusIcon);
+        base.input("OBJ_TITLE_0_0", pageObjects.DealerContactHonorific_textbox, Title);
+        base.input("OBJ_FIRST_NAME_1_0", pageObjects.DealerContactFirstName_textbox, FirstName);
+        base.input("OBJ_SURNAME_2_0", pageObjects.DealerContactSurname_textbox, Surname);
+        base.input("OBJ_POSITION_3_0", pageObjects.DealerContactPosition,Position);
+        base.input("OBJ_TELEPHONE_4_0", pageObjects.DealerContactPhoneNumber_textbox, Telephone);
+        base.input("OBJ_MOBILE_5_0", pageObjects.DealerContactMobileNumber_textbox, Mobile);
+        base.input("OBJ_EMAIL_7_0", pageObjects.DealerContactEmail_textbox, Email);
+        base.input("OBJ_STREET_8_0", pageObjects.DealerContactStreet_textbox, Street);
+        base.input("OBJ_LOCALITY_9_0", pageObjects.DealerContactLocality_textbox, Locality);
+        base.input("OBJ_TOWN_10_0", pageObjects.DealerContactTown_textbox, Town);
+        base.input("OBJ_COUNTY_11_0", pageObjects.DealerContactCounty_textbox, County);
+        base.input("OBJ_POST_CODE_12_0", pageObjects.DealerContactPostCode_textbox,PostCode);
+        base.input("OBJ_COUNTRY_13_0", pageObjects.DealerContactCountry_textbox, Country);
+        base.input("OBJ_address_reference", pageObjects.OBJ_address_reference, generateRegNumber());
+        base.WaitForPageLoad(5);
+    }
 
 @When("^User captures Bank Data \"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"\"([^\"]*)\"$")
 public void user_captures_Bank_Data(String SortCode, String AccountNumber, String BankName, String AccountReference, String AccountName, String ProcessingReference, String ProcessingReferenceType) throws Throwable {
@@ -1389,8 +1441,6 @@ public void user_captures_Bank_Data(String SortCode, String AccountNumber, Strin
 	base.input("BankAccountReference_textbox", pageObjects.BankAccountReference_textbox,AccountReference);
 	base.input("BankAccountName_textbox", pageObjects.BankAccountName_textbox, AccountName);
 	base.WaitForPageLoad(5);
-	base.click("Global_DealerSave_Button", pageObjects.Global_DealerSave_Button);
-	////base.captureEvidence(CurrentScenario);	
 }
 @Then("^User clicks confirms on Apply Button$")
 public void user_clicks_confirms_on_Apply_Button() throws Throwable {

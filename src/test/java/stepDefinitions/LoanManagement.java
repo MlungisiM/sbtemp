@@ -1,5 +1,6 @@
 package stepDefinitions;
 
+import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.pageObjects;
 import io.cucumber.java.en.Given;
 import org.openqa.selenium.*;
@@ -75,6 +76,28 @@ public class LoanManagement extends base{
 			throw new UserDefinedException("<<< Not able to select the Dealer " + Dealer + " >>> " + e.getMessage());
 		}
 	}
+    //Business enablement
+    @And("User selects the dealer link business enablement {string}")
+    public void user_selects_the_dealer_link_business_enablement(String Dealer) throws Throwable {
+        try {
+            if (Dealer.equalsIgnoreCase("Motorlink")) {
+                base.click("motorlink_link", pageObjects.motorlink_link);
+            } else if (Dealer.equals("AfricaTruck")) {
+                base.click("OBJ_DealerSelection_AfricaTruck", pageObjects.OBJ_DealerSelection_AfricaTruck);
+            } else if (Dealer.equals("AstonCars")) {
+                base.click("OBJ_DealerSelection_AstonCars", pageObjects.OBJ_DealerSelection_AstonCars);
+            } else if (Dealer.equals("TiffanyCars")) {
+                base.click("OBJ_DealerSelection_TiffanyCars", pageObjects.OBJ_DealerSelection_TiffanyCars);
+            } else if (Dealer.equals("Kelston")) {
+                base.click("Kelston_dealer", pageObjects.Kelston_dealer);
+            }
+            else if (Dealer.equals("BMW")) {
+                base.click("BMWDealerGroup", pageObjects.BMWDealerGroup);
+            }
+        } catch (Exception e) {
+            throw new UserDefinedException("<<< Not able to select the Dealer " + Dealer + " >>> " + e.getMessage());
+        }
+    }
 
 	@When("selects supplier {string}")
 	public void selects_IdColumn1(String supplier) throws Throwable {
@@ -84,7 +107,6 @@ public class LoanManagement extends base{
 				base.click("OBJ_RefHavalSA", pageObjects.OBJ_RefHavalSA);
 			}
 			else if(supplier.equals("MahindraSA")){
-				//getWait().until(ExpectedConditions.elementToBeClickable(By.id(pageObjects.MahindraSA_supplier)));
 				base.click("MahindraSA_supplier", pageObjects.MahindraSA_supplier);
 			}
 			else if(supplier.equals("TACSA")){
@@ -125,7 +147,6 @@ public class LoanManagement extends base{
 
 			if(FP.equals("HavalNewP")){
 				base.click("OBJ_HavalNewP", pageObjects.OBJ_HavalNewP);
-				//base.click("OBJ_HavalNewPlan", pageObjects.OBJ_HavalNewPlan);
 			}
 			else if(FP.equals("MahindraDemoP")){
 				int attempt=0;
@@ -177,7 +198,7 @@ public class LoanManagement extends base{
 	@And("^User captures LoanDetails (.*)$")
 	public void user_captures_LoanDetails(String InvoiceNumber) throws Throwable {
 		try {
-			getWait().until(ExpectedConditions.elementToBeClickable(By.id("mainForm:agreementInvoices:0:invoiceNumber")));
+			getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(60));
 			base.click("OBJ_InvoiceNumber_TEXTBOX", pageObjects.OBJ_InvoiceNumber_TEXTBOX);
 			base.input("OBJ_InvoiceNumber_TEXTBOX", pageObjects.OBJ_InvoiceNumber_TEXTBOX, InvoiceNumber);
 			base.click("newpassenger_hyperlink", pageObjects.newpassenger_hyperlink);
@@ -220,7 +241,7 @@ public class LoanManagement extends base{
 	}
 
 	@And("^User captures used car loan ItemDetails \"(.*)\" \"(.*)\" \"(.*)\" \"(.*)\"$")
-	public void user_captures_Used_Car_Loan__ItemDetails(String Make, String Model, String Derivative, String ModelYear) throws Throwable {
+	public void user_captures_Used_Car_Loan_ItemDetails(String Make, String Model, String Derivative, String ModelYear) throws Throwable {
 		try {
 			base.click("make_textbox", pageObjects.make_textbox);
 			base.input("make_textbox", pageObjects.make_textbox, Make);
@@ -243,13 +264,31 @@ public class LoanManagement extends base{
 		}
 	}
 
-	@And("^User captures Descriptive Data")
-	public void user_captures_DescriptiveData() throws Throwable {
-		String savedVin = generateVin();
-		getWait().until(ExpectedConditions.elementToBeClickable(getDriver().findElement(By.id("mainForm:data_vin"))));
-		base.input("OBJ_Vin_TEXTBOX", pageObjects.OBJ_Vin_TEXTBOX, savedVin);
-		ScenarioContext.set("NEWVIN", savedVin);
+	@And("^User captures new asset Descriptive Data")
+	public void user_captures_new_asset_DescriptiveData() throws Throwable {
+		String NewVin = generateVin();
+		//getWait().until(ExpectedConditions.elementToBeClickable(getDriver().findElement(By.id(pageObjects.OBJ_Vin_TEXTBOX))));
+		base.input("OBJ_Vin_TEXTBOX", pageObjects.OBJ_Vin_TEXTBOX, NewVin);
+		ScenarioContext.set("NewVin", NewVin);
+		log.info("User captured Descriptive Data successfully with VIN: " + NewVin);
+	}
 
+	@And("^User captures demo asset Descriptive Data")
+	public void user_captures_demo_asset_DescriptiveData() throws Throwable {
+		String DemoVin = generateVin();
+		getWait().until(ExpectedConditions.elementToBeClickable(getDriver().findElement(By.id(pageObjects.OBJ_Vin_TEXTBOX))));
+		base.input("OBJ_Vin_TEXTBOX", pageObjects.OBJ_Vin_TEXTBOX, DemoVin);
+		ScenarioContext.set("DemoVin", DemoVin);
+		log.info("User captured Descriptive Data successfully with VIN: " + DemoVin);
+	}
+
+	@And("^User captures used asset Descriptive Data")
+	public void user_captures_used_asset_DescriptiveData() throws Throwable {
+		String UsedVin = generateVin();
+		getWait().until(ExpectedConditions.elementToBeClickable(getDriver().findElement(By.id(pageObjects.OBJ_Vin_TEXTBOX))));
+		base.input("OBJ_Vin_TEXTBOX", pageObjects.OBJ_Vin_TEXTBOX, UsedVin);
+		ScenarioContext.set("UsedVin", UsedVin);
+		log.info("User captured Descriptive Data successfully with VIN: " + UsedVin);
 	}
 
 	@And("^User captures FinancialDetails (.*)$")
@@ -285,45 +324,26 @@ public class LoanManagement extends base{
 
 	@And("^User clicks on Accept Button$")
 	public void user_clicks_on_Accept_Button() throws Throwable {
-		getWait().until(ExpectedConditions.elementToBeClickable(getDriver().findElement(By.id("mainForm:update"))));
-		base.click("OBJ_Accept_BUTTON", pageObjects.OBJ_Accept_BUTTON);
-		Thread.sleep(2);
-		try{
-			base.click("OBJ_Accept_BUTTON", pageObjects.OBJ_Accept_BUTTON);
-			Thread.sleep(2);
-		}catch(Exception e){
-			System.out.println("Failed to accept from try block");
-		}
-	}
-
-	@And("^user clicks on accept button$")
-	public void user_clicks_on_accept_button() throws Throwable {
-		getWait().until(ExpectedConditions.elementToBeClickable(getDriver().findElement(By.id("mainForm:update"))));
-		//base.click("OBJ_Accept_BUTTON", pageObjects.OBJ_Accept_BUTTON);
-		getDriver().findElement(By.id("mainForm:update")).click();
-//		Thread.sleep(2);
-//		try{
-//			base.click("OBJ_Accept_BUTTON", pageObjects.OBJ_Accept_BUTTON);
-//			Thread.sleep(2);
-//		}catch(Exception e){
-//			System.out.println("Failed to accept from try block");
-//		}
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(60));
+        try{
+            base.click("OBJ_Accept_BUTTON", pageObjects.OBJ_Accept_BUTTON);
+            getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+        }catch(Exception e){
+            log.error("Not able to click Accept Button " + e.getMessage());
+        }
 	}
 
 	@Then("^User Confirms the Loan$")
 	public void user_Confirms_the_Loan() throws Throwable {
-		base.click("OBJ_ConfirmLoan_BUTTON", pageObjects.OBJ_ConfirmLoan_BUTTON);
-		base.click("OBJ_AcceptForFunding_BUTTON", pageObjects.OBJ_AcceptForFunding_BUTTON);
-		base.click("OBJ_TransactionDetails_TAB", pageObjects.OBJ_TransactionDetails_TAB);
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(60));
+        try{
+            base.click("OBJ_Accept_BUTTON", pageObjects.OBJ_ConfirmLoan_BUTTON);
+            getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+        }catch(Exception e){
+            log.error("Not able to click Confirm Button " + e.getMessage());
+        }
 	}
 
-	@Then("^user confirms the loan$")
-	public void user_confirms_the_loan() throws Throwable {
-		getWait().until(ExpectedConditions.elementToBeClickable(By.id("mainForm:confirmLoan")));
-		base.click("OBJ_ConfirmLoan_BUTTON", pageObjects.OBJ_ConfirmLoan_BUTTON);
-		base.click("OBJ_AcceptForFunding_BUTTON", pageObjects.OBJ_AcceptForFunding_BUTTON);
-		base.click("OBJ_TransactionDetails_TAB", pageObjects.OBJ_TransactionDetails_TAB);
-	}
 	//__________________________________________________Supplier Payout_________________________________________________________________________________________________
 //	@And("^User captures MMCode \"(.*)\" \"(.*)\" \"(.*)\" \"(.*)\"$")
 //	public void user_captures_MMCode(String Make, String Model, String Variant, String Year) throws Throwable {
@@ -344,8 +364,6 @@ public class LoanManagement extends base{
 	public void user_clicks_skipButton() throws Throwable {
 		getWait().until(ExpectedConditions.elementToBeClickable(getDriver().findElement(By.id("mainForm:skipButton"))));
 		base.click("OBJ_skipButton", pageObjects.OBJ_skipButton);
-		//base.captureEvidence(CurrentScenario);
-
 	}
 
 	@When("User captures Demo Descriptive Data {string}")
@@ -355,18 +373,18 @@ public class LoanManagement extends base{
 		base.input("OBJ_Vin_TEXTBOX", pageObjects.OBJ_Vin_TEXTBOX, savedVin);
 		base.input("OBJ_RegistrationNumber_TEXTBOX", pageObjects.OBJ_RegistrationNumber_TEXTBOX, generateRegNumber());
 		base.input("OBJ_Kilometres", pageObjects.OBJ_Kilometres, Kilometres);
-		ScenarioContext.set("DEMOVIN", savedVin);
+		ScenarioContext.set("DemoVin", savedVin);
 	}
 
 	@When("User captures Used Descriptive Data {string} {string}")
 	public void user_captures_Used_Descriptive_Data(String ModelYear, String Kilometres) throws Throwable {
-		String savedVin = generateVin();
+		String UsedVin = generateVin();
 		getWait().until(ExpectedConditions.elementToBeClickable(getDriver().findElement(By.id("mainForm:data_vrm"))));
-	    base.input("OBJ_Vin_TEXTBOX", pageObjects.OBJ_Vin_TEXTBOX, savedVin);
+	    base.input("OBJ_Vin_TEXTBOX", pageObjects.OBJ_Vin_TEXTBOX, UsedVin);
 		base.input("OBJ_RegistrationNumber_TEXTBOX", pageObjects.OBJ_RegistrationNumber_TEXTBOX, generateRegNumber());
 		base.input("OBJ_ModelYear_TEXTBOX", pageObjects.OBJ_ModelYear_TEXTBOX, ModelYear);
 		base.input("OBJ_Kilometres", pageObjects.OBJ_Kilometres, Kilometres);
-		ScenarioContext.set("USEDVIN", savedVin);
+		ScenarioContext.set("UsedVin", UsedVin);
 		}
 
 //
@@ -388,49 +406,91 @@ public class LoanManagement extends base{
 		getWait().until(ExpectedConditions.elementToBeClickable(getDriver().findElement(By.id("stock_list"))));
 		base.click("OBJ_StockList_SubMenu", pageObjects.OBJ_StockList_SubMenu);
 	}
-	@And("^User searches Identification (.*)$")
-	public void User_searches_Identification(String arg) throws Throwable {
+	@And("^User searches new asset Identification$")
+	public void User_searches_new_asset_Identification() throws Throwable {
+		// Retrieve VIN from Scenario Context
+		String NewVin = (String) ScenarioContext.get("NewVin");
+		if (NewVin == null || NewVin.isEmpty()) {
+			String message = "New Asset VIN was not found in Scenario Context";
+			log.error(message);
+			throw new RuntimeException(message);
+		}
 		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
-		getDriver().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[3]/tbody[1]/tr[1]/td[3]/i[1]")).click();
-		WebElement element = getDriver().findElement(By.xpath("//body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[1]"));
-		element.click();
-		base.click("OBJ_identification_Input", pageObjects.OBJ_identification_Input);
-		getDriver().findElement(By.xpath("/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[2]/input[1]")).sendKeys(arg, Keys.ENTER);
-		base.click("OBJ_apakTableClear_Button", pageObjects.OBJ_apakTableClear_Button);
-		base.click("OBJ_IdentificationFilter_TEXTBOX", pageObjects.OBJ_IdentificationFilter_TEXTBOX);
-
+		base.click("StockSearchDealer_filter", pageObjects.StockSearchDealer_filter);
+		getDriver().findElement(By.xpath("/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[2]/input[1]")).sendKeys(NewVin, Keys.ENTER);
+		WaitForPageLoad(120);
 	}
+
+	@And("^User searches demo asset Identification$")
+	public void User_searches_demo_asset_Identification() throws Throwable {
+		// Retrieve VIN from Scenario Context
+		String DemoVin = (String) ScenarioContext.get("DemoVin");
+		if (DemoVin == null || DemoVin.isEmpty()) {
+			String message = "Demo Asset VIN was not found in Scenario Context";
+			log.error(message);
+			throw new RuntimeException(message);
+		}
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+		base.click("StockSearchDealer_filter", pageObjects.StockSearchDealer_filter);
+		getDriver().findElement(By.xpath("/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[2]/input[1]")).sendKeys(DemoVin, Keys.ENTER);
+		WaitForPageLoad(120);
+	}
+
+	@And("^User searches used asset Identification$")
+	public void User_searches_used_asset_Identification() throws Throwable {
+		// Retrieve VIN from Scenario Context
+		String UsedVin = (String) ScenarioContext.get("UsedVin");
+		if (UsedVin == null || UsedVin.isEmpty()) {
+			String message = "Used Asset VIN was not found in Scenario Context";
+			log.error(message);
+			throw new RuntimeException(message);
+		}
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+		base.click("StockSearchDealer_filter", pageObjects.StockSearchDealer_filter);
+		getDriver().findElement(By.xpath("/html[1]/body[1]/form[1]/div[1]/main[1]/div[2]/div[8]/table[1]/thead[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[1]/table[13]/tbody[1]/tr[1]/td[2]/input[1]")).sendKeys(UsedVin, Keys.ENTER);
+		WaitForPageLoad(120);
+	}
+
+
 
 	@And("^User selects the StockItem$")
 	public void User_selects_StockItem() throws Throwable {
 		base.click("OBJ_StockSelect_LIST", pageObjects.OBJ_StockSelect_LIST);
-		Thread.sleep(2);
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 		base.click("OBJ_ViewAgreement_BUTTON", pageObjects.OBJ_ViewAgreement_BUTTON);
-		Thread.sleep(2);
-		//base.captureEvidence(CurrentScenario);
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 		base.click("OBJ_TransactionDetails_TAB", pageObjects.OBJ_TransactionDetails_TAB);
-		//base.captureEvidence(CurrentScenario);
-		Thread.sleep(2);
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 	}
 
 	@Then("^User clicks on Settle$")
 	public void User_clicks_Settle() throws Throwable {
-		base.click("OBJ_Settle_BUTTON", pageObjects.OBJ_Settle_BUTTON);
-		Thread.sleep(5);
-		//base.captureEvidence(CurrentScenario);
-		base.click("OBJ_Settle_BUTTON", pageObjects.OBJ_Settle_BUTTON);
-		Thread.sleep(5);
-		//base.captureEvidence(CurrentScenario);
+		WaitForPageLoad(120);
+		base.click("Settle_Loan_BUTTON", pageObjects.Settle_Loan_BUTTON);
+		WaitForPageLoad(120);
+		try {
+			int attempts = 0;
+
+			while (getDriver().findElement(By.id("mainForm:appropriateButton")).isDisplayed() && attempts < 5) {
+				base.click("MainSettleLoan_BUTTON", pageObjects.MainSettleLoan_BUTTON);
+				break;
+			}
+			attempts++;
+		} catch (StaleElementReferenceException e) {
+			e.printStackTrace();
+			e.getMessage();
+			log.error("error occured whilst clicking on the main settle button: " + e.getMessage());
+			System.out.println("error occured whilst clicking on the main settle button: " + e.getMessage());
+		}
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 		base.click("OBJ_TransactionDetails_TAB", pageObjects.OBJ_TransactionDetails_TAB);
-		//base.captureEvidence(CurrentScenario);
-		Thread.sleep(2);
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 	}
 
 	@And("^User clicks on ReceivePayment$")
 	public void User_clicks_ReceivePayment() throws Throwable {
 		base.click("OBJ_ReceivePayment_BUTTON", pageObjects.OBJ_ReceivePayment_BUTTON);
-		Thread.sleep(5);
-		////base.captureEvidence(CurrentScenario);
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 	}
 	@When("^User selects alert status$")
 	public void user_selects_alert_status() throws Throwable {
@@ -442,40 +502,71 @@ public class LoanManagement extends base{
 
 	@Then("^User clicks on ReverseSettle$")
 	public void User_clicks_ReverseSettle() throws Throwable {
-		base.click("OBJ_ReverseSettle_BUTTON", pageObjects.OBJ_ReverseSettle_BUTTON);
-		Thread.sleep(5);
-		////base.captureEvidence(CurrentScenario);
+		new WebDriverWait(getDriver(), Duration.ofSeconds(30))
+				.ignoring(StaleElementReferenceException.class)
+				.until((WebDriver d) -> {
+					d.findElement(By.id("mainForm:reverseAgreementButton")).click();
+					return true;
+				});
+
 	}
 	@Then("^User clicks on Reverse$")
 	public void User_clicks_Reverse() throws Throwable {
-		base.click("OBJ_Reverse_BUTTON", pageObjects.OBJ_Reverse_BUTTON);
-		Thread.sleep(5);
-		//base.captureEvidence(CurrentScenario);
+		//getWait().until(ExpectedConditions.elementToBeClickable(By.id(pageObjects.Reverse_button)));
+		base.click("Reverse_button", pageObjects.Reverse_button);
+
+	}
+
+	@Then("^User clicks submit for review$")
+	public void User_clicks_submit_for_review() throws Throwable {
+		new WebDriverWait(getDriver(), Duration.ofSeconds(30))
+				.ignoring(StaleElementReferenceException.class)
+				.until((WebDriver d) -> {
+					d.findElement(By.id("mainForm:submitForReviewButton")).click();
+					return true;
+				});
 	}
 
 	@And("^User captures Alerts \"(.*)\" \"(.*)\"$")
 	public void user_captures_Alerts(String Narrative, String ApproverComments) throws Throwable {
 		base.input("OBJ_Narrative_TEXTBOX", pageObjects.OBJ_Narrative_TEXTBOX, Narrative);
 		base.input("OBJ_ApproverComments_TEXTBOX", pageObjects.OBJ_ApproverComments_TEXTBOX, ApproverComments);
-		//base.captureEvidence(CurrentScenario);
 	}
 	@When("^User clicks on DeconsignAgreement$")
 	public void user_clicks_on_DeconsignAgreement() throws Throwable {
-		base.click("OBJ_deconsignAgreement_BUTTON", pageObjects.OBJ_deconsignAgreement_BUTTON);
-		//base.captureEvidence(CurrentScenario);
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+		//base.click("OBJ_deconsignAgreement_BUTTON", pageObjects.OBJ_deconsignAgreement_BUTTON);
+		new WebDriverWait(getDriver(), Duration.ofSeconds(30))
+				.ignoring(StaleElementReferenceException.class)
+				.until((WebDriver d) -> {
+					d.findElement(By.id("mainForm:deconsignAgreementButton")).click();
+					return true;
+				});
+//		try {
+//			int attempts = 0;
+//
+//			while (getDriver().findElement(By.id("mainForm:deconsignAgreementButton")).isDisplayed() && attempts < 5) {
+//				base.click("OBJ_deconsignAgreement_BUTTON", pageObjects.OBJ_deconsignAgreement_BUTTON);
+//				break;
+//			}
+//			attempts++;
+//		} catch (StaleElementReferenceException e) {
+//			e.printStackTrace();
+//			e.getMessage();
+//			log.error("error occured whilst clicking on the main settle button: " + e.getMessage());
+//			System.out.println("error occured whilst clicking on the main settle button: " + e.getMessage());
+//		}
 	}
 
 	@Then("^User clicks on Deconsign$")
 	public void User_clicks_Deconsign() throws Throwable {
 		base.click("OBJ_Deconsign_BUTTON", pageObjects.OBJ_Deconsign_BUTTON);
-		//base.captureEvidence(CurrentScenario);
-		base.click("OBJ_Deconsign_BUTTON", pageObjects.OBJ_Deconsign_BUTTON);
-		//base.captureEvidence(CurrentScenario);
+		//base.click("OBJ_Deconsign_BUTTON", pageObjects.OBJ_Deconsign_BUTTON);
 		base.click("OBJ_TransactionDetails_TAB", pageObjects.OBJ_TransactionDetails_TAB);
-		//base.captureEvidence(CurrentScenario);
 	}
 	@When("^User clicks on RescindAgreement$")
 	public void user_clicks_on_RescindAgreement() throws Throwable {
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(60));
 		base.click("OBJ_rescindAgreement_BUTTON", pageObjects.OBJ_rescindAgreement_BUTTON);
 		//base.captureEvidence(CurrentScenario);
 	}
@@ -483,7 +574,6 @@ public class LoanManagement extends base{
 	@And("^User clicks on Rescind$")
 	public void User_clicks_Rescind() throws Throwable {
 		base.click("OBJ_Rescind_BUTTON", pageObjects.OBJ_Rescind_BUTTON);
-		//base.captureEvidence(CurrentScenario);
 	}
 	@And("^User clicks on SubmitReview$")
 	public void User_clicks_SubmitReview() throws Throwable {

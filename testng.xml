@@ -6,7 +6,8 @@
 
         <classes>
             <!-- Include all your test classes here -->
-            <class name="runner.testRunner" />
+            <class name="runners.testRunner_parallel" />
+            <class name="runners.testRunner_sequence" />
         </classes>
 
     </test>

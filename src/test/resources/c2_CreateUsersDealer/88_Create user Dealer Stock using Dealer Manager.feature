@@ -14,5 +14,5 @@ Feature: Create Users using Dealer Manager
 	
   
     Examples:
-		|  | Department  | Organisation | FirstName | SurName |  | Position |
-		|  | DealerStock | ABSA         | Stock     | Dealer  |  | DEStock  |
+| Department  | Organisation | FirstName | SurName |  | Position |
+| DealerStock | ABSA         | Stock     | Dealer  |  | DEStock  |

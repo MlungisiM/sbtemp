@@ -9,12 +9,12 @@ Feature: Create Dealer Used Credit Limit on WFS
 	Then User logged onto WFS
     And User navigates to Administration
     When User clicks on Dealer SubMenu
-    And User selects the dealer link "<Dealer>"
+    And User selects the dealer link business enablement "<Dealer>"
    	And User clicks on Edit Button
    	And User clicks on credit line tab
 	And User clicks on Create Credit Limit	
 	And User Captures Used Limit "<Name>""<Currency>""<Limit>""<StartDate>""<EndDate>""<ReviewDate>""<Facilities>""<AssetTypes>""<Tags>"
-	Then User clicks on Save Changes
+	Then User clicks on Credit Limit Save
     Then User verifies that the changes are saved
 	
   

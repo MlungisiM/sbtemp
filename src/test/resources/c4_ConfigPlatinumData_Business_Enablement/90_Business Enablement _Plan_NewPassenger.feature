@@ -13,7 +13,6 @@ Feature: Create New Passenger Plan on WFS
     And User select Pagesize Drop down on Finance Profile Selection
 	And User clicks on FinancePlanSelection <FPS>
     	#NEW_WHOLESALE,DEMO_WHOLESALE,LIGHT_COMMERCIAL_WHOLESALE,COURTESY_WHOLESALE
-
 	And User clicks select
 	And User captures Reference
     And User captures description <description> 
@@ -43,5 +42,5 @@ Feature: Create New Passenger Plan on WFS
 	
   
     Examples:
-     | Schema | UserID | Password | FPS           |  | description      | SupplierGroup | Facility | Currency | term Type | Business Process Permissions            | document Production                   | chargingProfile                                       | Business Rules                  | Interest Item                 | Collection Nett                   | Collection Tax                   |
-     | SBSA   | Lufuno | P@ssw0rd | NEW_WHOLESALE |  | NewPassengerTest | TATA_GROUP    | NEW      | ZAR      | Schedule  | Revision 1:New & Demo Asset Permissions | Revision 2:New & Demo Asset Documents | Revision 4: Supplier Non Interest - Dealer 30 IFP 365 | New & Demo Asset Business Rules | Revision 1: Standard Interest | 365 Days - No Curtailments - Nett | 365 Days - No Curtailments - VAT |
+     | Schema | UserID | Password | FPS           |  | description      | SupplierGroup | Facility  | term Type | Business Process Permissions            | document Production                   | chargingProfile                                       | Business Rules                  | Interest Item                 | Collection Nett                   | Collection Tax                   |
+     | SBSA   | Lufuno | P@ssw0rd | NEW_WHOLESALE |  | NewPassengerTest | TATA_GROUP    | NEW       | Schedule  | Revision 1:New & Demo Asset Permissions | Revision 2:New & Demo Asset Documents | Revision 4: Supplier Non Interest - Dealer 30 IFP 365 | New & Demo Asset Business Rules | Revision 1: Standard Interest | 365 Days - No Curtailments - Nett | 365 Days - No Curtailments - VAT |
